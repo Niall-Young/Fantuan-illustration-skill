@@ -33,8 +33,8 @@ Reference-image workflow:
 
 Generation-prompt anatomy constraints:
 
-- Before every `image_gen` call, include an explicit mascot anatomy budget in the prompt: exactly one 小饭团, one upright rounded triangular body, one left short line arm, one right short line arm, and exactly two tiny curved line feet.
-- For each planned image, write a small arm map before generating: `left arm = ...`, `right arm = ...`, `feet = ...`. Keep each arm a single short rounded black stroke attached to its own body side.
+- Before every `image_gen` call, include an explicit mascot view and anatomy budget in the prompt: exactly one 小饭团, one upright rounded triangular body, view = front / slight 3/4 / pure side, arms = two short line arms for front or slight 3/4 view, or one near-side short line arm for pure side view, and exactly two tiny curved line feet.
+- For each planned image, write a small view-aware arm map before generating: `view = ...`, `left arm = ...`, `right arm = ...`, `feet = ...`. Keep each visible arm a single short rounded black stroke attached to its own body side. In pure side view, the far-side arm may be naturally hidden by the body; do not force a second visible arm in that view.
 - Prefer anatomy-safe actions: observing, leaning slightly, standing beside a node, aiming one short line arm toward a nearby note, nudging a prop with one short side arm, or walking with two tiny line feet. Avoid actions that require gripping, fingers, long reach, climbing, crawling, kneeling, running, carrying large objects, pulling ropes, or multiple action frames.
 - Keep connector lines, motion marks, arrows, red underlines, and black doodles visibly detached from 小饭团's body sides and feet so they cannot read as extra arms or legs.
 - Keep props outside the body silhouette. Do not attach tools, signs, bags, tape, strings, or note cards to 小饭团's body in a way that can become a third arm or accessory.
@@ -45,7 +45,7 @@ Locked mascot rules:
 - Keep the same compact rounded triangular body in every image: upright front or slight 3/4 front view, soft off-white fill, smooth black outline, flat sticker-like rendering, no side-profile body, no crawling/kneeling body, no stretched body.
 - Keep the same simple face: two small dark dot eyes, optional tiny mouth only, tiny blush optional, no eyebrows, no expressive detailed face, no changed eye style.
 - Keep the same lower-front nori patch: dark green/charcoal rounded rectangle centered on the lower third of the body, about one-third of body height, not a bag, clothing, shadow, or movable prop.
-- Keep hands/arms as exactly two total short rounded dark charcoal line strokes attached to the body sides, like 小黑线手: one left arm and one right arm only. Arm length should stay short, about 20-30% of body width. No third arm, hidden/back arm, duplicated arm, extra black curve attached to the body, long reaching arms, elbows, human hands, index fingers, separated fingers, gloves, sleeves, mittens, circles, or detailed hands.
+- Keep hands/arms as short rounded dark charcoal line strokes attached to the body sides, like 小黑线手: two total arms for front or slight 3/4 view, and one visible near-side arm when the mascot uses a pure side-view pose from the model sheet. Arm length should stay short, about 20-30% of body width. No structurally missing near-side arm, third arm, duplicated arm, extra black curve attached to the body, long reaching arms, elbows, human hands, index fingers, separated fingers, gloves, sleeves, mittens, circles, or detailed hands.
 - Keep feet as exactly two total tiny dark charcoal curved line strokes tucked directly under the body, like 小黑线脚. Each foot is a short rounded-cap line, not a filled oval blob, shoe, toe shape, stick leg, long thin leg, crawling leg, kneeling leg, extra third foot, or foot extending far from the body.
 - Keep detail level consistent across the image set: at most 2-3 subtle flat rice-grain marks, no realistic rice texture, no uneven sketch complexity, no extra accessories, clothes, hair, hats, or props attached to the body.
 - Express action with nearby props, small body tilt, and short line arms; do not change mascot anatomy to fit the action.
@@ -62,7 +62,7 @@ Locked mascot rules:
    - image purpose: what the reader should understand or feel
    - scene/story: whether this is a small story moment or a single explanatory image
    - 小饭团 action: what 小饭团 is doing in the scene
-   - 小饭团 anatomy budget: exactly one mascot; left arm action; right arm action; exactly two tiny feet; no extra body-attached marks
+   - 小饭团 anatomy budget: exactly one mascot; view-aware arm count and action; exactly two tiny feet; no extra body-attached marks
    - 小饭团 reference use: state in the prompt that `assets/fantuan-character-model-sheet.png` is the anatomy/IP reference and `assets/fantuan-character-reference.png` is the front-view identity reference; explain how only the action/pose changes
    - scene prompt use: encode the whiteboard annotated-node/storyboard rules as generation constraints in text; do not use any scene image as a generation reference
    - scene structure: choose `single-node focus`, `two-node contrast`, or `multi-node journey` based on the article moment
@@ -80,7 +80,6 @@ Locked mascot rules:
    - filename pattern: `fantuan-illustration-01.png`, `fantuan-illustration-02.png`, incrementing from `01`
    - output directory: `images/`
 5. Write `guide.md` after the images are ready.
-6. Do not add a separate image-review phase unless the user explicitly asks for review or iteration.
 
 ## Generation Constraints
 
@@ -96,8 +95,8 @@ Treat visual quality requirements as prompt constraints before calling `image_ge
 - Low visual weight: at least 55% calm negative space, muted colors, low contrast, small subject scale, very soft shadows, no dramatic lighting, and no strong foreground object.
 - 小饭团 as the fixed flat 2D illustrated character from the reference PNG and described in `references/fantuan-style.md`; do not render 小饭团 as a 3D object.
 - 小饭团 must use the same locked mascot design across all images: same upright rounded triangular body, same dot eyes, same lower-front nori patch, same short rounded black line hands/arms, same two tiny black line feet, same simple detail level, and no anatomical redesign for different actions.
-- A visible anatomy budget: exactly one 小饭团; exactly two total arms, one left and one right; exactly two total feet; no extra body-attached black strokes, copied limb fragments, hand shapes, fingers, or fused props.
-- Arms must stay as two short rounded black side strokes, 20-30% of body width. Do not use gestures that require long reach, gripping, hand shapes, fingers, elbows, or a third limb.
+- A view-aware anatomy budget: exactly one 小饭团; arms follow the selected view from the model sheet, with two short side-arm strokes for front/slight 3/4 view or one near-side short side-arm stroke for pure side view; exactly two total feet; no extra body-attached black strokes, copied limb fragments, hand shapes, fingers, or fused props.
+- Arms must stay as short rounded black side strokes, 20-30% of body width. Do not use gestures that require long reach, gripping, hand shapes, fingers, elbows, or a third limb.
 - Feet must stay as two tiny dark curved line strokes tucked directly under the body. Never use filled oval blobs, shoes, toes, stick legs, long thin legs, crawling legs, kneeling legs, or a third foot.
 - A clear style split: content nodes, paper scraps, tape, props, pins, colored dots, card stacks, lighting, and shadows must be cutout-like/soft 3D; 小饭团 must be flat 2D line-and-fill illustration with minimal or no 3D shading.
 - Physical depth cues for content objects: visible paper thickness, layered card edges, slight perspective, gentle occlusion, soft contact shadows, and low-opacity cast shadows on the `#F4F4F2` surface.
@@ -108,7 +107,7 @@ Treat visual quality requirements as prompt constraints before calling `image_ge
 - A clear action for 小饭团 that changes pose/action only, not anatomy.
 - The reason the visual supports its article placement.
 
-Avoid prompt wording that asks for dense typography, long labels, UI screenshots, generic stock-photo scenes, busy full-frame landscapes, complex cities, crowded desks, many characters, fully flat 2D line-art scene, flat infographic, sketch-only object nodes, outline-only paper cards, floating islands, rocky islands, soil bases, cliffs, terrain chunks, grass islands, plant-covered scenic bases, natural landscape bases, matte-gray platforms, plinths, oversized object clusters, dramatic perspective, strong shadows, saturated color, poster-like contrast, a cover/hero image, a 3D 小饭团, side-profile 小饭团, redesigned 小饭团 body, long arms, extra arms, third arms, hidden/back arms, duplicated arm strokes, body-attached motion lines, props fused to the body, hand-held objects requiring fingers, human hands, fingers, circular hands, mittens, filled oval feet, shoes, toes, long legs, stick legs, extra feet, crawling pose, kneeling pose, clothing, accessories, or a plain mascot on an empty background.
+Avoid prompt wording that asks for dense typography, long labels, UI screenshots, generic stock-photo scenes, busy full-frame landscapes, complex cities, crowded desks, many characters, fully flat 2D line-art scene, flat infographic, sketch-only object nodes, outline-only paper cards, floating islands, rocky islands, soil bases, cliffs, terrain chunks, grass islands, plant-covered scenic bases, natural landscape bases, matte-gray platforms, plinths, oversized object clusters, dramatic perspective, strong shadows, saturated color, poster-like contrast, a cover/hero image, a 3D 小饭团, redesigned 小饭团 body, structurally missing near-side arm, long arms, extra arms, third arms, duplicated arm strokes, body-attached motion lines, props fused to the body, hand-held objects requiring fingers, human hands, fingers, circular hands, mittens, filled oval feet, shoes, toes, long legs, stick legs, extra feet, crawling pose, kneeling pose, clothing, accessories, or a plain mascot on an empty background.
 
 ## Output Contract
 
@@ -146,7 +145,7 @@ guide.md
 - 图片用途：...
 - 场景/故事：...
 - 小饭团动作：...
-- 小饭团肢体生成约束：1 个小饭团、2 条短线手、2 条短线脚，无额外肢体或贴身道具
+- 小饭团肢体生成约束：1 个小饭团、按视角生成短线手、2 条短线脚，无额外肢体或贴身道具
 - 小饭团参考：使用 assets/fantuan-character-model-sheet.png 作为结构/IP 参考，使用 assets/fantuan-character-reference.png 作为正面身份参考；最终画面只出现 1 个小饭团，仅改变动作/姿态
 - 场景提示：使用文字规则描述 #F4F4F2 白底注释式构图，内容节点/纸片/道具为轻 3D cutout，小饭团和注释线条为 2D，不加载额外场景图片
 - 可选文字：...
@@ -157,5 +156,3 @@ guide.md
 ## Handoff Rules
 
 After generation, write `guide.md` and keep the final answer brief: list the image files and the guide path.
-
-Do not inspect, grade, accept, reject, or narrate generated images one by one unless the user explicitly asks for review or iteration. Do not add a post-generation review phase, step-by-step image status, or per-image suitability judgment. The quality rules above are generation constraints, not a separate review workflow.
