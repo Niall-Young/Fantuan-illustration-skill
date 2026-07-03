@@ -9,6 +9,7 @@ fantuan-illustration-journey/
   SKILL.md
   agents/openai.yaml
   assets/
+    fantuan-character-model-sheet.png
     fantuan-character-reference.png
   references/
     fantuan-style.md
@@ -16,7 +17,8 @@ fantuan-illustration-journey/
 
 - `SKILL.md`：Codex 实际读取的技能入口。frontmatter `description` 是最重要的触发表面。
 - `agents/openai.yaml`：Codex UI 里的展示名、短描述、默认提示和隐式触发策略。
-- `assets/fantuan-character-reference.png`：固定小饭团身份参考图，生图前必须加载或附加。
+- `assets/fantuan-character-model-sheet.png`：固定小饭团 IP/三视图/肢体结构参考图，生图前优先加载或附加。
+- `assets/fantuan-character-reference.png`：固定小饭团正面身份参考图，用于锁定脸、海苔、线条和颜色。
 - `references/fantuan-style.md`：完整视觉风格、角色锁定和提示词模板。
 
 ## 适用触发词
@@ -40,7 +42,7 @@ fantuan-illustration-journey/
 - Codex 环境需要可用的 Image Gen skill/tool，例如 `$imagegen` 或 `image_gen`。
 - 没有 Image Gen 时，只能完成文章分析、插图规划和 `guide.md`，不能实际生成图片。
 - 不要在没有生图能力时假装图片已经生成。
-- 如果生图工具无法读取本地参考图，应先说明稳定角色需要 `assets/fantuan-character-reference.png`；只有在用户接受角色漂移风险时，才继续文本-only 方案。
+- 如果生图工具无法读取本地参考图，应先说明稳定角色需要 `assets/fantuan-character-model-sheet.png` 和 `assets/fantuan-character-reference.png`；只有在用户接受角色漂移风险时，才继续文本-only 方案。
 
 ## 默认输出
 
@@ -67,11 +69,15 @@ guide.md
 
 小饭团必须保持固定身份：
 
-- 使用 `assets/fantuan-character-reference.png` 作为身份参考图。
+- 使用 `assets/fantuan-character-model-sheet.png` 作为 IP/三视图/肢体结构参考图。
+- 使用 `assets/fantuan-character-reference.png` 作为正面身份参考图。
+- 三视图图只用于理解角色结构，不是正文插图构图；最终每张正文插图默认只出现 1 个小饭团，不要复制三视图里的多个饭团。
 - 小饭团保持平面 2D 插画角色；周围道具可以是轻微 cutout-like 或 soft 3D。
 - 只能改变动作、姿态和周围道具，不能重新设计角色。
-- 保持同一个圆润三角饭团身体、点状眼睛、下方海苔块、短小黑线手和两个 tiny black line feet。
-- 不要生成长手臂、手指、手套、鞋、椭圆脚、长腿、跪姿、爬姿、3D 饭团、服装或配饰。
+- 保持同一个圆润三角饭团身体、点状眼睛、下方海苔块、正好两条短小黑线手和正好两个 tiny black line feet。
+- 每张图都要先写清楚小饭团的肢体预算：1 个小饭团、左手 1 条短线、右手 1 条短线、脚 2 条短线，所有连接线/动效线/道具都不能贴到身体上读成额外肢体。
+- 不要生成长手臂、第三只胳膊、隐藏/背后胳膊、重复胳膊线、手指、手套、鞋、椭圆脚、第三只脚、长腿、跪姿、爬姿、3D 饭团、服装或配饰。
+- 生图后必须目视检查小饭团：如果出现多手、多脚、少手、少脚、身体轮廓变化、海苔位置变化、道具贴身变成肢体，直接重生成，不要写进最终 `guide.md`。
 
 整体要像文章正文里的轻量插图：低视觉重量、低饱和、低对比、柔和阴影，并保留至少 55% 安静留白。
 
@@ -80,7 +86,7 @@ guide.md
 1. 先读完整原文，不要直接生图。
 2. 找出适合放图的位置：章节开头、关键概念转换、案例、总结或情绪节点。
 3. 先写插图计划，再调用 Image Gen。每张图至少规划插入锚点、图片用途、场景结构、小饭团动作、参考图使用方式、可选手写文字和 alt text。
-4. 生图时加载或附加 `assets/fantuan-character-reference.png`，并在提示词里明确它是小饭团身份参考图。
+4. 生图时加载或附加 `assets/fantuan-character-model-sheet.png` 和 `assets/fantuan-character-reference.png`，并在提示词里明确它们只用于小饭团身份/结构参考，不复制三视图构图。
 5. 使用文字提示描述场景规则，不加载额外场景参考图。
 6. 图片按 `fantuan-illustration-01.png`、`fantuan-illustration-02.png` 递增命名，放入 `images/`。
 7. 所有图片完成后再写 `guide.md`。
@@ -125,12 +131,12 @@ python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" fa
 - 触发词和使用场景要放在 `SKILL.md` frontmatter `description` 里，不要只写在正文。
 - UI 可见的短描述和默认提示要同步更新 `agents/openai.yaml`。
 - 长风格规则优先放在 `references/fantuan-style.md`，避免 `SKILL.md` 过长。
-- 固定角色规则要围绕参考图和角色锁定，不要退回纯文字描述角色。
+- 固定角色规则要围绕 model sheet、正面参考图和角色锁定，不要退回纯文字描述角色。
 - 如果更新参考图，先目视检查它是否仍然固定了小饭团的身体比例、短小黑线手和两个 tiny black line feet。
 
 ## English Quick Reference
 
-Fantuan Illustration Journey is a Codex skill for turning articles, Markdown, PRDs, campaign copy, or pasted text into quiet inline illustration packages. It reads the source, chooses placement anchors, plans each image, uses `assets/fantuan-character-reference.png` as the locked mascot identity reference, generates `16:9` images on exact `#F4F4F2` backgrounds, and writes `guide.md`.
+Fantuan Illustration Journey is a Codex skill for turning articles, Markdown, PRDs, campaign copy, or pasted text into quiet inline illustration packages. It reads the source, chooses placement anchors, plans each image, uses `assets/fantuan-character-model-sheet.png` plus `assets/fantuan-character-reference.png` as locked mascot references, generates `16:9` images on exact `#F4F4F2` backgrounds, and writes `guide.md`.
 
 Use it before generic image generation for requests like `create article illustrations`, `make images for an article`, or Chinese prompts such as `给文章配图`.
 

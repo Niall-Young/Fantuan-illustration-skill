@@ -12,17 +12,21 @@
 - The overall image should feel like a quiet inline visual essay or annotated whiteboard scene, not a poster, cover image, hero image, decorative spotlight, product render, or complex story spread.
 - Default aspect ratio is 16:9.
 
-## Locked Reference Asset
+## Locked Reference Assets
 
-Use `../assets/fantuan-character-reference.png` as the canonical Image Gen-created mascot identity reference whenever generating images.
+Use `../assets/fantuan-character-model-sheet.png` as the primary mascot anatomy/IP model sheet whenever generating images.
+Use `../assets/fantuan-character-reference.png` as the front-view mascot identity reference for face, nori patch, line weight, color, and simple expression.
 Do not use a scene image reference. Scene style must be expressed as prompt text.
 
-- Treat the PNG as an identity lock for 小饭团's body, face, nori patch, 小黑线手, 小黑线脚, line weight, colors, and flat 2D rendering.
-- Use the reference image to preserve the mascot, not to copy its square portrait composition. Final images remain 16:9 article illustrations.
+- Treat the model sheet as an anatomy/IP lock for 小饭团's body, view consistency, 小黑线手, 小黑线脚, and "no extra limbs" rule.
+- Treat the front-view PNG as an identity lock for 小饭团's face, nori patch, line weight, colors, and flat 2D rendering.
+- Use the reference images to preserve the mascot, not to copy their square portrait or model-sheet compositions. Final images remain 16:9 article illustrations with exactly one 小饭团 unless the user explicitly asks for multiple mascots.
 - Change only action and pose: small body tilt, short arm angle, nearby props, and sparse motion marks are allowed.
-- Do not let the model invent new hands, fingers, filled feet, legs, clothing, accessories, or body shapes to express an action.
-- If the PNG is missing or visibly unsuitable, generate a new fixed square mascot reference with Image Gen first and save it back to `../assets/fantuan-character-reference.png`.
-- If a tool cannot accept local image references, first make the PNG visible to the model if possible. If no image reference can be used, do not generate final images by default; disclose that stable mascot output requires the reference image and proceed with text-only fallback only if the user explicitly accepts drift risk.
+- Do not let the model invent new hands, fingers, extra arms, filled feet, extra feet, legs, clothing, accessories, or body shapes to express an action.
+- Treat the reference as an anatomy lock, not just a style sample: every accepted image must have exactly one mascot body, exactly two short side-arm strokes, and exactly two tiny foot strokes.
+- If the model sheet is missing or visibly unsuitable, generate a new fixed mascot model sheet from the front-view reference first and save it back to `../assets/fantuan-character-model-sheet.png`.
+- If the front-view PNG is missing or visibly unsuitable, generate a new fixed square mascot reference with Image Gen first and save it back to `../assets/fantuan-character-reference.png`.
+- If a tool cannot accept local image references, first make both PNGs visible to the model if possible. If no image reference can be used, do not generate final images by default; disclose that stable mascot output requires the reference images and proceed with text-only fallback only if the user explicitly accepts drift risk.
 - Keep scene style as text-only instructions: exact `#F4F4F2` background, small nodes, optional thin black journey lines, annotation scraps, colored dots, red underlines, and handwritten note rhythm.
 
 ## Composition and Density
@@ -40,7 +44,7 @@ Do not use a scene image reference. Scene style must be expressed as prompt text
 
 ## Character Direction
 
-小饭团 should be cute, curious, and active, but the character design must stay locked across images. Treat `../assets/fantuan-character-reference.png` as the fixed mascot sheet: action can change, anatomy cannot.
+小饭团 should be cute, curious, and active, but the character design must stay locked across images. Treat `../assets/fantuan-character-model-sheet.png` as the fixed anatomy/IP sheet and `../assets/fantuan-character-reference.png` as the fixed front-view identity sheet: action can change, anatomy cannot.
 
 Character lock:
 
@@ -49,27 +53,35 @@ Character lock:
 - Detail level: at most 2-3 subtle flat rice-grain marks. Keep line weight and detail density consistent across images. Do not add realistic rice texture, extra contour lines, complex shading, or different surface detail from image to image.
 - Face: two simple dark dot eyes in the same style and spacing, tiny blush marks if useful, and a very small mouth only when needed for expression. Do not add eyebrows, large mouths, detailed expressions, changed eye shapes, or extra facial features.
 - Seaweed: one fixed dark green or charcoal nori patch on the lower front of the body, centered, rounded-rectangle-like, about one-third of body height. It is part of the mascot body, not clothing, a bag, a shadow, or a movable prop. Keep its position and scale consistent.
-- Hands/arms: two short rounded dark charcoal line strokes attached at the middle-left and middle-right sides, like 小黑线手. Keep them simple, noodle-like, fingerless, and short, about 20-30% of body width. Do not draw long reaching arms, elbows, sleeves, gloves, human hands, index fingers, separated fingers, circular hands, mittens, or detailed hand poses.
-- Feet: exactly two tiny dark charcoal curved line strokes tucked directly under the body, like 小黑线脚. Each foot is a short rounded-cap line only. Do not draw filled oval blobs, shoes, toes, stick legs, long thin legs, crawling legs, kneeling legs, separated line legs, or feet extending far from the body.
-- Do not add hair, hats, clothes, gloves, sleeves, realistic limbs, elbows, long arms, human hands, 3D body shading, or changing body shapes.
+- Hands/arms: exactly two total short rounded dark charcoal line strokes attached at the middle-left and middle-right sides, like 小黑线手. Keep them simple, noodle-like, fingerless, and short, about 20-30% of body width. Do not draw a third arm, hidden/back arm, duplicated arm stroke, long reaching arms, elbows, sleeves, gloves, human hands, index fingers, separated fingers, circular hands, mittens, or detailed hand poses.
+- Feet: exactly two total tiny dark charcoal curved line strokes tucked directly under the body, like 小黑线脚. Each foot is a short rounded-cap line only. Do not draw filled oval blobs, shoes, toes, stick legs, long thin legs, crawling legs, kneeling legs, separated line legs, a third foot, or feet extending far from the body.
+- Do not add hair, hats, clothes, gloves, sleeves, realistic limbs, elbows, long arms, extra arms, human hands, body-attached props, 3D body shading, or changing body shapes.
+
+Exact anatomy budget:
+
+- Every prompt must state the budget in positive terms: `exactly one 小饭团; left arm = one short rounded black side stroke; right arm = one short rounded black side stroke; feet = exactly two tiny dark curved line strokes under the body`.
+- Arms are counted by visible strokes, not intent. If a motion mark, connector, underline, string, tool handle, or prop touches the body side and reads like another arm, the image fails.
+- Keep black connector lines, arrows, red underlines, motion marks, tape edges, and prop outlines away from the body outline. They can be near the node, but they must not attach to 小饭团.
+- Keep props next to 小饭团 or in nearby nodes. Do not put objects in the mascot's hand if that would require fingers, a grip, a palm, or extra line strokes.
+- If an image shows extra/missing arms, extra/missing feet, a copied mascot body, a fused prop, a changed nori patch, changed face, changed silhouette, 3D body, clothes, or accessories, reject it and regenerate before writing the final guide.
 
 Pose rules:
 
 - Keep 小饭团 upright in a front or slight 3/4 front view by default.
-- Express action through short black line hands/arms, two tiny black line feet, tiny props, a small body tilt, or nearby motion marks.
-- Do not change anatomy to fit an action. Avoid crawling, kneeling, sitting with extended legs, running with long legs, side-profile posing, or large gesture poses.
+- Express action through two short black line arms, two tiny black line feet, nearby props, a small body tilt, or detached motion marks.
+- Do not change anatomy to fit an action. Avoid gripping, pointing with fingers, carrying large objects, crawling, kneeling, sitting with extended legs, running with long legs, side-profile posing, large gesture poses, or repeated action-frame copies of 小饭团.
 
-Give the character a concrete action in every image, using the fixed arm style, such as:
+Give the character a concrete action in every image, using the fixed arm style and keeping props separate from the body, such as:
 
 - standing beside a single annotated node
-- walking along a hand-drawn connector line when the scene is a journey
-- holding a tiny magnifying glass over one key detail
-- gently pushing a small object into place
-- pointing at a turning point with one short black line arm
-- arranging two or three objects as a story node
-- adding tape to a tiny note card
-- marking a node with a red underline or colored dot
-- observing, collecting, sorting, comparing, or celebrating with small props and short arms
+- following a hand-drawn connector path with a tiny body tilt and two tiny line feet
+- observing a tiny magnifying glass placed beside one key detail
+- nudging a small object with one short side arm while the other short arm stays visible
+- aiming one short black line arm toward a turning point without fingers
+- leaning toward two or three already-separated objects as a story node
+- standing beside a tape-marked note card, with the tape detached from the body
+- standing near a red underline or colored dot that marks a node
+- observing, comparing, or celebrating with detached small props and two short arms
 
 Do not leave 小饭团 standing passively unless the scene itself is intentionally quiet.
 
@@ -104,16 +116,17 @@ Use this structure when writing image prompts:
 
 ```text
 Create a quiet, low-visual-weight 16:9 inline illustration for [article placement/purpose]. The article text must remain the visual priority.
-Input image/reference: use assets/fantuan-character-reference.png as the identity reference for 小饭团. Preserve the reference mascot's silhouette, face, nori patch, line weight, short rounded black line hands/arms, two tiny black curved line feet, colors, and flat 2D rendering. Use only the mascot identity from the reference; do not copy the square portrait composition. Change only 小饭团's action/pose for this scene.
+Input image/reference: use assets/fantuan-character-model-sheet.png as the primary anatomy/IP model-sheet reference for 小饭团, and use assets/fantuan-character-reference.png as the front-view identity reference. Preserve the reference mascot's silhouette, face, nori patch, line weight, short rounded black line hands/arms, two tiny black curved line feet, colors, and flat 2D rendering. Use only the mascot identity/anatomy from the references; do not copy the square portrait composition or the model-sheet multi-view layout. The final image must contain exactly one 小饭团 unless explicitly requested otherwise. Change only 小饭团's action/pose for this scene.
+Anatomy budget: exactly one 小饭团. Left arm = [one short rounded black side stroke/action]. Right arm = [one short rounded black side stroke/action]. Feet = exactly two tiny dark curved line strokes under the body. No other black strokes, connector lines, motion marks, strings, tools, or props may attach to the body outline or read as extra limbs.
 Scene style: text-only whiteboard annotated-node style, with small separated object nodes, optional thin hand-drawn black connector line, tape scraps, colored dots, red underlines, and sparse handwritten annotations.
 Background: exact fixed color #F4F4F2, clean and calm, with no full-frame scenery and no background variation between images.
 Scene structure: [single-node focus / two-node contrast / multi-node journey], chosen to match the article moment.
 Scene: [one specific focal node / two specific contrast nodes / 3-5 specific journey nodes]. Use connector lines only if the selected structure needs sequence, movement, comparison, causality, or a journey. Use small cutout-like objects, paper cards, tape tabs, colored dots, and red underlines with very soft low-opacity shadows.
 Style split: objects, paper scraps, tape, lighting, and shadows are cutout-like or soft 3D; 小饭团 is a flat 2D line-and-fill illustration, like a sticker character placed into the whiteboard scene.
-Character: 小饭团 uses the loaded reference image as the locked fixed 2D mascot design and must match across every image in the set: compact rounded triangular off-white rice-ball silhouette, upright front or slight 3/4 front view, width about 85-95% of height, simple flat fill, at most 2-3 subtle flat rice-grain marks, two small dark dot eyes, optional tiny mouth only, one fixed dark green-charcoal rounded nori patch centered on the lower front about one-third of body height, two short rounded dark charcoal line hands/arms attached to body sides with no fingers and no elbows, and exactly two tiny dark charcoal curved line feet tucked directly under the body. 小饭团 is [specific action and emotion], expressed through short black line hands/arms, tiny black line feet, a tiny prop, small body tilt, or motion marks without changing anatomy.
-Doodles: sparse hand-drawn connector lines only when needed, plus arrows, circles, motion marks, colored dots, red underlines, and tape marks around the node or nodes.
+Character: 小饭团 uses the loaded model sheet and front-view reference as the locked fixed 2D mascot design and must match across every image in the set: compact rounded triangular off-white rice-ball silhouette, upright front or slight 3/4 front view, width about 85-95% of height, simple flat fill, at most 2-3 subtle flat rice-grain marks, two small dark dot eyes, optional tiny mouth only, one fixed dark green-charcoal rounded nori patch centered on the lower front about one-third of body height, exactly two short rounded dark charcoal line hands/arms attached to body sides with no fingers and no elbows, and exactly two tiny dark charcoal curved line feet tucked directly under the body. 小饭团 is [specific action and emotion], expressed through the written left/right arm budget, tiny black line feet, a tiny nearby prop, small body tilt, or detached motion marks without changing anatomy.
+Doodles: sparse hand-drawn connector lines only when needed, plus arrows, circles, motion marks, colored dots, red underlines, and tape marks around the node or nodes. Keep all doodles detached from 小饭团's body so they do not read as extra arms or legs.
 Text: [none / 2-5 very short handwritten note labels].
 Mood: [specific tone matching the article].
 Composition: at least 55% calm negative space, small separated node(s), low contrast and low saturation, very soft shadows, low visual weight suitable for an article body.
-Avoid: dense text, printed typography, busy full-frame environment, complex city, crowded desk, many objects, many characters, floating island, rocky island, grass, moss, soil, cliffs, plants, stones, terrain chunks, miniature landscape, matte-gray platform, plinth, oversized props, dramatic perspective, strong shadows, saturated colors, poster-like contrast, cover image, hero image, decorative spotlight, plain mascot portrait, generic stock image, 3D 小饭团, realistic rice sculpture, side-profile 小饭团, crawling pose, kneeling pose, sitting with extended legs, running with long legs, changing 小饭团 body shape, stretched body, squashed body, long arms, elbows, fingers, pointing hands, circular hands, mittens, gloves, sleeves, filled oval feet, shoes, toes, stick legs, long thin legs, separated line legs, clothing, accessories, hair, hats, or realistic limbs.
+Avoid: dense text, printed typography, busy full-frame environment, complex city, crowded desk, many objects, many characters, floating island, rocky island, grass, moss, soil, cliffs, plants, stones, terrain chunks, miniature landscape, matte-gray platform, plinth, oversized props, dramatic perspective, strong shadows, saturated colors, poster-like contrast, cover image, hero image, decorative spotlight, plain mascot portrait, generic stock image, 3D 小饭团, realistic rice sculpture, side-profile 小饭团, crawling pose, kneeling pose, sitting with extended legs, running with long legs, changing 小饭团 body shape, stretched body, squashed body, long arms, extra arms, third arms, hidden/back arms, duplicated arm strokes, body-attached motion lines, connector lines touching the body, props fused to the body, hand-held objects requiring fingers, elbows, fingers, pointing hands, circular hands, mittens, gloves, sleeves, filled oval feet, shoes, toes, stick legs, long thin legs, separated line legs, extra feet, clothing, accessories, hair, hats, or realistic limbs.
 ```
