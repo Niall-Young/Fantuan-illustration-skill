@@ -63,8 +63,8 @@ Locked mascot rules:
    - scene/story: whether this is a small story moment or a single explanatory image
    - 小饭团 action: what 小饭团 is doing in the scene
    - 小饭团 anatomy budget: exactly one mascot; left arm action; right arm action; exactly two tiny feet; no extra body-attached marks
-   - 小饭团 reference use: confirm `assets/fantuan-character-model-sheet.png` is used as the anatomy/IP reference and `assets/fantuan-character-reference.png` is used as the front-view identity reference; explain how only the action/pose changes
-   - scene prompt use: choose and describe the whiteboard annotated-node/storyboard scene rules in text; do not use any scene image as a generation reference
+   - 小饭团 reference use: state in the prompt that `assets/fantuan-character-model-sheet.png` is the anatomy/IP reference and `assets/fantuan-character-reference.png` is the front-view identity reference; explain how only the action/pose changes
+   - scene prompt use: encode the whiteboard annotated-node/storyboard rules as generation constraints in text; do not use any scene image as a generation reference
    - scene structure: choose `single-node focus`, `two-node contrast`, or `multi-node journey` based on the article moment
    - style split: what content nodes/props are soft-3D cutout paper objects, what annotation marks stay flat 2D, and how 小饭团 remains flat 2D
    - visual weight: the one main idea, 1-5 small nodes as needed, at least 55% calm negative space, muted color, and soft shadow level
@@ -80,10 +80,11 @@ Locked mascot rules:
    - filename pattern: `fantuan-illustration-01.png`, `fantuan-illustration-02.png`, incrementing from `01`
    - output directory: `images/`
 5. Write `guide.md` after the images are ready.
+6. Do not add a separate image-review phase unless the user explicitly asks for review or iteration.
 
-## Image Prompt Requirements
+## Generation Constraints
 
-Every image prompt must include:
+Treat visual quality requirements as prompt constraints before calling `image_gen`, not as work after generation. Every image prompt must include:
 
 - 16:9 article-illustration composition with the exact fixed background color `#F4F4F2`.
 - Use `assets/fantuan-character-model-sheet.png` as the primary input image / visible reference for 小饭团's anatomy, view consistency, arm/foot limits, and IP model-sheet identity.
@@ -153,26 +154,8 @@ guide.md
 - 提示词摘要：...
 ```
 
-## Completion Requirements
+## Handoff Rules
 
-Before final response, confirm:
+After generation, write `guide.md` and keep the final answer brief: list the image files and the guide path.
 
-- All planned images have matching files in `images/`.
-- `guide.md` references the exact generated filenames.
-- No image relies on large visible text to explain itself.
-- Each image prompt uses the exact fixed background color `#F4F4F2`.
-- Each image reads as a quiet inline article illustration, not a cover, poster, hero image, or attention-grabbing decorative image.
-- Each image uses text-only whiteboard annotated-node/storyboard scene rules: exact `#F4F4F2` background, one or more small nodes, optional hand-drawn connector lines, sparse handwritten annotations, tape/paper details, colored dots, and red underlines.
-- Each prompt avoids matte-gray platforms/plinths, rocky floating islands, grass islands, terrain chunks, or natural landscape bases while allowing article-relevant plant/sprout/grass symbols inside paper nodes.
-- Each image leaves at least 55% calm negative space and avoids dense full-frame scenery.
-- Each image uses muted colors, low contrast, and very soft shadows so the article remains the visual priority.
-- Each image prompt keeps content nodes/props/paper/tape/pins/card stacks as cutout-like soft 3D with visible paper thickness, layering, occlusion, and soft shadows while keeping 小饭团 as a flat 2D illustrated character.
-- Each image prompt limits flat 2D treatment to 小饭团 and annotation marks; it must not make the whole image a flat line-art infographic.
-- Each image was generated with `assets/fantuan-character-model-sheet.png` and `assets/fantuan-character-reference.png` loaded, attached, or otherwise visible as the identity/anatomy references whenever the available image tool supports image references.
-- No scene image reference was loaded or attached; scene style came from the prompt text.
-- Each image prompt constrains 小饭团's mascot anatomy: exactly one mascot, same body shape, same simple face, same lower-front nori patch, exactly two short black line hands/arms, exactly two tiny black line feet, and same low detail level.
-- Each image prompt prevents extra arms, third arms, hidden/back arms, extra black body-attached strokes, hand/finger shapes, extra feet, copied mascot bodies, fused body props, clothing/accessory drift, or 3D body drift.
-- Each image has a specific placement reason.
-- Each image states what 小饭团 is doing.
-- 小饭团 keeps the fixed character design, especially the same short rounded line-arm style.
-- The final answer lists the image files and the guide path.
+Do not inspect, grade, accept, reject, or narrate generated images one by one unless the user explicitly asks for review or iteration. Do not add a post-generation review phase, step-by-step image status, or per-image suitability judgment. The quality rules above are generation constraints, not a separate review workflow.

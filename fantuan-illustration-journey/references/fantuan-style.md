@@ -96,20 +96,20 @@ Do not leave 小饭团 standing passively unless the scene itself is intentional
 - Keep handwritten text short. A typical image can use 2-5 labels, each usually 2-8 Chinese characters or 1-4 English words.
 - Avoid paragraphs, dense captions, long UI labels, printed typography, and text-heavy diagrams.
 
-## Scene Planning
+## Scene Planning Constraints
 
-Each image must answer:
+Plan each image with these constraints before calling image generation:
 
-1. What article moment does this image support?
-2. Is this a small story moment or a single explanatory image?
-3. What is 小饭团 doing?
-4. How does the prompt keep 小饭团's body, face, nori patch, short black line hands/arms, two tiny black line feet, and low detail level identical across images?
-5. Does this article moment need a `single-node focus`, `two-node contrast`, or `multi-node journey`?
-6. If it is a journey or contrast, what thin hand-drawn connector line or arrows clarify the relationship? If it is a single node, what tape tabs, colored dots, red underlines, or note scraps clarify the idea without a connector line?
-7. Which content nodes/props are soft-3D cutout paper objects, which annotations stay flat 2D, and how does 小饭团 remain clearly 2D?
-8. Does the composition keep at least 55% empty `#F4F4F2` background?
-9. What can be removed so the image stays light enough for article reading?
-10. What sparse handwritten short labels help the reader without becoming dense text?
+1. Anchor the image to one clear article moment.
+2. Decide whether the image is a small story moment or a single explanatory image.
+3. Give 小饭团 one concrete action.
+4. Keep 小饭团's body, face, nori patch, short black line hands/arms, two tiny black line feet, and low detail level identical across images in the prompt.
+5. Choose `single-node focus`, `two-node contrast`, or `multi-node journey` to match the article moment.
+6. Use thin hand-drawn connector lines or arrows only for journey, contrast, sequence, movement, comparison, or causality. For a single node, use tape tabs, colored dots, red underlines, or note scraps instead.
+7. Define which content nodes/props are soft-3D cutout paper objects and which annotations stay flat 2D; keep 小饭团 clearly 2D.
+8. Keep at least 55% empty `#F4F4F2` background.
+9. Remove visual elements that make the image too heavy for article reading.
+10. Use only sparse handwritten short labels when they help comprehension without becoming dense text.
 
 Use a multi-node story when the article has process, change, discovery, conflict, or emotion. Use a single-node explanatory image when the article needs one clear concept, object, quote, comparison anchor, or summary.
 
