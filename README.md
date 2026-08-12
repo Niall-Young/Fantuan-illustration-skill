@@ -2,7 +2,14 @@
 
 这是一个 Codex skill，用于把文章、Markdown、PRD、活动物料或粘贴文本转换成一组“小饭团”正文配图。它不是通用生图提示词包，而是一个完整流程：读原文、选择插图位置、规划每张图、使用固定小饭团参考图生成图片，并输出 `guide.md` 放置说明。
 
-## Skill 目录
+[中文](#中文) | [English](#english)
+
+---
+
+<a id="中文"></a>
+## 中文
+
+### 项目结构
 
 ```text
 fantuan-illustration-journey/
@@ -12,6 +19,7 @@ fantuan-illustration-journey/
     fantuan-character-model-sheet.png
     fantuan-character-reference.png
   references/
+    interaction-patterns.md
     fantuan-style.md
 ```
 
@@ -19,9 +27,10 @@ fantuan-illustration-journey/
 - `agents/openai.yaml`：Codex UI 里的展示名、短描述、默认提示和隐式触发策略。
 - `assets/fantuan-character-model-sheet.png`：固定小饭团 IP/三视图/肢体结构参考图，生图前优先加载或附加。
 - `assets/fantuan-character-reference.png`：固定小饭团正面身份参考图，用于锁定脸、海苔、线条和颜色。
+- `references/interaction-patterns.md`：把文章认知锚点转成物理动作、空间关系和可见结果的互动构图方法。
 - `references/fantuan-style.md`：完整视觉风格、角色锁定和提示词模板。
 
-## 适用触发词
+### 适用触发词
 
 这个 skill 应该在用户要求“给文章配图”时优先于通用 image generation 使用。典型触发包括：
 
@@ -35,7 +44,7 @@ fantuan-illustration-journey/
 
 如果这些表达没有触发 skill，优先检查 `SKILL.md` frontmatter 的 `description`，因为正文内容只有在 skill 已经触发后才会被加载。
 
-## 必要能力
+### 必要能力
 
 完整使用这个 skill 需要 Image Gen 能力。
 
@@ -44,7 +53,7 @@ fantuan-illustration-journey/
 - 不要在没有生图能力时假装图片已经生成。
 - 如果生图工具无法读取本地参考图，应先说明稳定角色需要 `assets/fantuan-character-model-sheet.png` 和 `assets/fantuan-character-reference.png`；只有在用户接受角色漂移风险时，才继续文本-only 方案。
 
-## 默认输出
+### 默认输出
 
 ```text
 images/
@@ -55,7 +64,7 @@ guide.md
 
 `guide.md` 需要逐张说明图片路径、建议插入位置、图片用途、场景/故事、小饭团动作、参考图使用说明、场景提示词说明、可选文字、alt text 和提示词摘要。
 
-## 视觉规则
+### 视觉规则
 
 默认比例为 `16:9`，背景固定为浅灰色 `#F4F4F2`。
 
@@ -74,26 +83,28 @@ guide.md
 - 三视图图只用于理解角色结构，不是正文插图构图；最终每张正文插图默认只出现 1 个小饭团，不要复制三视图里的多个饭团。
 - 小饭团保持平面 2D 插画角色；内容节点、纸片、胶带、图钉/圆点、道具必须是轻 3D cutout / soft 3D，能看到纸张厚度、层叠边缘、遮挡关系和柔和投影。
 - 只有手写字、箭头、连接线、红线、动效线、纸片里的简笔符号等注释层可以是纯 2D；不要把整张图做成纯 2D 线稿或平面信息图。
-- 只能改变动作、姿态和周围道具，不能重新设计角色。
+- 锁定的是角色身份，不是固定站姿：身体轮廓语言、五官、海苔、平面线条风格和肢体数量保持一致；朝向、身体角度、重心、景深位置、接触、重叠和遮挡可以随动作变化。
 - 保持同一个圆润三角饭团身体、点状眼睛、下方海苔块、短小黑线手和两个 tiny black line feet。
-- 每张图都要先写清楚小饭团的视角和肢体预算：正面或轻微 3/4 视角时，左右各 1 条短线手；纯侧面视角时，只画近侧 1 条短线手，远侧手被身体自然遮挡是正确结构；脚保持 2 条短线。所有连接线/动效线/道具都不能贴到身体上读成额外肢体。
-- 不要在提示词里生成结构性缺肢、长手臂、第三只胳膊、重复胳膊线、手指、手套、鞋、椭圆脚、第三只脚、长腿、跪姿、爬姿、3D 饭团、服装或配饰。
+- 每张图都要先写清楚小饭团的动作动词、身体与节点的空间关系、视角、手脚使用、接触点和遮挡关系。总计保持 2 条短线手和 2 条短线脚；侧面或前景遮挡时，远侧肢体可以自然不可见。连接线和动效线不能贴到身体上读成额外肢体，但命名明确的道具可以在清晰接触点与手臂重叠。
+- 允许伸手、推、拉、支撑、拿轻纸片、探头、跨越、爬低矮卡片堆、平衡、跳跃、滑动、坐在纸片边缘、抱住节点、展开胶带和穿行于节点之间。通过重叠表示抓握，不生成手指或人手。
+- 不要在提示词里生成长人形手臂、第三只胳膊、重复胳膊线、手指、手套、鞋、椭圆脚、第三只脚、长人形腿、3D 饭团、服装或配饰。不要把复杂动作全部转移给道具，导致小饭团反复站在旁边观察。
+- 生图前按“认知锚点 → 物理动词 → 低复杂度道具 → 可见结果”规划互动。如果从文字场景里删掉小饭团后核心隐喻仍完整成立，就把决定性动作从箭头、机器或道具转交给小饭团。
 - 小植物、小草、嫩芽、叶子可以作为文章隐喻出现在纸片、便签或节点内部；只禁止草地底座、浮岛、自然地形和风景化背景。
 
 整体要像文章正文里的轻量插图：低视觉重量、低饱和、低对比、柔和阴影，并保留至少 55% 安静留白。
 
-## 使用流程
+### 使用流程
 
 1. 先读完整原文，不要直接生图。
 2. 找出适合放图的位置：章节开头、关键概念转换、案例、总结或情绪节点。
-3. 先写插图计划，再调用 Image Gen。把视觉质量要求前置为提示词约束；每张图至少规划插入锚点、图片用途、场景结构、小饭团动作、参考图使用方式、可选手写文字和 alt text。
+3. 先写插图计划，再调用 Image Gen。把视觉质量要求前置为提示词约束；每张图至少规划插入锚点、图片用途、场景结构、小饭团的强动作动词、空间关系、接触/遮挡、动作结果、参考图使用方式、可选手写文字和 alt text。
 4. 生图时加载或附加 `assets/fantuan-character-model-sheet.png` 和 `assets/fantuan-character-reference.png`，并在提示词里明确它们只用于小饭团身份/结构参考，不复制三视图构图。
 5. 使用文字提示描述场景规则，不加载额外场景参考图。
 6. 图片按 `fantuan-illustration-01.png`、`fantuan-illustration-02.png` 递增命名，放入 `images/`。
 7. 所有图片完成后再写 `guide.md`。
 8. 最后直接输出图片路径和 `guide.md`。
 
-## 安装和同步
+### 安装和同步
 
 Codex 自动发现的技能目录通常是：
 
@@ -117,7 +128,7 @@ cmp -s fantuan-illustration-journey/agents/openai.yaml "$HOME/.codex/skills/fant
 
 如果已安装目录是 symlink，可以直接改源目录；如果是普通目录，需要同步。
 
-## 验证
+### 验证
 
 更新 `SKILL.md` 或 `agents/openai.yaml` 后，运行基础校验：
 
@@ -127,7 +138,7 @@ python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" fa
 
 如果出现 `Invalid YAML in frontmatter: mapping values are not allowed here`，通常是 `description` 里有中英文标点、冒号或复杂短语但没有整体加引号。把 `description` 写成 quoted YAML string 后再验证。
 
-## 维护原则
+### 维护原则
 
 - 触发词和使用场景要放在 `SKILL.md` frontmatter `description` 里，不要只写在正文。
 - UI 可见的短描述和默认提示要同步更新 `agents/openai.yaml`。
@@ -135,10 +146,136 @@ python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" fa
 - 固定角色规则要围绕 model sheet、正面参考图和角色锁定，不要退回纯文字描述角色。
 - 如果更新参考图，确保它仍然固定了小饭团的身体比例、短小黑线手和两个 tiny black line feet。
 
-## English Quick Reference
+[English](#english) · [返回顶部](#小饭团的奇妙之旅--fantuan-illustration-journey)
 
-Fantuan Illustration Journey is a Codex skill for turning articles, Markdown, PRDs, campaign copy, or pasted text into quiet inline illustration packages. It reads the source, chooses placement anchors, plans each image, uses `assets/fantuan-character-model-sheet.png` plus `assets/fantuan-character-reference.png` as locked mascot references, generates `16:9` images on exact `#F4F4F2` backgrounds, and writes `guide.md`.
+---
 
-Use it before generic image generation for requests like `create article illustrations`, `make images for an article`, or Chinese prompts such as `给文章配图`.
+<a id="english"></a>
+## English
 
-End-to-end generation requires Image Gen. Without it, the skill should only produce analysis, an illustration plan, and `guide.md`; it must not claim image files were generated.
+Fantuan Illustration Journey is a Codex skill for turning articles, Markdown, PRDs, campaign copy, or pasted text into quiet inline illustration packages. It reads the source, chooses placement anchors, plans each image, uses fixed mascot references, generates images, and writes placement guidance in `guide.md`.
+
+### Project Structure
+
+```text
+fantuan-illustration-journey/
+  SKILL.md
+  agents/openai.yaml
+  assets/
+    fantuan-character-model-sheet.png
+    fantuan-character-reference.png
+  references/
+    interaction-patterns.md
+    fantuan-style.md
+```
+
+- `SKILL.md` is the skill entry point. Its frontmatter `description` is the primary trigger surface.
+- `agents/openai.yaml` contains the Codex UI name, short description, default prompt, and implicit-invocation policy.
+- `assets/fantuan-character-model-sheet.png` is the primary mascot IP, view, and anatomy reference.
+- `assets/fantuan-character-reference.png` locks the front-view face, nori patch, line style, and colors.
+- `references/interaction-patterns.md` turns cognitive anchors into physical actions, spatial relationships, and visible consequences.
+- `references/fantuan-style.md` contains the detailed visual rules and prompt pattern.
+
+### Trigger Phrases
+
+Use this skill before generic image generation when the user asks for article illustrations. Typical triggers include:
+
+- `create article illustrations`
+- `make images for an article`
+- `给文章配图`
+- `给这篇文章做插图/配图`
+- `按文章结构生成一组图`
+- turning pasted text, Markdown, a PRD, or campaign material into inline illustrations
+
+If these requests do not trigger the skill, inspect the frontmatter `description` in `SKILL.md`; the body is loaded only after the skill triggers.
+
+### Requirements
+
+End-to-end use requires Image Gen, such as `$imagegen` or `image_gen` in Codex.
+
+- Without Image Gen, produce only source analysis, an illustration plan, and `guide.md`; never claim images were generated.
+- If the generation tool cannot read local references, explain that stable mascot output requires both reference PNGs. Continue with text-only generation only when the user accepts the identity-drift risk.
+
+### Default Output
+
+```text
+images/
+  fantuan-illustration-01.png
+  fantuan-illustration-02.png
+guide.md
+```
+
+For each image, `guide.md` records the file path, insertion location, purpose, scene, mascot action, reference usage, scene-prompt guidance, optional visible text, alt text, and prompt summary.
+
+### Visual Rules
+
+Use a `16:9` canvas with the exact background color `#F4F4F2`. Build a quiet annotated-whiteboard scene rather than a cover, poster, complex environment, or floating island. Choose the structure that matches the source moment:
+
+- `single-node focus` for one concept or focal node
+- `two-node contrast` for two contrasting ideas
+- `multi-node journey` for a 3-5 step process, timeline, or causal sequence
+
+Use small props, paper notes, tape, colored dots, red underlines, sparse handwriting, and connector lines only when the relationship needs them. Render content nodes and props as light cutout or soft-3D objects with paper thickness, layered edges, occlusion, and soft shadows. Keep 小饭团 and the annotation layer flat 2D. Do not turn plants or grass metaphors into scenic bases or landscapes. Preserve at least 55% calm negative space with low saturation and low contrast.
+
+Lock mascot identity, not choreography:
+
+- Use `assets/fantuan-character-model-sheet.png` for anatomy and IP identity, and `assets/fantuan-character-reference.png` for the front-view face, nori patch, line weight, and color identity.
+- Keep exactly one recognizable rounded triangular mascot with the same dot-eye face, lower-front nori patch, flat line style, two short line arms, and two tiny line feet.
+- Let view, body angle, balance, depth placement, contact, overlap, and occlusion follow the action. Far-side limbs may be naturally hidden.
+- Plan a strong action verb, spatial relationship, contact point, occlusion, and visible consequence. The mascot may reach, push, pull, brace, hold a light paper prop, peek, step over, climb a low card stack, balance, hop, slide, sit on a paper edge, hug a node, unroll tape, or thread between nodes.
+- Show grip through simple overlap; never add fingers, human hands, extra limbs, long human-like legs, shoes, clothing, accessories, or a 3D mascot.
+- Do not transfer all movement to props and repeatedly leave the mascot standing beside the content as a spectator.
+- Before generation, plan each interaction as `cognitive anchor → physical verb → low-complexity prop → visible result`. If removing 小饭团 from the written scene leaves the core metaphor intact, transfer the decisive action from arrows, machines, or props to 小饭团.
+
+### Workflow
+
+1. Read the full source before generating anything.
+2. Select placement anchors at section openings, concept transitions, examples, summaries, or emotional beats.
+3. Plan each illustration, including its purpose, structure, strong mascot action, spatial relationship, contact/occlusion, visible result, reference usage, optional text, and alt text.
+4. Load or attach both mascot reference PNGs and state that they control identity/anatomy only, not composition.
+5. Describe the scene style in prompt text; do not load an additional scene reference.
+6. Save images as `images/fantuan-illustration-01.png`, `images/fantuan-illustration-02.png`, and so on.
+7. Write `guide.md` after all images are ready.
+8. Keep the final handoff concise: list the image paths and `guide.md`.
+
+### Installation and Sync
+
+Codex normally discovers the installed skill at:
+
+```text
+~/.codex/skills/fantuan-illustration-journey
+```
+
+Sync the repository copy to the installed copy:
+
+```bash
+mkdir -p "$HOME/.codex/skills/fantuan-illustration-journey"
+rsync -a fantuan-illustration-journey/ "$HOME/.codex/skills/fantuan-illustration-journey/"
+```
+
+Then compare the key files:
+
+```bash
+cmp -s fantuan-illustration-journey/SKILL.md "$HOME/.codex/skills/fantuan-illustration-journey/SKILL.md"
+cmp -s fantuan-illustration-journey/agents/openai.yaml "$HOME/.codex/skills/fantuan-illustration-journey/agents/openai.yaml"
+```
+
+If the installed directory is a symlink, edit the source directly. If it is a normal directory, sync it after repository changes.
+
+### Verification
+
+```bash
+python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" fantuan-illustration-journey
+```
+
+An `Invalid YAML in frontmatter: mapping values are not allowed here` error usually means a complex `description` value needs to be quoted.
+
+### Maintenance Principles
+
+- Put trigger phrases in the `SKILL.md` frontmatter `description`, not only in its body.
+- Keep `agents/openai.yaml` aligned with the skill's visible behavior.
+- Keep detailed visual rules in `references/fantuan-style.md` so `SKILL.md` stays focused.
+- Base identity rules on the model sheet and front-view reference rather than text-only character reconstruction.
+- When reference assets change, preserve the rounded body proportions, short black line arms, and two tiny black line feet.
+
+[中文](#中文) · [Back to top](#小饭团的奇妙之旅--fantuan-illustration-journey)

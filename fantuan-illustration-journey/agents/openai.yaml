@@ -1,7 +1,4 @@
 interface:
   display_name: "小饭团的奇妙之旅"
-  short_description: "用固定小饭团和白底注释式场景给文章配图"
-  default_prompt: "Use $fantuan-illustration-journey when I ask to 给文章配图 or create article illustrations: read the source, choose insertion points, load assets/fantuan-character-model-sheet.png plus assets/fantuan-character-reference.png as fixed mascot references, keep 小饭团 flat 2D, make content nodes soft-3D cutout paper/props with depth cues, allow article-relevant plant/sprout symbols inside paper nodes, then generate quiet 16:9 #F4F4F2 illustrations plus guide.md."
-
-policy:
-  allow_implicit_invocation: true
+  short_description: "让固定形象的小饭团主动参与画面叙事，生成有互动感的文章配图"
+  default_prompt: "Use $fantuan-illustration-journey when I ask to 给文章配图 or create article illustrations: read the source, choose insertion points, load assets/fantuan-character-model-sheet.png plus assets/fantuan-character-reference.png as fixed identity references, keep 小饭团 flat 2D and recognizable while giving it varied whole-body interaction with the nodes and props, make content nodes soft-3D cutout paper/props with depth cues, then generate quiet 16:9 #F4F4F2 illustrations plus guide.md."
