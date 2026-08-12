@@ -1,4 +1,4 @@
 interface:
   display_name: "小饭团的奇妙之旅"
-  short_description: "生成有互动感的小饭团文章配图，并检查角色结构一致性"
-  default_prompt: "Use $fantuan-illustration-journey when I ask to 给文章配图 or create article illustrations: read the source, choose insertion points, load both fixed mascot references, keep 小饭团 flat 2D and actively interacting with nodes and props, generate quiet 16:9 #F4F4F2 illustrations, inspect final mascot anatomy, regenerate only failed images within the bounded retry limit, then deliver accepted images plus guide.md."
+  short_description: "生成互动小饭团文章配图，并用独立像素证据验收角色结构"
+  default_prompt: "Use $fantuan-illustration-journey to turn my article into interactive 小饭团 illustrations: load both mascot references, keep candidates temporary, require isolated per-arm pixel evidence, repair failed limbs before one full regeneration, and deliver only accepted images plus guide.md."

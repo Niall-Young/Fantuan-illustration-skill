@@ -25,11 +25,11 @@ fantuan-illustration-journey/
 ```
 
 - `SKILL.md`：Codex 实际读取的技能入口。frontmatter `description` 是最重要的触发表面。
-- `agents/openai.yaml`：Codex UI 里的展示名、短描述、默认提示和隐式触发策略。
+- `agents/openai.yaml`：Codex UI 里的展示名、短描述和默认提示。
 - `assets/fantuan-character-model-sheet.png`：固定小饭团 IP/三视图/肢体结构参考图，生图前优先加载或附加。
 - `assets/fantuan-character-reference.png`：固定小饭团正面身份参考图，用于锁定脸、海苔、线条和颜色。
 - `references/interaction-patterns.md`：把文章认知锚点转成物理动作、空间关系和可见结果的互动构图方法。
-- `references/mascot-quality-gate.md`：生成后检查小饭团客观 IP 结构，并对失败图片执行有限重生成。
+- `references/mascot-quality-gate.md`：用独立检查者和逐臂像素证据验收客观 IP 结构，并驱动“局部修复 → 整图重生”的有限重试。
 - `references/fantuan-style.md`：完整视觉风格、角色锁定和提示词模板。
 
 ### 适用触发词
@@ -102,11 +102,13 @@ guide.md
 3. 先写插图计划，再调用 Image Gen。把视觉质量要求前置为提示词约束；每张图至少规划插入锚点、图片用途、场景结构、小饭团的强动作动词、空间关系、接触/遮挡、动作结果、参考图使用方式、可选手写文字和 alt text。
 4. 生图时加载或附加 `assets/fantuan-character-model-sheet.png` 和 `assets/fantuan-character-reference.png`，并在提示词里明确它们只用于小饭团身份/结构参考，不复制三视图构图。
 5. 使用文字提示描述场景规则，不加载额外场景参考图。
-6. 图片按 `fantuan-illustration-01.png`、`fantuan-illustration-02.png` 递增命名，放入 `images/`。
-7. 每张图生成后查看最终像素，按 `references/mascot-quality-gate.md` 检查角色结构。可见手必须是独立、深色、短而圆润的单线条；白色/米色尖手、身体凸起、填充手掌、人手、额外肢体或道具粘连都判定失败。
-8. 失败时只重生成该张，保持原文章锚点、隐喻、构图和动作，仅追加具体缺陷纠错；每张最多追加 2 次，总计最多 3 次尝试。
-9. 达到上限仍失败时停止并报告，不把失败图片作为成功结果交付。
-10. 所有通过的图片完成后再写 `guide.md`，最后直接输出通过图片的路径和说明文件。
+6. 每次候选图先写入临时路径，不直接进入正式 `images/`。
+7. 打开候选图的最终原始像素；角色或手臂太小时先看局部放大。优先让全新独立检查者只接收当前图片、两张角色参考图和 `references/mascot-quality-gate.md`，不接收提示词、动作规划、生成者结论或上一轮 `PASS`。
+8. 检查者必须填写内部逐臂证据表：屏幕左/右手臂分别记录状态、附着点、终点、开放单线/闭合填充几何、颜色和遮挡证据。默认 `FAIL`；字段不确定、存在失败代码或只有自由文本结论都不能通过。
+9. 自然遮挡只有在像素中能指出遮挡物、边界和线条进入/远侧附着隐藏位置时才允许通过。“没看到手”或“看不清”分别命中遮挡未证实或证据不清，不能推断为正确。
+10. 失败重试顺序固定：第 1 次原始生成；第 2 次优先只编辑原图的角色肢体并保持构图、动作、文字和道具不变；再失败时第 3 次从原始提示词整图重生成，并加入当前失败代码的具体纠错。编辑不可用时，第 2 次可直接整图重生，总上限仍为 3 次。
+11. 每次尝试都由新检查者从像素重新判断。只有通过的候选才复制或移动为 `images/fantuan-illustration-NN.png`；第 3 次仍失败的槽位不写入 `guide.md`，也不作为成功图片交付。
+12. 内部证据不另存质量报告。所有通过的图片完成后再写 `guide.md`，最后直接输出通过图片的路径和说明文件。
 
 ### 安装和同步
 
@@ -175,11 +177,11 @@ fantuan-illustration-journey/
 ```
 
 - `SKILL.md` is the skill entry point. Its frontmatter `description` is the primary trigger surface.
-- `agents/openai.yaml` contains the Codex UI name, short description, default prompt, and implicit-invocation policy.
+- `agents/openai.yaml` contains the Codex UI name, short description, and default prompt.
 - `assets/fantuan-character-model-sheet.png` is the primary mascot IP, view, and anatomy reference.
 - `assets/fantuan-character-reference.png` locks the front-view face, nori patch, line style, and colors.
 - `references/interaction-patterns.md` turns cognitive anchors into physical actions, spatial relationships, and visible consequences.
-- `references/mascot-quality-gate.md` inspects objective mascot IP structure after generation and applies bounded regeneration to failed images.
+- `references/mascot-quality-gate.md` accepts objective mascot structure through an isolated reviewer and per-arm pixel evidence, then drives bounded edit-before-regenerate retries.
 - `references/fantuan-style.md` contains the detailed visual rules and prompt pattern.
 
 ### Trigger Phrases
@@ -240,11 +242,13 @@ Lock mascot identity, not choreography:
 3. Plan each illustration, including its purpose, structure, strong mascot action, spatial relationship, contact/occlusion, visible result, reference usage, optional text, and alt text.
 4. Load or attach both mascot reference PNGs and state that they control identity/anatomy only, not composition.
 5. Describe the scene style in prompt text; do not load an additional scene reference.
-6. Save images as `images/fantuan-illustration-01.png`, `images/fantuan-illustration-02.png`, and so on.
-7. Inspect the final pixels of every generated image with `references/mascot-quality-gate.md`. Every visible arm must be a separate, dark, short, rounded single-line stroke. Reject white/body-colored pointed hands or protrusions, filled palms, human hands, extra limbs, and ambiguous prop-body fusion.
-8. Regenerate only the failed image while preserving its article anchor, metaphor, composition, and action; append one defect-specific correction. Allow at most two additional attempts, for three total attempts per image.
-9. If the image still fails, stop and report it as unresolved rather than delivering the rejected version as successful.
-10. Write `guide.md` for accepted images, then keep the final handoff concise: list accepted image paths and the guide.
+6. Write every candidate to a temporary path rather than directly into formal `images/`.
+7. Open the candidate's final original pixels and inspect a local enlargement when the mascot or either arm is too small. Prefer a fresh independent reviewer that receives only the current image, both mascot references, and `references/mascot-quality-gate.md`—never the prompt, action plan, generator conclusion, or an earlier `PASS`.
+8. Require the internal per-arm evidence structure. For the screen-left and screen-right arms, record state, attachment, endpoint, open-stroke versus closed/filled geometry, color, and occlusion evidence. The default is `FAIL`; uncertain fields, any failure code, or a free-text-only conclusion cannot pass.
+9. Accept natural occlusion only when the pixels identify the occluder, boundary, and line entry or fully hidden far-side attachment region. Mere absence or blur is unproven occlusion or unclear evidence, not a pass.
+10. Follow the fixed retry order: Attempt 1 is the original generation; Attempt 2 edits only mascot limbs while preserving composition, action, text, and props; Attempt 3 regenerates the whole image from the original prompt with current code-specific corrections. If editing is unavailable, Attempt 2 may regenerate the image; the maximum remains three total attempts.
+11. Use a new reviewer for every attempt. Move or copy only a passed candidate to `images/fantuan-illustration-NN.png`. After a third failure, omit the unresolved slot from `guide.md` and never deliver a rejected candidate as successful.
+12. Keep evidence internal rather than creating a quality-report file. Write `guide.md` after accepted images are ready, then list only accepted image paths and the guide.
 
 ### Installation and Sync
 

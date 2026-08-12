@@ -1,6 +1,6 @@
 ---
 name: fantuan-illustration-journey
-description: "Create article and material illustration packages in the 小饭团的奇妙之旅 style. Use when the user asks in Chinese or English to 给文章配图, 给这篇文章做插图/配图, 按文章结构生成一组图, 为正文插图, create article illustrations, make images for an article, or turn pasted text/Markdown/PRDs/campaign materials into inline illustrations. Trigger before generic imagegen: read the source, choose placement anchors, plan each brief, load assets/fantuan-character-model-sheet.png as the mascot anatomy/IP sheet plus assets/fantuan-character-reference.png as the front-view identity reference, keep one flat 2D mascot recognizable while giving it expressive whole-body interaction with the scene, verify generated mascot anatomy from the final pixels with bounded per-image regeneration, and use soft-3D cutout paper/object nodes on exact #F4F4F2, then produce accepted images/ plus guide.md."
+description: "Create article and material illustration packages in the 小饭团的奇妙之旅 style. Use when the user asks in Chinese or English to 给文章配图, 给这篇文章做插图/配图, 按文章结构生成一组图, 为正文插图, create article illustrations, make images for an article, or turn pasted text/Markdown/PRDs/campaign materials into inline illustrations. Trigger before generic imagegen: read the source, choose placement anchors, plan each brief, load assets/fantuan-character-model-sheet.png as the mascot anatomy/IP sheet plus assets/fantuan-character-reference.png as the front-view identity reference, keep one flat 2D mascot recognizable while giving it expressive whole-body interaction with the scene, require fresh pixel-only per-arm evidence before acceptance, repair then regenerate failed candidates within three attempts, and use soft-3D cutout paper/object nodes on exact #F4F4F2, then produce accepted images/ plus guide.md."
 ---
 
 # 小饭团的奇妙之旅
@@ -9,7 +9,7 @@ description: "Create article and material illustration packages in the 小饭团
 
 Use this skill to turn an article, document, PRD, content draft, campaign material, or pasted text into a complete illustration package: planned insertion points, generated images, and a Markdown guide explaining where to place each image.
 
-Always read `references/fantuan-style.md` before writing image prompts or final placement guidance. Read `references/interaction-patterns.md` when planning what 小饭团 does and how it participates in the composition. Read `references/mascot-quality-gate.md` before generating so every output receives the same bounded post-generation identity inspection. Use `assets/fantuan-character-model-sheet.png` as the primary mascot anatomy/IP reference and `assets/fantuan-character-reference.png` as the front-view identity reference whenever the tool supports reference images. Scene style is prompt text only, not an image reference.
+Always read `references/fantuan-style.md` before writing image prompts or final placement guidance. Read `references/interaction-patterns.md` when planning what 小饭团 does and how it participates in the composition. Read `references/mascot-quality-gate.md` before generating; its isolated-review input boundary, mandatory per-arm evidence structure, default-fail rule, and three-attempt state machine are non-optional. Use `assets/fantuan-character-model-sheet.png` as the primary mascot anatomy/IP reference and `assets/fantuan-character-reference.png` as the front-view identity reference whenever the tool supports reference images. Scene style is prompt text only, not an image reference.
 
 Use `image_gen` only as the downstream generation tool. Do not replace this skill's article reading, placement planning, prompt planning, file naming, or guide-writing workflow with a generic image generation flow.
 
@@ -80,13 +80,22 @@ Locked mascot rules:
    - change the scene-specific choreography through body angle, facing direction, balance, depth placement, contact, overlap/occlusion, arm direction, foot placement, nearby props, and sparse detached motion marks
    - build the scene as a whiteboard annotated-node/storyboard composition, not a platform, diorama, or floating island; content cards, stacks, notes, tape, pins, dots, and props must have light cutout/soft-3D depth cues; use flat 2D connector lines only when the idea needs sequence, movement, comparison, or causality
    - default aspect ratio: `16:9`
-   - filename pattern: `fantuan-illustration-01.png`, `fantuan-illustration-02.png`, incrementing from `01`
-   - output directory: `images/`
-5. After each generated image, inspect the final pixels using `references/mascot-quality-gate.md`:
-   - accept it only when the mascot passes every mandatory identity check
-   - when it fails, regenerate only that image with the same scene/action plus one defect-specific correction
-   - allow at most 2 additional attempts for that image; after 3 total attempts, stop and report it as unresolved instead of delivering a failed image
-6. Write `guide.md` after the accepted images are ready. Do not list a rejected attempt as a completed image.
+   - candidate location: a temporary file outside the formal `images/` path
+   - accepted filename pattern: `fantuan-illustration-01.png`, `fantuan-illustration-02.png`, incrementing from `01`
+   - accepted output directory: `images/`
+5. After every candidate, execute `references/mascot-quality-gate.md` exactly:
+   - open the final image at original pixels and use a local enlargement when either arm is too small or unclear
+   - prefer a fresh independent reviewer that receives only the candidate, both mascot references, and the quality gate; otherwise use the evidence-complete `self_fallback`
+   - require the full internal YAML evidence structure with separate screen-left and screen-right arm findings; free-text `PASS/FAIL` is invalid
+   - start from `FAIL`; accept only when every required field is determinate, all local verdicts pass, and `failure_codes` is empty
+   - treat occlusion as valid only when the pixels prove the occluder, boundary, and entry or fully hidden far-side attachment region
+6. Follow the fixed retry state machine for each image slot:
+   - Attempt 1: original generation to a temporary path
+   - Attempt 2 after failure: edit only mascot limbs in the rejected image while preserving composition, action, text, props, and other pixels; if image editing is unavailable, regenerate from the original prompt with code-specific corrections
+   - Attempt 3 after another failure: regenerate the whole image from the original prompt plus the current failure-code corrections
+   - use a new reviewer for every attempt; never exceed 3 total attempts
+7. Move or copy only a passed candidate into `images/`. After a third failure, leave the slot unresolved, omit it from `guide.md`, and do not deliver any rejected attempt as successful.
+8. Write `guide.md` only after the accepted images are in their formal paths.
 
 ## Generation Constraints
 
@@ -118,7 +127,7 @@ Keep the negative block compact so it does not overpower the action. Avoid four 
 
 ## Output Contract
 
-Create this structure in the user's requested output location:
+Create this structure in the user's requested output location using accepted images only:
 
 ```text
 images/
@@ -163,4 +172,4 @@ guide.md
 
 ## Handoff Rules
 
-After generation and the mascot identity gate, write `guide.md` and keep the final answer brief: list accepted image files and the guide path. Do not narrate routine pass results. If an image remains unresolved after the retry limit, identify that file/slot and the final objective defect instead of presenting it as completed.
+After generation and evidence-based mascot acceptance, write `guide.md` and keep the final answer brief: list accepted image files and the guide path. Do not expose the internal evidence table or narrate routine pass results. If an image remains unresolved after the retry limit, identify that slot and its final objective failure codes instead of presenting it as completed.
