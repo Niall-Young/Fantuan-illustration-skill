@@ -20,6 +20,7 @@ fantuan-illustration-journey/
     fantuan-character-reference.png
   references/
     interaction-patterns.md
+    mascot-quality-gate.md
     fantuan-style.md
 ```
 
@@ -28,6 +29,7 @@ fantuan-illustration-journey/
 - `assets/fantuan-character-model-sheet.png`：固定小饭团 IP/三视图/肢体结构参考图，生图前优先加载或附加。
 - `assets/fantuan-character-reference.png`：固定小饭团正面身份参考图，用于锁定脸、海苔、线条和颜色。
 - `references/interaction-patterns.md`：把文章认知锚点转成物理动作、空间关系和可见结果的互动构图方法。
+- `references/mascot-quality-gate.md`：生成后检查小饭团客观 IP 结构，并对失败图片执行有限重生成。
 - `references/fantuan-style.md`：完整视觉风格、角色锁定和提示词模板。
 
 ### 适用触发词
@@ -101,8 +103,10 @@ guide.md
 4. 生图时加载或附加 `assets/fantuan-character-model-sheet.png` 和 `assets/fantuan-character-reference.png`，并在提示词里明确它们只用于小饭团身份/结构参考，不复制三视图构图。
 5. 使用文字提示描述场景规则，不加载额外场景参考图。
 6. 图片按 `fantuan-illustration-01.png`、`fantuan-illustration-02.png` 递增命名，放入 `images/`。
-7. 所有图片完成后再写 `guide.md`。
-8. 最后直接输出图片路径和 `guide.md`。
+7. 每张图生成后查看最终像素，按 `references/mascot-quality-gate.md` 检查角色结构。可见手必须是独立、深色、短而圆润的单线条；白色/米色尖手、身体凸起、填充手掌、人手、额外肢体或道具粘连都判定失败。
+8. 失败时只重生成该张，保持原文章锚点、隐喻、构图和动作，仅追加具体缺陷纠错；每张最多追加 2 次，总计最多 3 次尝试。
+9. 达到上限仍失败时停止并报告，不把失败图片作为成功结果交付。
+10. 所有通过的图片完成后再写 `guide.md`，最后直接输出通过图片的路径和说明文件。
 
 ### 安装和同步
 
@@ -166,6 +170,7 @@ fantuan-illustration-journey/
     fantuan-character-reference.png
   references/
     interaction-patterns.md
+    mascot-quality-gate.md
     fantuan-style.md
 ```
 
@@ -174,6 +179,7 @@ fantuan-illustration-journey/
 - `assets/fantuan-character-model-sheet.png` is the primary mascot IP, view, and anatomy reference.
 - `assets/fantuan-character-reference.png` locks the front-view face, nori patch, line style, and colors.
 - `references/interaction-patterns.md` turns cognitive anchors into physical actions, spatial relationships, and visible consequences.
+- `references/mascot-quality-gate.md` inspects objective mascot IP structure after generation and applies bounded regeneration to failed images.
 - `references/fantuan-style.md` contains the detailed visual rules and prompt pattern.
 
 ### Trigger Phrases
@@ -235,8 +241,10 @@ Lock mascot identity, not choreography:
 4. Load or attach both mascot reference PNGs and state that they control identity/anatomy only, not composition.
 5. Describe the scene style in prompt text; do not load an additional scene reference.
 6. Save images as `images/fantuan-illustration-01.png`, `images/fantuan-illustration-02.png`, and so on.
-7. Write `guide.md` after all images are ready.
-8. Keep the final handoff concise: list the image paths and `guide.md`.
+7. Inspect the final pixels of every generated image with `references/mascot-quality-gate.md`. Every visible arm must be a separate, dark, short, rounded single-line stroke. Reject white/body-colored pointed hands or protrusions, filled palms, human hands, extra limbs, and ambiguous prop-body fusion.
+8. Regenerate only the failed image while preserving its article anchor, metaphor, composition, and action; append one defect-specific correction. Allow at most two additional attempts, for three total attempts per image.
+9. If the image still fails, stop and report it as unresolved rather than delivering the rejected version as successful.
+10. Write `guide.md` for accepted images, then keep the final handoff concise: list accepted image paths and the guide.
 
 ### Installation and Sync
 

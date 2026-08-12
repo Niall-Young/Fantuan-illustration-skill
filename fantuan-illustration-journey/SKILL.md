@@ -1,6 +1,6 @@
 ---
 name: fantuan-illustration-journey
-description: "Create article and material illustration packages in the 小饭团的奇妙之旅 style. Use when the user asks in Chinese or English to 给文章配图, 给这篇文章做插图/配图, 按文章结构生成一组图, 为正文插图, create article illustrations, make images for an article, or turn pasted text/Markdown/PRDs/campaign materials into inline illustrations. Trigger before generic imagegen: read the source, choose placement anchors, plan each brief, load assets/fantuan-character-model-sheet.png as the mascot anatomy/IP sheet plus assets/fantuan-character-reference.png as the front-view identity reference, keep one flat 2D mascot recognizable while giving it expressive whole-body interaction with the scene, and use soft-3D cutout paper/object nodes on exact #F4F4F2, then produce images/ plus guide.md."
+description: "Create article and material illustration packages in the 小饭团的奇妙之旅 style. Use when the user asks in Chinese or English to 给文章配图, 给这篇文章做插图/配图, 按文章结构生成一组图, 为正文插图, create article illustrations, make images for an article, or turn pasted text/Markdown/PRDs/campaign materials into inline illustrations. Trigger before generic imagegen: read the source, choose placement anchors, plan each brief, load assets/fantuan-character-model-sheet.png as the mascot anatomy/IP sheet plus assets/fantuan-character-reference.png as the front-view identity reference, keep one flat 2D mascot recognizable while giving it expressive whole-body interaction with the scene, verify generated mascot anatomy from the final pixels with bounded per-image regeneration, and use soft-3D cutout paper/object nodes on exact #F4F4F2, then produce accepted images/ plus guide.md."
 ---
 
 # 小饭团的奇妙之旅
@@ -9,7 +9,7 @@ description: "Create article and material illustration packages in the 小饭团
 
 Use this skill to turn an article, document, PRD, content draft, campaign material, or pasted text into a complete illustration package: planned insertion points, generated images, and a Markdown guide explaining where to place each image.
 
-Always read `references/fantuan-style.md` before writing image prompts or final placement guidance. Read `references/interaction-patterns.md` when planning what 小饭团 does and how it participates in the composition. Use `assets/fantuan-character-model-sheet.png` as the primary mascot anatomy/IP reference and `assets/fantuan-character-reference.png` as the front-view identity reference whenever the tool supports reference images. Scene style is prompt text only, not an image reference.
+Always read `references/fantuan-style.md` before writing image prompts or final placement guidance. Read `references/interaction-patterns.md` when planning what 小饭团 does and how it participates in the composition. Read `references/mascot-quality-gate.md` before generating so every output receives the same bounded post-generation identity inspection. Use `assets/fantuan-character-model-sheet.png` as the primary mascot anatomy/IP reference and `assets/fantuan-character-reference.png` as the front-view identity reference whenever the tool supports reference images. Scene style is prompt text only, not an image reference.
 
 Use `image_gen` only as the downstream generation tool. Do not replace this skill's article reading, placement planning, prompt planning, file naming, or guide-writing workflow with a generic image generation flow.
 
@@ -82,7 +82,11 @@ Locked mascot rules:
    - default aspect ratio: `16:9`
    - filename pattern: `fantuan-illustration-01.png`, `fantuan-illustration-02.png`, incrementing from `01`
    - output directory: `images/`
-5. Write `guide.md` after the images are ready.
+5. After each generated image, inspect the final pixels using `references/mascot-quality-gate.md`:
+   - accept it only when the mascot passes every mandatory identity check
+   - when it fails, regenerate only that image with the same scene/action plus one defect-specific correction
+   - allow at most 2 additional attempts for that image; after 3 total attempts, stop and report it as unresolved instead of delivering a failed image
+6. Write `guide.md` after the accepted images are ready. Do not list a rejected attempt as a completed image.
 
 ## Generation Constraints
 
@@ -159,4 +163,4 @@ guide.md
 
 ## Handoff Rules
 
-After generation, write `guide.md` and keep the final answer brief: list the image files and the guide path.
+After generation and the mascot identity gate, write `guide.md` and keep the final answer brief: list accepted image files and the guide path. Do not narrate routine pass results. If an image remains unresolved after the retry limit, identify that file/slot and the final objective defect instead of presenting it as completed.
