@@ -87,7 +87,7 @@ guide.md
 - 只有手写字、箭头、连接线、红线、动效线、纸片里的简笔符号等注释层可以是纯 2D；不要把整张图做成纯 2D 线稿或平面信息图。
 - 锁定的是角色身份，不是固定站姿：身体轮廓语言、五官、海苔、平面线条风格和肢体数量保持一致；朝向、身体角度、重心、景深位置、接触、重叠和遮挡可以随动作变化。
 - 保持同一个圆润三角饭团身体、点状眼睛、下方海苔块、短小黑线手和两个 tiny black line feet。
-- 每张图都要先写清楚小饭团的动作动词、身体与节点的空间关系、视角、手脚使用、接触点和遮挡关系。总计保持 2 条短线手和 2 条短线脚；侧面或前景遮挡时，远侧肢体可以自然不可见。连接线和动效线不能贴到身体上读成额外肢体，但命名明确的道具可以在清晰接触点与手臂重叠。
+- 每张图都要先写清楚小饭团的动作动词、身体与节点的空间关系、视角、手脚使用、接触点和遮挡关系。总计保持 2 条短线手和 2 条短线脚；这是角色结构预算，不是可见数量要求。侧面或前景遮挡时，远侧肢体可以自然不可见，不得为了展示两只手而补画。连接线和动效线不能贴到身体上读成额外肢体，但命名明确的道具可以在清晰接触点与手臂重叠。
 - 允许伸手、推、拉、支撑、拿轻纸片、探头、跨越、爬低矮卡片堆、平衡、跳跃、滑动、坐在纸片边缘、抱住节点、展开胶带和穿行于节点之间。通过重叠表示抓握，不生成手指或人手。
 - 不要在提示词里生成长人形手臂、第三只胳膊、重复胳膊线、手指、手套、鞋、椭圆脚、第三只脚、长人形腿、3D 饭团、服装或配饰。不要把复杂动作全部转移给道具，导致小饭团反复站在旁边观察。
 - 生图前按“认知锚点 → 物理动词 → 低复杂度道具 → 可见结果”规划互动。如果从文字场景里删掉小饭团后核心隐喻仍完整成立，就把决定性动作从箭头、机器或道具转交给小饭团。
@@ -105,8 +105,8 @@ guide.md
 6. 每次候选图先写入临时路径，不直接进入正式 `images/`。
 7. 打开候选图的最终原始像素；角色或手臂太小时先看局部放大。优先让全新独立检查者只接收当前图片、两张角色参考图和 `references/mascot-quality-gate.md`，不接收提示词、动作规划、生成者结论或上一轮 `PASS`。
 8. 检查者必须填写内部逐臂证据表：屏幕左/右手臂分别记录状态、附着点、终点、开放单线/闭合填充几何、颜色和遮挡证据。默认 `FAIL`；字段不确定、存在失败代码或只有自由文本结论都不能通过。
-9. 自然遮挡只有在像素中能指出遮挡物、边界和线条进入/远侧附着隐藏位置时才允许通过。“没看到手”或“看不清”分别命中遮挡未证实或证据不清，不能推断为正确。
-10. 失败重试顺序固定：第 1 次原始生成；第 2 次优先只编辑原图的角色肢体并保持构图、动作、文字和道具不变；再失败时第 3 次从原始提示词整图重生成，并加入当前失败代码的具体纠错。编辑不可用时，第 2 次可直接整图重生，总上限仍为 3 次。
+9. 自然遮挡可由三种像素关系证明：手臂线条进入遮挡物；前景道具完整覆盖远侧附着区和短臂路径；侧视/3/4 视角中身体完整隐藏远侧区域。前景道具完整覆盖时不要求看到入口线条，但必须记录重叠边界、覆盖区域和视角/接触关系。仅仅“没看到手”、道具在附近或画面模糊仍不能通过。
+10. 合理遮挡通过后立即停止，不进入修复；通过后产生的任何补臂候选都按 `ATTEMPT_AFTER_PASS_INVALID` 丢弃。只有确有失败代码时才按固定顺序重试：第 1 次原始生成；第 2 次优先只编辑原图的角色肢体并保持构图、动作、文字和道具不变；再失败时第 3 次从原始提示词整图重生成，并加入当前失败代码的具体纠错。编辑不可用时，第 2 次可直接整图重生，总上限仍为 3 次。
 11. 每次尝试都由新检查者从像素重新判断。只有通过的候选才复制或移动为 `images/fantuan-illustration-NN.png`；第 3 次仍失败的槽位不写入 `guide.md`，也不作为成功图片交付。
 12. 内部证据不另存质量报告。所有通过的图片完成后再写 `guide.md`，最后直接输出通过图片的路径和说明文件。
 
@@ -228,7 +228,7 @@ Use small props, paper notes, tape, colored dots, red underlines, sparse handwri
 Lock mascot identity, not choreography:
 
 - Use `assets/fantuan-character-model-sheet.png` for anatomy and IP identity, and `assets/fantuan-character-reference.png` for the front-view face, nori patch, line weight, and color identity.
-- Keep exactly one recognizable rounded triangular mascot with the same dot-eye face, lower-front nori patch, flat line style, two short line arms, and two tiny line feet.
+- Keep exactly one recognizable rounded triangular mascot with the same dot-eye face, lower-front nori patch, flat line style, two short line arms, and two tiny line feet. This is a structural anatomy budget, not a requirement to show both arms; never add an arm only to make two arms visible.
 - Let view, body angle, balance, depth placement, contact, overlap, and occlusion follow the action. Far-side limbs may be naturally hidden.
 - Plan a strong action verb, spatial relationship, contact point, occlusion, and visible consequence. The mascot may reach, push, pull, brace, hold a light paper prop, peek, step over, climb a low card stack, balance, hop, slide, sit on a paper edge, hug a node, unroll tape, or thread between nodes.
 - Show grip through simple overlap; never add fingers, human hands, extra limbs, long human-like legs, shoes, clothing, accessories, or a 3D mascot.
@@ -245,8 +245,8 @@ Lock mascot identity, not choreography:
 6. Write every candidate to a temporary path rather than directly into formal `images/`.
 7. Open the candidate's final original pixels and inspect a local enlargement when the mascot or either arm is too small. Prefer a fresh independent reviewer that receives only the current image, both mascot references, and `references/mascot-quality-gate.md`—never the prompt, action plan, generator conclusion, or an earlier `PASS`.
 8. Require the internal per-arm evidence structure. For the screen-left and screen-right arms, record state, attachment, endpoint, open-stroke versus closed/filled geometry, color, and occlusion evidence. The default is `FAIL`; uncertain fields, any failure code, or a free-text-only conclusion cannot pass.
-9. Accept natural occlusion only when the pixels identify the occluder, boundary, and line entry or fully hidden far-side attachment region. Mere absence or blur is unproven occlusion or unclear evidence, not a pass.
-10. Follow the fixed retry order: Attempt 1 is the original generation; Attempt 2 edits only mascot limbs while preserving composition, action, text, and props; Attempt 3 regenerates the whole image from the original prompt with current code-specific corrections. If editing is unavailable, Attempt 2 may regenerate the image; the maximum remains three total attempts.
+9. Accept three pixel-grounded occlusion modes: an arm line visibly enters an occluder; a foreground prop fully covers the projected far-side attachment and short-arm travel region; or a side/3/4 view places that region fully behind the body. Full prop cover does not require a visible entry line, but it must record the overlap boundary, covered region, and coherent view/contact geometry. Mere absence, adjacency, or blur is not proof.
+10. Stop immediately when natural occlusion passes; discard any later arm-reveal candidate as `ATTEMPT_AFTER_PASS_INVALID`. Only real failures follow the retry order: Attempt 1 is the original generation; Attempt 2 edits only mascot limbs while preserving composition, action, text, and props; Attempt 3 regenerates the whole image from the original prompt with current code-specific corrections. If editing is unavailable, Attempt 2 may regenerate the image; the maximum remains three total attempts.
 11. Use a new reviewer for every attempt. Move or copy only a passed candidate to `images/fantuan-illustration-NN.png`. After a third failure, omit the unresolved slot from `guide.md` and never deliver a rejected candidate as successful.
 12. Keep evidence internal rather than creating a quality-report file. Write `guide.md` after accepted images are ready, then list only accepted image paths and the guide.
 
