@@ -1,4 +1,4 @@
 interface:
   display_name: "小饭团的奇妙之旅"
-  short_description: "纯文字生成小饭团文章插图，采用白底黑线、微量粉彩的宽幅涂鸦"
-  default_prompt: "Use $fantuan-illustration-journey to plan and generate text-only, white-background hand-drawn illustrations for my article, review the mascot and scene style, and deliver accepted images plus guide.md."
+  short_description: "固定小饭团 IP 参考，以可爱互动和意象生成白底手绘文章插图"
+  default_prompt: "Use $fantuan-illustration-journey with its fixed mascot references to express my article through playful interaction or emotion, check identity, rounded white limbs, scene interaction and style, and deliver accepted images plus guide.md."

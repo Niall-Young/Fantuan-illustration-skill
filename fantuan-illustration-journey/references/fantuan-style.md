@@ -14,31 +14,60 @@
 
 ## 场景与角色的规范来源
 
-动作、情绪、对比与流程的选择见 [场景表达方法](interaction-patterns.md)。明确要求流程图时仍采用本页的画布、线稿和配色，不增加角色副本来标记步骤。
+动作、情绪、对比与流程的选择见 [场景表达方法](interaction-patterns.md)。本 Skill 以意象场景为主，不生成流程图、节点链路或左右对比卡片。
 
-角色结构以 [文字身份定义](mascot-quality-gate.md#新版结构与身份锚点) 为准。下方模板只是它的生图摘要，不另设比例或姿态限制；根据视角允许脸、海苔及肢体自然不可见。输入图片的边界见 [入口](../SKILL.md#生成输入边界)。
+角色身份依据 [固定角色规范](character-spec.md) 和 [文字身份定义](mascot-quality-gate.md#新版结构与身份锚点)。验收规则用于检查生成结果，不用于扩写首次生图提示词。输入图片的边界见 [入口](../SKILL.md#固定参考输入)。
 
 ## 生图提示词模板
 
-替换所有花括号内容后再提交。情绪要落到一个可见姿态，例如“relieved, sitting with the body relaxed and eyes gently closed”；辅助物只选与这一刻有关的 1–2 类。不要把文章结构、验收表或失败代码整段塞进首次提示词。
+使用下方用户指定的固定模板，画幅为 16:9。首次生成只替换 `{场景描述}`，使用简短自然的场景文字；其余英文保持原样。模板前加下面的参考说明，不追加逐侧解剖验收表。场景变量可自然写明必要动作、接触和可见结果，不把文章规划与验收证据整段拼入提示词。
+
+固定参考说明：
 
 ```text
-Wide 16:9 banner canvas, pure white opaque background.
-
-A cute minimalist hand-drawn doodle illustration of exactly one small onigiri mascot.
-Simple black ink outlines, clean slightly sketchy strokes, rounded shapes, and a warm handmade feeling.
-A compact rounded triangular white rice body, tiny eyes, a small mouth, soft blush cheeks, and a black nori patch on the lower front.
-Two short rounded white arms and two tiny rounded white feet with black outlines; no fingers or long limbs. Natural body or prop occlusion is allowed.
-
-Emotion or action: {one concrete emotion or action, expressed through a visible body posture}.
-The character feels slightly clumsy, innocent, and lovable.
-Surrounding objects: {one or two simple scene-related props, plus the visible result or emotional cue}.
-
-Keep the small character near the center or lower area of the canvas, with a lot of empty white space.
-Use a simple horizontal baseline. Arrange elements loosely like a casual notebook doodle.
-Draw every object in the same sparse, flat black line-art style as the character.
-Mostly black and white, with only tiny pastel accents where needed.
-No gradients, 3D rendering, realistic texture, heavy shadows, text, logos, or watermarks.
+Use the attached fixed mascot references only for the identity, proportions and rounded white limbs of the onigiri. Draw exactly one mascot in the new scene. Follow the scene for action and props; do not copy a reference-sheet layout or add multiple characters.
 ```
 
-默认只填场景与姿态变量；背面或遮挡视角需将模板中脸和海苔的描述改为与实际可见性相符，不为了展示特征改变姿势。复杂接触才补一句必要的接触关系；修复时只追加针对实际失败的纠错，不让解剖指令淹没情绪和画风。16:9 是成品目标（例如 1600 × 900），须检查实际尺寸；工具未直接输出该比例时，仅允许保全所有画面元素的白边扩展或纯空白裁切，不拉伸角色。
+```text
+Wide 16:9 banner canvas, pure white background.
+
+A cute minimalist hand-drawn doodle illustration of a small onigiri mascot.
+The character is drawn with simple black ink outlines, clean sketchy strokes, rounded shapes, and a warm handmade feeling.
+
+The onigiri has a simple kawaii face, tiny eyes, small mouth, soft blush cheeks, and a black nori patch.
+The character should feel slightly clumsy, innocent, and lovable.
+
+Add simple surrounding objects related to the scene:
+{场景描述}
+
+Composition:
+
+- Keep the character near the center or lower area of the canvas.
+- Maintain a lot of empty white space.
+- Use a simple horizontal baseline.
+- Elements should feel loosely arranged like a casual notebook doodle.
+
+Style:
+
+- Minimal black line art
+- Hand-drawn sketch style
+- Simple doodle illustration
+- Clean white background
+- Sparse details
+- No gradients
+- No 3D rendering
+- No realistic texture
+- No heavy shadows
+- No text
+- No logo
+- No watermark
+
+Color:
+Mostly black and white line drawing, with only tiny pastel accents when needed (such as blush, tears, or flower).
+```
+
+场景示例：`坐在地上画画，周围都是画稿铺在地上`。示例不是所有文章的固定场景。实际失败后的局部修复只针对失败特征，不回写或扩充这份首次生成模板。16:9 是成品目标，须检查实际尺寸；工具未直接输出该比例时，仅允许保全所有画面元素的白边扩展或纯空白裁切，不拉伸角色。
+
+## 角色设定资产例外
+
+单张角色参考使用适合完整展示角色的画布；三视图与姿势/表情总览采用 16:9 排版，可以展示同一角色的多个独立样本。总览标签属于页面排版，不进入单张生图参考。单图纯白底、无场景道具、不要求水平基线，其他线条和配色要求相同。

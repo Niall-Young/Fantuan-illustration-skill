@@ -11,15 +11,19 @@
 
 - 默认 **16:9、白底、黑色手绘线条、极少量粉彩点缀**，大量留白、简单水平基线、无文字/标志/水印。
 - 小饭团与所有道具统一使用平面线稿；没有立体物件、纸片渲染、渐变和投影。
-- 默认用一个简洁场景表达一个重点。流程类文章提取关键动作，对比内容用同一场景的状态差异表达；只有用户明确要求流程图时才画节点与连接线。
-- 新版角色采用圆润三角白色身体、黑色海苔、短圆白色小手脚和简笔表情。用文字定义基本特征，动作、朝向、情绪与合理遮挡可以变化；不要求逐张复刻精确比例。
-- 全新生图仅使用文字，不加载或创建角色/场景参考图；仅局部修复可输入当前失败候选。下方历史示例不参与后续生图。
+- 主打意象、情绪和角色与物件的联动，可以略带笨拙幽默；不生成流程图、节点链路、箭头步骤或对比卡片。
+- 新版角色采用圆润三角白色身体、黑色海苔、短圆白色小手脚和简笔表情。以固定参考锁定造型，动作、朝向、情绪与合理遮挡可以变化。海苔从正面包底，在背面延伸较短的一段。
+- 全新生图使用基础造型和至多一张相关视角/姿势/表情参考，加文字场景。总览板、原始来源场景和历史成图不作为日常生图参考。参考文件缺失时报告阻碍。
+
+固定参考包包含 14 张独立 PNG，覆盖 6 个视角、4 个姿势和 6 个表情；自然站立与平静表情复用正面基础图。参考图随 Skill 一起安装，日常使用无需重新生成。
 
 ### 提示词与历史示例
 
 [当前提示词模板](fantuan-illustration-journey/references/fantuan-style.md#生图提示词模板) · [历史图片及完整提示词](guide.md)
 
-历史示例覆盖情绪、流程关键动作和抽象对比，位于 Skill 安装包之外；它们使用过角色参考图，不是当前纯文字模板的生图验证结果。
+首次生图使用用户指定的固定英文模板，比例为 16:9，替换场景描述并加简短角色参考说明；不追加整套四肢验收规则。
+
+历史示例位于安装包之外，不证明当前固定角色版本的生成效果，也不作为新角色的身份来源。当前角色规范见 [固定角色规范](fantuan-illustration-journey/references/character-spec.md)，可用单图与路径由安装包内的 `assets/mascot/manifest.json` 声明。
 
 ### 使用
 
@@ -27,9 +31,9 @@
 
 入口 [SKILL.md](fantuan-illustration-journey/SKILL.md) 负责读取顺序、文章规划、输入边界和交付。[场景方法](fantuan-illustration-journey/references/interaction-patterns.md) 负责表达与角色责任；[视觉规范](fantuan-illustration-journey/references/fantuan-style.md) 负责画面和提示词模板；[验收协议](fantuan-illustration-journey/references/mascot-quality-gate.md) 统一定义角色身份、像素证据、风格判定与重试。显示元数据位于 [openai.yaml](fantuan-illustration-journey/agents/openai.yaml)。
 
-候选先留在临时位置。每张查看原始像素，依据文字身份特征，以独立逐侧证据验收角色，另行检查风格；自然遮挡允许通过，不为展示肢体而补画。新版白色圆手脚不因闭合填充判错，但额外肢体、尖手、手指及道具融合仍不通过。每个槽位最多三次生成：原始生成、针对失败局部修复、整图重生。通过后立即停止，只交付通过图片，未解决槽位不进入指南。
+候选先留在临时位置。每张查看原始像素，对照固定参考检查身份，分别记录两手两脚的证据，并检查场景联动和风格；自然遮挡允许通过，不为展示肢体而补画。新版白色圆手脚不因闭合填充判错，但额外肢体、尖手、手指及道具融合仍不通过。每个槽位最多三次生成：原始生成、针对失败局部修复、整图重生。通过后立即停止，只交付通过图片，未解决槽位不进入指南。
 
-`guide.md` 包含每张通过图片的相对路径、插入锚点、用途、场景、动作或情绪、可见结果、配色、alt text 和实际最终提示词；注明纯文字生成，若有局部编辑则记录失败候选作为编辑输入。内部验收证据不另存报告。
+`guide.md` 包含每张通过图片的相对路径、插入锚点、用途、场景、动作或情绪、可见结果、配色、alt text 和实际最终提示词；记录实际角色参考，若有局部编辑则记录失败候选作为编辑输入。内部逐字段证据默认不另存；明确要求测试时提供简短结果。
 
 ### 安装与验证
 
@@ -87,15 +91,19 @@ Turn articles, Markdown, PRDs, campaign materials, or pasted text into inline Fa
 
 - Default: **16:9, white background, black hand-drawn lines, tiny pastel accents**, generous whitespace, a simple horizontal baseline, and no text, logos, or watermarks.
 - The mascot and every prop share flat line art, without rendered 3D objects, paper-cut depth, gradients, or shadows.
-- One compact scene expresses one idea. Process articles become a decisive action; comparisons use differences within the same scene. Nodes and connectors appear only when the user explicitly requests a flowchart.
-- The redesigned mascot has a rounded triangular white body, black nori, short round white limbs, and simple expressive features. Text defines the basic features while pose, facing, emotion, and natural occlusion may vary; exact proportions need not match across images.
-- New images use text only, with no mascot or scene reference images created or loaded. Only the current failed candidate may be an input for a local repair. Historical examples are not generation inputs.
+- Express ideas through physical interaction or emotion, with gentle clumsy humor. Do not generate flowcharts, node chains, step arrows or comparison cards.
+- The redesigned mascot has a rounded triangular white body, black nori, short round white limbs, and simple expressive features. Fixed references anchor its identity while pose, facing, emotion and natural occlusion may vary. The nori wraps under the body and extends a shorter distance up the back.
+- New scenes use the canonical front reference plus at most one relevant view, pose or expression and a written scene. Overview boards, the original source scene and historical outputs are not routine generation inputs. Missing references are a blocker.
+
+The fixed reference package contains 14 individual PNGs covering 6 views, 4 poses and 6 expressions; neutral standing and calm reuse the canonical front. Assets install with the Skill and need not be regenerated for routine use.
 
 ### Prompts and historical examples
 
 [Current prompt template](fantuan-illustration-journey/references/fantuan-style.md#生图提示词模板) · [Historical images and complete prompts](guide.md)
 
-Examples cover emotion, a decisive process action, and abstract comparison. They used a mascot reference and remain outside the installable Skill package; they do not validate the current text-only prompt.
+Initial generation uses the user's fixed English template at 16:9, replacing the scene description and adding a short identity-reference instruction. Do not append the full limb-review protocol.
+
+Historical examples remain outside the installable package; they do not validate the current fixed character or define its identity. See the [character specification](fantuan-illustration-journey/references/character-spec.md); `assets/mascot/manifest.json` lists available individual references and their paths inside the package.
 
 ### Usage
 
@@ -103,9 +111,9 @@ Invoke `$fantuan-illustration-journey` in Codex with Image Gen available and pro
 
 The [entrypoint](fantuan-illustration-journey/SKILL.md) owns reading order, article planning, input boundaries, and delivery. [Scene planning](fantuan-illustration-journey/references/interaction-patterns.md) owns expression and mascot responsibility; [visual rules](fantuan-illustration-journey/references/fantuan-style.md) own art direction and the prompt template; the [review protocol](fantuan-illustration-journey/references/mascot-quality-gate.md) is the authority for mascot identity, pixel evidence, style verdicts, and retries. UI metadata lives in [openai.yaml](fantuan-illustration-journey/agents/openai.yaml).
 
-Keep candidates temporary. Inspect original pixels, review against the textual identity specification, independently document each arm, and check style separately. Proven natural occlusion passes without revealing hidden limbs. Rounded white filled hands and feet are valid; extra limbs, pointed hands, fingers, and prop fusion remain failures. Each slot allows at most three generations: original, targeted repair, then full regeneration. Stop on acceptance and deliver accepted images only; unresolved slots stay out of the guide.
+Keep candidates temporary. Inspect original pixels, compare identity with fixed references, independently document both arms and both feet, and check scene interaction and style separately. Proven natural occlusion passes without revealing hidden limbs. Rounded white filled hands and feet are valid; extra limbs, pointed hands, fingers, and prop fusion remain failures. Each slot allows at most three generations: original, targeted repair, then full regeneration. Stop on acceptance and deliver accepted images only; unresolved slots stay out of the guide.
 
-For every accepted image, `guide.md` records its relative path, placement anchor, purpose, scene, action or emotion, visible result, accents, alt text, and actual final prompt. State that generation used text only and, if locally edited, record the failed candidate used as the edit input. Internal review evidence is not saved as a separate report.
+For every accepted image, `guide.md` records its relative path, placement anchor, purpose, scene, action or emotion, visible result, accents, alt text, and actual final prompt. Record the actual identity references and, if locally edited, the failed candidate used as the edit input. Detailed internal evidence is not normally saved; an explicit test request receives a concise test result.
 
 ### Installation and validation
 

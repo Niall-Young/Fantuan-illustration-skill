@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "canonical": "front",
+  "source": "assets/mascot/source.png",
+  "aliases": {
+    "standing": "front",
+    "calm": "front"
+  },
+  "assets": [
+    {
+      "id": "front",
+      "label": "正面 / 自然站立 / 平静",
+      "category": "canonical",
+      "attempt": 2,
+      "path": "assets/mascot/front.png",
+      "sha256": "2a3d71663c125d4dd12de073e67816608188a3e00f776da52efd0e7932bb64bd",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "right",
+      "label": "右侧面",
+      "category": "view",
+      "attempt": 1,
+      "path": "assets/mascot/right.png",
+      "sha256": "3bddf5a25ea589bd3b0544e7cb228325baa385d2da58f50ba1a021cd324a5190",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "back",
+      "label": "背面",
+      "category": "view",
+      "attempt": 1,
+      "path": "assets/mascot/back.png",
+      "sha256": "326813f725591eff07fa977bcad18e6a866f862c4925755e702eef5a6468648c",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "front-left",
+      "label": "左前 45°",
+      "category": "view",
+      "attempt": 1,
+      "path": "assets/mascot/front-left.png",
+      "sha256": "0bef5a06cb3502557795728ceb7b3dae8922da21533723c38f7135b88f2912f1",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "front-right",
+      "label": "右前 45°",
+      "category": "view",
+      "attempt": 1,
+      "path": "assets/mascot/front-right.png",
+      "sha256": "42fbc8a816173f2475134d38c28ee56024dfb755acfc16e242a7f716c097eb11",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "back-right",
+      "label": "右后 45°",
+      "category": "view",
+      "attempt": 1,
+      "path": "assets/mascot/back-right.png",
+      "sha256": "fb5f89d22c0086200f176e0e2a11efbde02a63ddfe323089e776337f12413ebb",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "sitting",
+      "label": "坐姿",
+      "category": "pose",
+      "attempt": 1,
+      "path": "assets/mascot/sitting.png",
+      "sha256": "a12c0a53753d48a056bd7c2ce119e346836016de35a9635381a86bb36ccdd50e",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "walking",
+      "label": "行走",
+      "category": "pose",
+      "attempt": 1,
+      "path": "assets/mascot/walking.png",
+      "sha256": "6d0671e3764f876758f7a7b9b90b4b6adeea1d9f17970acd0a2666b3d1567a37",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "prone",
+      "label": "趴伏",
+      "category": "pose",
+      "attempt": 1,
+      "path": "assets/mascot/prone.png",
+      "sha256": "f6136670db27c538275cecfd8ea4703c5808d7958b76c54c9d23d4ce17676ee1",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "happy",
+      "label": "开心",
+      "category": "expression",
+      "attempt": 1,
+      "path": "assets/mascot/happy.png",
+      "sha256": "ffab9ae2634b24270a882156be22f5a9a923133f889b5b8751de271098b033f4",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "sad",
+      "label": "难过",
+      "category": "expression",
+      "attempt": 1,
+      "path": "assets/mascot/sad.png",
+      "sha256": "c41ae815897073f4ab4c4c430028566820fda3a71ff876874ce70a5c403b7477",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "surprised",
+      "label": "惊讶",
+      "category": "expression",
+      "attempt": 1,
+      "path": "assets/mascot/surprised.png",
+      "sha256": "9e6dea77b89677f6d983aa6d670cd86e087b4546e7d7fbdec9ca203db0a65e49",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "confused",
+      "label": "疑惑",
+      "category": "expression",
+      "attempt": 1,
+      "path": "assets/mascot/confused.png",
+      "sha256": "e53d91767186bfdd92eece1c5fc4316bef89623667083480a3ee7e752882af22",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    },
+    {
+      "id": "determined",
+      "label": "坚定",
+      "category": "expression",
+      "attempt": 1,
+      "path": "assets/mascot/determined.png",
+      "sha256": "f70e596c6fd9cc4fdae08e4bee5cd0825fd1979456da597b704ba00d88158d1e",
+      "width": 1254,
+      "height": 1254,
+      "review": "PASS"
+    }
+  ]
+}

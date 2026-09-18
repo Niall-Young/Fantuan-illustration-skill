@@ -1,3 +1,3 @@
 # Skill package
 
-This is the independently installable Fantuan illustration Skill. Keep its entrypoint, relative text references and UI metadata self-contained within this directory. Follow [the image-review protocol](references/mascot-quality-gate.md); output examples and guides belong outside the installable package and are not scene-reference inputs.
+This independently installable Skill contains its entrypoint, relative references, fixed mascot assets and UI metadata. Follow [the review protocol](references/mascot-quality-gate.md). Fixed identity assets belong inside this package; article examples and guides remain outside and never become identity references. Select individual reference images, not overview sheets.
