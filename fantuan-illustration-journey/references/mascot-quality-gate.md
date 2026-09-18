@@ -1,166 +1,141 @@
-# 小饭团角色一致性验收协议
+# 小饭团角色验收与有限重试
 
-## 范围与默认结论
+## 检查范围
 
-每个候选图片都必须在最终原始像素上接受一次独立、逐臂的客观 IP 结构检查。只检查本文件列出的角色身份和肢体结构，不评价构图美感、隐喻创意或个人偏好。
+角色检查只判断新版小饭团的身份与结构，不评价一般美感。默认 `FAIL`，只有逐侧证据确定、所有局部结论通过且无失败代码才能 `PASS`。另外单独记录风格检查；正式交付要求两项均通过。
 
-默认结论是 `FAIL`。只有证据表所有必填字段都确定、两条手臂和脚部及身份锚点均通过、`failure_codes` 为空时，才允许写 `final_verdict: PASS`。两条手臂是角色结构预算，不是两条都必须可见的展示配额。任何“可能”“像是”“大概”“看不清”或根据生成提示词推断出来的结构都属于证据不足，不能通过；但允许根据当前图片可见的前后遮挡边界、覆盖区域、视角和接触关系作像素落地的几何判断。
+## 检查者与输入边界
 
-## 检查者隔离
+优先每次使用全新独立检查者，只给当前候选、`../assets/fantuan-character.png` 和本协议。不要给生成提示词、动作计划、预期结论或上一轮证据。无法独立检查时使用 `reviewer_mode: self_fallback` 并完整重新检查，不降低证据要求。
 
-优先把每次尝试交给一个全新的独立检查者。该检查者只接收以下材料：
+仅当用户明确要求重新定稿角色时，使用 `review_context: character_creation`：不给旧角色图，不拿候选自身作一致性依据，按本协议下文的身份锚点检查。定稿图须为无道具、无文字、正面全身单角色的白底方图，两手两脚可辨认。通过后保存为唯一角色资产；普通场景使用 `review_context: scene`，必须与已定稿资产对照。
 
-1. 当前尝试的最终图片；
-2. `assets/fantuan-character-model-sheet.png`；
-3. `assets/fantuan-character-reference.png`；
-4. 本验收协议。
+## 原始像素检查
 
-不要向检查者提供生成提示词、动作规划、生成者结论、前一次证据表、先前 `PASS` 文案或预期答案。每次尝试都换一个新检查者，不能沿用上一轮结论。
+1. 打开当前原图。角色或任一手臂过小时查看局部放大；不能从提示词或缩略图补全结构。
+2. 按身体附着区识别两条逻辑手臂，分别放入 `screen_left_arm`、`screen_right_arm`。交叉姿态可能让两个末端位于屏幕同一侧，不能按末端位置重复计数。
+3. 分别追踪附着位置、末端、边界、颜色、接触或遮挡。新版允许短小白色圆手，不能因白色填充或闭合轮廓直接判错。
+4. 检查脚部与身份锚点。动作线、道具线与肢体必须能区分。
 
-如果当前环境确实无法启动独立检查者，同一执行者可以兜底，但必须使用 `reviewer_mode: self_fallback`，重新打开最终图片并完整填写同一份证据表。不得降级为一句自由文本的 `PASS/FAIL`。
+## 新版结构与身份锚点
 
-## 像素检查方法
+- 一个矮胖圆润三角白色身体，黑色手绘轮廓；小眼睛与极简嘴，下方正中黑色海苔，少量粉色腮红可选。表情可有眉线、弧线眼睛、张嘴和泪水；没有衣帽、写实米粒或人形躯干。
+- 两只短小圆钝白色手臂，黑色轮廓，直接连接身体侧面或从侧面向前搭放。白色内填与开放根部都正常；判定关键是能辨认的短臂、圆末端、身体连接和无手指。不要强制轮廓整圈闭合。
+- 两只小而扁圆的白色黑轮廓脚，紧靠身体下缘。允许坐姿或迈步，禁止长腿、鞋底、脚趾或额外脚。
+- 允许远侧/低位肢体自然遮挡。两臂两脚是结构总数，不是可见数量配额。
+- 拒绝尖手、长臂、人手手指、额外肢体、分离圆球手、道具融合或明显身份漂移；正确小手旁出现额外附着结构仍失败。
 
-1. 打开当前候选图片文件的最终原始像素；不要把提示词、动作图、缩略图或上一轮描述当作视觉证据。
-2. `screen_left_arm` 和 `screen_right_arm` 是两条必需手臂的屏幕侧逻辑槽位，不是对当前线条 x 坐标的保证。先按参考图视角和身体附着区追踪；动作可能让手臂交叉或都伸向同一侧。
-3. 如果角色较小、手臂区域无法在整图中明确判断，先查看原图局部放大。局部放大只帮助观察，最终结论仍对应同一份原图。
-4. 对可见手臂分别沿身体轮廓寻找附着位置，再跟踪到线条终点；记录轮廓是否开放、是否有面积、颜色是否与身体填充一致，以及是否与道具融合。
-5. 对不可见的远侧手臂检查当前像素是否满足下文三种遮挡模式之一。允许从可见重叠关系推断被覆盖区域，不允许从提示词或计划动作补全像素事实。
-6. 最后独立检查脚部数量/结构和身份锚点。不得因为“两条手臂”预算而强行要求两条都显示。
+## 合理遮挡
 
-## 手臂通过标准
+以下任一像素关系成立即可，不要求把隐藏的手画出来：
 
-- `visible` 手臂必须能从身体侧面明确追踪为一条独立、深色、短而圆润、开放的单线条，并有明确附着位置和终点。
-- 接触道具时，手臂仍须在接触前保持独立深色单线；道具边界和身体轮廓不能融合成闭合或填充手掌。
-- 任何可见的白色、米色或身体填充色闭合凸起、尖手、肉鳍、填充手掌或身体延伸都直接失败，即使附近另有一条正确黑线。
-- 每条屏幕侧手臂都必须有独立结论和失败代码；不能用“整体看起来像参考图”替代逐臂证据。
-- 一条手臂可因下文证明充分的身体或前景道具遮挡而完全不可见；这仍满足两条手臂的角色结构预算，不得为满足可见数量而补画新手臂。
-- 如果两个被当作手臂的可见结构都伸到身体同一侧，仍要分别写入两个逻辑槽位并按各自像素判定。若两者都是身体颜色闭合凸起，两臂都命中 `ARM_BODY_COLORED_PROTRUSION` 和 `ARM_CLOSED_FILLED_SHAPE`；不得把其中一条改写成“远侧手被遮挡”来通过。若无法建立一对一映射，再追加 `ARM_EXTRA_OR_DUPLICATED`。
+- `visible_entry`：部分手臂轮廓进入明确前景边界；记录入口和被覆盖区域，使用 `partially_visible`。
+- `full_prop_cover`：前景物件实际覆盖远侧附着区和短臂活动区域。记录重叠边界、覆盖区域、视角与接触关系；整条手臂被遮时不需要入口线。
+- `full_body_cover`：清楚侧视或 3/4 视角把远侧附着区和短臂区域置于身体后方。
 
-## 遮挡例外
+“没看到”、道具相邻或模糊不算遮挡证据。脚部可用同样的重叠几何证明遮挡；趴坐时身体底缘覆盖脚部也需记录具体边界。遮挡不能挽救边界外可见的错误肢体。
 
-远侧线条手可以被身体或明确的前景道具自然遮挡，但 `occluded` 不是“没有看到手”的同义词。以下三种模式可以独立证明合理遮挡：
+## 强制内部证据结构
 
-1. `visible_entry`：部分可见的手臂线条进入明确的前景遮挡边界；记录准确进入位置和被覆盖的后续区域。该手臂使用 `state: partially_visible`，`endpoint` 记录可见线段到达遮挡边界的位置，不要求看见被遮挡的真实末端。
-2. `full_prop_cover`：前景道具的可见重叠边界完整覆盖远侧手臂的投影附着区和一条短手臂的合理活动区域。允许整条手臂没有任何可见线段，也不要求伪造 `occlusion_entry`；必须记录道具边界、覆盖区域，以及当前视角、身体与道具接触关系为何使完整遮挡成立。
-3. `full_body_cover`：画面是清晰侧视或足以建立前后关系的 3/4 视角，远侧附着区和短手臂活动区域完整位于可见身体轮廓之后。
-
-三种模式都只允许使用当前图片与两张角色参考图的可见几何关系。`full_prop_cover` 不是“道具在附近”：道具必须在视觉上位于角色前方，并实际重叠、覆盖预计的远侧附着区和短臂路径。`full_prop_cover` 和 `full_body_cover` 条件确定时，可以使用 `geometry: not_visible_due_to_proven_occlusion` 和 `color: not_visible_due_to_proven_occlusion` 并直接通过该手臂；`visible_entry` 使用可见开放深色单线的几何和颜色值。不要因为没有入口线条而让完整覆盖失败。
-
-如果既没有可见线条进入遮挡物，也没有前景道具完整覆盖合理区域，身体轮廓也不能证明远侧遮挡，则使用 `state: not_visible_unproven`。道具邻近但未覆盖却被声称为遮挡时命中 `ARM_OCCLUSION_UNPROVEN`；没有任何遮挡关系且手臂客观不可见时命中 `ARM_MISSING_OR_UNEXPLAINED`。如果原始像素或局部放大后仍无法分辨边界、覆盖区域或前后关系，命中 `ARM_EVIDENCE_UNCLEAR`。
-
-遮挡不能挽救可见错误。只要遮挡边缘外仍出现身体颜色闭合凸起、填充手掌或身体延伸，就必须失败。
-
-## 强制内部证据表
-
-每次检查都在当前执行上下文中填写下面的完整结构。它是内部判断接口，不要额外保存为质量报告文件。
+每次在执行上下文中填写，不另存报告文件。下列占位内容必须替换为当前像素证据：
 
 ```yaml
-image: /absolute/path/to/current-candidate.png
+image: /absolute/path/current-candidate.png
 attempt: 1
 reviewer_mode: independent
+review_context: scene
 screen_left_arm:
   state: visible
-  attachment: screen-left body contour at mid-height
-  endpoint: rounded endpoint touching the card edge
-  geometry: open_dark_single_stroke
-  color: dark_stroke
+  attachment: 身体附着位置
+  endpoint: 圆末端位置或可见轮廓进入遮挡物的位置
+  geometry: short_rounded_outline
+  color: white_fill_black_outline
   occlusion_mode: none
   occluder: none
   occlusion_boundary: none
   covered_region: none
   occlusion_entry: none
-  geometric_reason: visible arm; occlusion not applicable
-  evidence: one continuous dark open stroke is visible from body attachment to endpoint
+  geometric_reason: 当前视角与接触关系
+  evidence: 可追踪的轮廓、末端与填充证据
   failure_codes: []
   verdict: PASS
 screen_right_arm:
   state: occluded
-  attachment: projected far-side mid-body attachment is fully covered by the foreground card
-  endpoint: not visible because the short arm remains behind the card
+  attachment: 被遮挡的预计附着区
+  endpoint: 被遮挡的短臂合理末端区域
   geometry: not_visible_due_to_proven_occlusion
   color: not_visible_due_to_proven_occlusion
   occlusion_mode: full_prop_cover
-  occluder: foreground card
-  occlusion_boundary: card edge visibly overlaps the far-side body contour and sits in front of the mascot
-  covered_region: projected far-side mid-body attachment and the complete short-arm path to the card
-  occlusion_entry: none; the entire arm path is behind the foreground card
-  geometric_reason: the 3/4 view, visible overlap, and the other arm contacting the same card make full far-side cover coherent
-  evidence: the foreground card covers both the projected attachment and short-arm travel region with no malformed limb visible outside it
+  occluder: 前景物件
+  occlusion_boundary: 当前可见重叠边界
+  covered_region: 附着区及完整短臂区域
+  occlusion_entry: none; entire arm region is covered
+  geometric_reason: 为什么视角与覆盖关系足以隐藏短臂
+  evidence: 像素证据，不引用动作计划
   failure_codes: []
   verdict: PASS
 feet:
-  evidence: two tiny independent dark curved line feet are visible, with no filled blobs or extras
+  evidence: 两只短圆脚的附着、数量、形状或具体遮挡证据
   failure_codes: []
   verdict: PASS
 identity_anchors:
-  evidence: rounded triangular body, dot eyes, lower-front nori patch, and flat 2D identity match the references
+  evidence: 身体比例、脸、海苔及平面手绘身份；场景需对照定稿图
   failure_codes: []
   verdict: PASS
 failure_codes: []
 final_verdict: PASS
 ```
 
-允许值：
+允许值与组合：
 
-- `attempt`: `1 | 2 | 3`
-- `reviewer_mode`: `independent | self_fallback`
-- `state`: `visible | partially_visible | occluded | not_visible_unproven`
-- `geometry`: `open_dark_single_stroke | closed_or_filled | not_visible_due_to_proven_occlusion | not_visible_unproven | unclear`
-- `color`: `dark_stroke | body_fill | other_fill | not_visible_due_to_proven_occlusion | not_visible_unproven | unclear`
-- `occlusion_mode`: `none | visible_entry | full_prop_cover | full_body_cover`
-- `verdict` 和 `final_verdict`: `PASS | FAIL`
+- `attempt`: `1 | 2 | 3`；`reviewer_mode`: `independent | self_fallback`；`review_context`: `scene | character_creation`。
+- `state`: `visible | partially_visible | occluded | not_visible_unproven`。
+- `geometry`: `short_rounded_outline | invalid_shape | not_visible_due_to_proven_occlusion | not_visible_unproven | unclear`。
+- `color`: `white_fill_black_outline | other | not_visible_due_to_proven_occlusion | not_visible_unproven | unclear`。
+- `occlusion_mode`: `none | visible_entry | full_prop_cover | full_body_cover`。
+- 可见手必须为 `short_rounded_outline` + `white_fill_black_outline`，`visible` 对应 `none`，`partially_visible` 对应 `visible_entry`。
+- 全遮挡必须使用两个 `not_visible_due_to_proven_occlusion` 与 `full_prop_cover` 或 `full_body_cover`，不需要入口线但要解释完整覆盖。
+- `not_visible_unproven` 的几何/颜色同名，遮挡模式 `none`，必定 `FAIL`。
+- 所有字段必填，不适用的遮挡字段填 `none`。不允许 unknown、maybe、模糊推测或空证据。顶层失败代码是局部去重并集；任一局部失败或不确定时 `final_verdict: FAIL`。
 
-字段组合必须满足以下兼容关系，否则该手臂强制 `FAIL`：
+## 角色失败代码
 
-- `visible` → `open_dark_single_stroke` + `dark_stroke` + `occlusion_mode: none`，所有遮挡字段为 `none`。
-- `partially_visible` → `open_dark_single_stroke` + `dark_stroke` + `occlusion_mode: visible_entry`，`endpoint` 和 `occlusion_entry` 都指向可见线段进入边界的位置。
-- `occluded` → `not_visible_due_to_proven_occlusion` + 同名颜色值 + `full_prop_cover` 或 `full_body_cover`；`full_body_cover` 的 `occlusion_entry` 写明 `none; entire far-side path is behind the body`。
-- `not_visible_unproven` → 几何和颜色均为 `not_visible_unproven` + `occlusion_mode: none` + 非空失败代码；不得标为 `PASS`。
+- `ARM_SHAPE_INVALID`：尖手、长臂、手指、人形关节、分离手球或不符合定稿的手臂。
+- `ARM_EXTRA_OR_DUPLICATED`：额外或重复肢体，或无法建立两条手臂的一对一映射。
+- `ARM_PROP_BODY_FUSION`：道具与肢体/身体融合，无法辨识边界。
+- `ARM_OCCLUSION_UNPROVEN`：声称遮挡却只有邻近、缺乏实际覆盖。
+- `ARM_MISSING_OR_UNEXPLAINED`：肢体不可见，且无成立的遮挡关系。
+- `ARM_EVIDENCE_UNCLEAR`：放大后仍不能判断附着、末端或几何。
+- `FOOT_STRUCTURE_INVALID`：脚数量或结构错误，或无证据的缺失。
+- `MASCOT_IDENTITY_DRIFT`：角色数量、身体、脸、海苔、比例或平面手绘身份不符合定稿。
 
-以下字段都不可为空、`unknown`、`maybe` 或只写“看起来正常”：每条手臂的 `attachment`、`endpoint`、`geometry`、`color`、`occlusion_mode`、`occluder`、`occlusion_boundary`、`covered_region`、`occlusion_entry`、`geometric_reason`、`evidence`、`failure_codes`、`verdict`，以及 `feet`、`identity_anchors`、顶层 `failure_codes` 和 `final_verdict`。不适用的可见手臂遮挡字段必须明确填 `none`；不可用空值代替。`full_prop_cover` 的 `occlusion_entry` 必须明确说明整条路径被覆盖，因此没有可见入口，不能伪造线条入口。
+## 独立的风格检查
 
-顶层 `failure_codes` 必须是所有局部失败代码的去重并集。任何局部 `verdict: FAIL`、任何非空失败代码、任何必填字段不确定，都会强制 `final_verdict: FAIL`。证据表不得引用生成提示词、计划动作或上一轮结论。
+在角色证据表之外记录 `style_check: {evidence: ..., failure_codes: [...], verdict: PASS|FAIL}`，不修改角色判定。只检查明确约束，不打审美分：
 
-## 标准失败代码
+- `STYLE_BACKGROUND_INVALID`：背景有可见底色、渐变、纸纹或透明背景。检查 alpha；不可感知的栅格近白误差不等于灰底，不承诺逐像素精确白值。
+- `STYLE_RENDERING_INVALID`：角色或道具使用材质、3D 体积、投影，而非统一平面黑线。
+- `STYLE_COMPOSITION_INVALID`：场景不是 16:9（容许尺寸取整的最多 1 像素误差；角色定稿例外），留白明显不足，或出现未经明确要求的流程链路/卡片故事板。
+- `STYLE_COLOR_OR_TEXT_EXCESS`：大面积彩色、过量装饰或未经要求的标题/密集文字。
 
-- `ARM_BODY_COLORED_PROTRUSION`：可见白色、米色或身体填充色凸起、尖手、肉鳍或身体延伸。
-- `ARM_CLOSED_FILLED_SHAPE`：手臂/手掌是闭合轮廓或有面积的填充形状，而不是开放单线。
-- `ARM_EXTRA_OR_DUPLICATED`：第三条手臂、重复线条或额外身体附着肢体。
-- `ARM_PROP_BODY_FUSION`：手臂、道具边缘和身体轮廓融合，无法分成独立结构。
-- `ARM_OCCLUSION_UNPROVEN`：声称遮挡，但不能证明 `visible_entry`、`full_prop_cover` 或 `full_body_cover` 中任一模式；仅仅没有看到手臂或道具在附近不能通过。
-- `ARM_MISSING_OR_UNEXPLAINED`：手臂客观不可见，且当前像素没有任何可成立的身体或前景道具遮挡关系。
-- `ARM_EVIDENCE_UNCLEAR`：原始像素及必要局部放大仍不能确定几何、颜色、附着或终点。
-- `FOOT_STRUCTURE_INVALID`：脚不是最多两条符合视角逻辑的微小深色曲线，或出现填充脚、鞋、长腿、重复脚。
-- `MASCOT_IDENTITY_DRIFT`：圆润三角身体、点眼、下方海苔块、平面 2D 身份或整体比例明显漂移。
+角色检查者只做角色检查；生成执行者按用户要求另做风格检查，因此不向独立角色检查者泄露提示词。角色定稿额外检查方图、全身、无道具文字。
 
-一个身体颜色的闭合手部凸起通常同时命中 `ARM_BODY_COLORED_PROTRUSION` 和 `ARM_CLOSED_FILLED_SHAPE`。不要因为它旁边存在黑线而移除失败代码。
+## 最多三次尝试
 
-## 三次尝试状态机
+每个角色定稿或插图槽位最多三次生成，候选始终留在临时目录或工具生成目录。角色与风格均通过后立即接受，不得为了显露合理遮挡的肢体再生成；之后的候选为 `ATTEMPT_AFTER_PASS_INVALID`，直接丢弃。
 
-同一图片槽位最多 3 次总尝试。所有候选图使用临时文件；只有验收通过后，才把当前候选复制或移动到正式 `images/fantuan-illustration-NN.png`。内部证据只保留在执行上下文，不写入项目文件。只要当前候选以任一合法遮挡模式通过，就立即停止重试；不得为了让两条手臂都可见而进入下一次尝试。若 `final_verdict: PASS` 后仍产生后续候选，工作流将其标记为 `ATTEMPT_AFTER_PASS_INVALID` 并直接丢弃，不再运行角色验收。
+1. Attempt 1：原始生成，执行全部检查。
+2. Attempt 2：只有实际失败才编辑。肢体失败只修对应肢体，保留构图、动作、文字和道具；风格/身份失败只修对应区域或表现，不重画已合格结构。不得显露已证明合理遮挡的肢体。若编辑不可用，则从原始提示词整图重生并追加具体纠错。
+3. Attempt 3：再失败时，从原始提示词整图重生，加当前失败代码对应的纠错；新检查者重新检查。
+4. 第三次仍失败：槽位未解决，不进入正式 `images/` 或 `guide.md`；定稿失败则不替换角色资产，也不启动依赖它的场景生成。
 
-进入下一次尝试前先做一次遮挡误判复核：只有当当前候选的唯一失败是远侧手臂的 `ARM_OCCLUSION_UNPROVEN` 或 `ARM_MISSING_OR_UNEXPLAINED`，并且同一原图像素实际满足 `full_prop_cover` 或 `full_body_cover` 时，才由新检查者对未修改候选重新填写证据表。该复核保持原 `attempt` 编号，不生成新图、不计为下一次尝试，也不能消除任何独立的可见手臂、脚部或身份失败。
-
-1. **Attempt 1 — 原始生成**：使用原始提示词生成到临时路径，由新独立检查者验收。
-2. **Attempt 2 — 局部修复**：完成上述同编号遮挡误判复核后，Attempt 1 仍确有失败代码时，才优先编辑失败原图，只修复失败代码对应的角色肢体；保持构图、角色动作、文字、道具、比例和其他像素不变。不得添加、显露或移动已被证明合理遮挡的远侧手臂。用另一个新检查者重新从像素验收。若编辑能力不可用，Attempt 2 直接从原始提示词整张重生成并加入具体失败代码约束；最大尝试数仍为 3。
-3. **Attempt 3 — 整张重生成**：Attempt 2 再失败后，从 Attempt 1 的原始提示词整张重生成，并加入当前具体失败代码对应的纠错约束。不得从上一轮 `PASS/FAIL` 文案推断结果；交给第三个新检查者重新验收。
-4. **停止**：Attempt 3 仍失败时，将该图片槽位标记为未解决。不要把任何失败候选写入正式 `images/`，不要在 `guide.md` 中列为完成图片，也不要作为成功图片交付。
-
-局部修复纠错句必须针对失败像素，例如：
-
-```text
-Edit only the mascot limb anatomy in this rejected image. Replace both visible body-colored closed protrusions with separate short rounded dark-charcoal open single-line arms attached at the body sides. Preserve the composition, mascot action and pose, text, props, contact points, background, aspect ratio, and every non-mascot element exactly.
-```
-
-整图重生成时从原始提示词开始，再追加当前失败代码的具体约束；不要把整份负面规则无差别堆叠进去。
+只有唯一失败是远侧遮挡不明，且原图的重叠几何确实满足完整覆盖时，可由新检查者对同一图复核，不生成新候选、不增加 attempt。不能用复核消除可见错误。
 
 ## 回归判例
 
-- **前景卡片完整遮挡远侧手 — PASS**：3/4 持卡姿态中，一条短黑线手可见并接触卡片；卡片明确位于角色前方，其边界覆盖远侧身体附着区和完整短臂路径。使用 `occlusion_mode: full_prop_cover`，即使没有任何远侧手入口线条也通过，不触发 Attempt 2。
-- **双臂可见 — PASS**：两条手臂分别使用 `state: visible`，都能追踪为独立开放深色单线，且无错误附着结构、额外肢体或失败代码。
-- **可见线进入遮挡物 — PASS**：使用 `state: partially_visible` 与 `occlusion_mode: visible_entry`，线条进入位置同时写入 `endpoint` 和 `occlusion_entry`。
-- **道具仅靠近身体 — FAIL**：没有远侧手可见，道具与预计附着区或短臂路径没有实际重叠。使用 `state: not_visible_unproven`，命中 `ARM_OCCLUSION_UNPROVEN`。
-- **真正漏画 — FAIL**：正面或 3/4 视角中没有第二条手臂，也没有前景覆盖或身体遮挡关系。使用 `state: not_visible_unproven`，命中 `ARM_MISSING_OR_UNEXPLAINED`。
-- **纯侧视身体遮挡 — PASS**：身体完整轮廓把远侧附着区和短臂路径置于其后。使用 `occlusion_mode: full_body_cover`。
-- **通过后错误补臂 — 工作流拒绝**：原图已经满足 `full_prop_cover` 并 `final_verdict: PASS` 时，状态机必须停止。任何随后生成的“补臂”图片都属于 `ATTEMPT_AFTER_PASS_INVALID`，不进入新的角色验收，也不得替代已通过原图。
+- 两只短圆白手清晰连接身体、黑轮廓、无指尖 → PASS；闭合白色小手本身不是错误。
+- 短圆白手旁出现第三个附着肢体 → `ARM_EXTRA_OR_DUPLICATED`。
+- 一只手被前景物件完整覆盖，覆盖区域和视角清晰 → PASS，无需入口线或补臂。
+- 道具只在旁边、远侧手无踪迹 → `ARM_OCCLUSION_UNPROVEN` 或 `ARM_MISSING_OR_UNEXPLAINED`。
+- 圆手与道具边缘融合，无法辨认接触边界 → `ARM_PROP_BODY_FUSION`。
+- 角色合格但物件有立体渲染 → 角色 PASS，风格 `STYLE_RENDERING_INVALID`，不交付。

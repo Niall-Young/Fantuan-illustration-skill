@@ -1,177 +1,44 @@
 ---
 name: fantuan-illustration-journey
-description: "Create article and material illustration packages in the 小饭团的奇妙之旅 style. Use when the user asks in Chinese or English to 给文章配图, 给这篇文章做插图/配图, 按文章结构生成一组图, 为正文插图, create article illustrations, make images for an article, or turn pasted text/Markdown/PRDs/campaign materials into inline illustrations. Trigger before generic imagegen: read the source, choose placement anchors, plan each brief, load assets/fantuan-character-model-sheet.png as the mascot anatomy/IP sheet plus assets/fantuan-character-reference.png as the front-view identity reference, keep one flat 2D mascot recognizable while giving it expressive whole-body interaction with the scene, require fresh pixel-only per-arm evidence before acceptance, repair then regenerate failed candidates within three attempts, and use soft-3D cutout paper/object nodes on exact #F4F4F2, then produce accepted images/ plus guide.md."
+description: "Create 小饭团 article illustrations from articles, Markdown, PRDs, campaign materials, or pasted text. Use for 给文章配图, 给这篇文章做插图, 按文章结构生成一组图, 为正文插图, or create article illustrations. Read the source, plan placement and compact story scenes, generate white-background black hand-drawn illustrations with small color accents and the fixed mascot, then deliver accepted images plus guide.md."
 ---
 
 # 小饭团的奇妙之旅
 
-## Overview
+把原文转成支持阅读的简约插画：先理解内容、选择插入位置，再设计小场景、生图、验收和交付。使用 Image Gen 作为下游工具，不跳过文章理解与配图规划。
 
-Use this skill to turn an article, document, PRD, content draft, campaign material, or pasted text into a complete illustration package: planned insertion points, generated images, and a Markdown guide explaining where to place each image.
+## 必读与唯一角色资产
 
-Always read `references/fantuan-style.md` before writing image prompts or final placement guidance. Read `references/interaction-patterns.md` when planning what 小饭团 does and how it participates in the composition. Read `references/mascot-quality-gate.md` before generating; its isolated-review input boundary, mandatory per-arm evidence structure, default-fail rule, and three-attempt state machine are non-optional. Use `assets/fantuan-character-model-sheet.png` as the primary mascot anatomy/IP reference and `assets/fantuan-character-reference.png` as the front-view identity reference whenever the tool supports reference images. Scene style is prompt text only, not an image reference.
+- 写提示词前阅读 [视觉规范](references/fantuan-style.md) 和 [场景表达方法](references/interaction-patterns.md)。
+- 生成前阅读 [角色验收与重试协议](references/mascot-quality-gate.md)，每个候选都执行。
+- 全新生成的唯一图像输入是 `assets/fantuan-character.png`，只用于固定小饭团身份。先查看原图，每次生成均附加或让工具看见它。局部修复可额外输入当前失败候选作为编辑目标，不得串用其他场景成图。
+- 不保存、加载或依赖场景参考图，也不把示例成图当作下一幅的风格参考。场景、构图、道具和配色全部用文字描述。
+- 不自行替换定稿角色。角色资产缺失或工具无法读取时，先完成文字规划并说明阻碍；只有用户明确要求角色重做或接受无图生成时才继续相应流程。
 
-Use `image_gen` only as the downstream generation tool. Do not replace this skill's article reading, placement planning, prompt planning, file naming, or guide-writing workflow with a generic image generation flow.
+## 默认画面
 
-Default visual direction: this skill creates quiet supporting illustrations for articles, not cover art, posters, decorative hero images, or full-scene key visuals. The article is the main content; illustrations must feel like small inline visual essays that support reading without competing for attention. Use the exact fixed background color `#F4F4F2`. The scene should follow a clean whiteboard annotated-node/storyboard language: one or more small visual nodes, tiny paper scraps or tape tabs, sparse colored dots, red underlines, and short handwritten annotations. Choose the structure from the article moment: a single concept can be one annotated node with no connector line; a contrast can use two separated nodes; a process, journey, or timeline can use 3-5 nodes arranged left-to-right with thin hand-drawn black connector lines or arrows. Content nodes and props must be light soft-3D/cutout objects with subtle paper thickness, layered edges, occlusion, and very soft shadows; only the mascot and annotation marks are flat 2D. Do not use matte-gray platforms, plinths, floating islands, rocky terrain chunks, soil bases, cliffs, or scenic bases. Small plants, sprouts, leaves, and grass marks are allowed when they are article-relevant symbols drawn on paper cards, notes, or small nodes; they must not become a landscape base. 小饭团 must stay as the same flat 2D mascot in every image, interacting with the relevant node or path.
+16:9，纯白 `#FFFFFF`，平面手绘黑线，少量局部彩色，至少 55% 留白。小饭团和所有外部道具使用同一种线稿语言。默认一个紧凑小场景、一个文章重点，不生成节点链路、卡片故事板或完整流程。只有用户明确要求流程图时才使用节点与连接箭头，即使如此也保持白底平面线稿。
 
-小饭团 character consistency is mandatory. Treat `assets/fantuan-character-model-sheet.png` as the locked mascot model sheet and `assets/fantuan-character-reference.png` as the front-view identity lock, not loose inspiration images and not characters to redesign per scene.
+新版小饭团：圆润三角白色身体、黑色手绘轮廓、下方黑色海苔、短小圆润白色手脚和简单五官。定稿图锁定比例与画法，不锁定姿势。允许简笔眉毛、闭眼、开心嘴型、眼泪、身体倾斜及自然遮挡。默认一只角色，两臂两脚是结构总数，不是必须全部可见的配额。
 
-Reference-image workflow:
+## 工作流
 
-- Before the first `image_gen` call, load, view, or attach both `assets/fantuan-character-model-sheet.png` and `assets/fantuan-character-reference.png` so the image generation step can see the mascot references. Use the model sheet as the primary anatomy/IP input and the front-view PNG as the face/nori/color identity input; the text rules below are secondary guardrails.
-- In every image prompt, explicitly say the model sheet is for identity/anatomy only, not composition, and that the final article illustration should contain exactly one 小饭团 unless the user explicitly asks for multiple mascots.
-- In every image prompt, explicitly separate the identity lock from choreography: silhouette language, face, nori patch, line style, and limb count stay recognizable; pose, facing direction, body angle, balance, depth placement, occlusion, and physical interaction may change freely to serve the story.
-- In every image prompt, state the scene style as text: exact `#F4F4F2` background, whiteboard annotated-node composition, small object clusters, optional hand-drawn connector lines, paper/tape details, colored dots, red underlines, and sparse handwritten notes.
-- Do not ask image generation to invent 小饭团 from text alone when the reference image can be supplied or made visible.
-- Do not copy the square reference-canvas or model-sheet composition into the article illustration. Use only the mascot identity/anatomy from the references; the final illustration must still be a 16:9 article scene.
-- Keep 小饭团 as one character. Do not reproduce the model-sheet's multiple views or multiple reference copies unless the user explicitly asks for multiple mascots.
-- Do not make 小饭团 match the scene style by turning it into a 3D cutout, realistic object, new sticker style, or new body design. The scene can change; the mascot identity cannot.
-- If `assets/fantuan-character-model-sheet.png` is missing or visibly unsuitable, create a new model sheet from the front-view reference first and save it as `assets/fantuan-character-model-sheet.png` before generating article illustrations.
-- If `assets/fantuan-character-reference.png` is missing or visibly unsuitable, use Image Gen to create a new fixed square front-view mascot reference first and save it as `assets/fantuan-character-reference.png` before generating article illustrations.
-- If image generation cannot use or see the 小饭团 reference images, do not generate final images by default. Produce the illustration plan and explain that stable mascot output requires the reference images; proceed with text-only fallback only if the user explicitly accepts the drift risk.
+1. **读完整原文**，识别章节转折、关键判断、例子和情绪。合并相邻需求，不为每段机械配图。
+2. **规划插图**，每张记录：
+   - 插入锚点：标题、原文短引或段落定位；
+   - 文章重点与图片用途；
+   - 场景隐喻、角色动作或情绪、1–2 类必要道具；
+   - 可见结果；情绪图则记录可见的情绪线索；
+   - 视角、身体关系、两侧手臂和脚部使用、接触与遮挡；
+   - 点缀色及用途、可选文字（默认无）、alt text。
+3. **责任测试**：删掉小饭团后，主要动作或情绪表达应不再成立。动作图让角色承担关键动作；情绪图允许安静趴坐、落泪或放松，不强塞机械动作。
+4. **生成候选**：按视觉规范中的模板写完整提示词，附加唯一角色图。候选留在工具生成目录或临时目录，不直接写入正式 `images/`。保持 16:9，使用命名明确的道具与接触关系，避免文字概念直接变成流程图。
+5. **验收**：按协议查看原始像素并逐侧举证，角色或手臂过小时打开局部放大。另行记录风格符合性，不把审美偏好当作角色结构错误。
+6. **有限重试**：每个槽位最多三次生成。首次通过立即停止；第二次针对实际失败局部编辑，第三次从原始提示词整图重生。具体规则见验收协议。失败候选不进入正式目录。
+7. **交付**：仅将通过图片复制为 `images/fantuan-illustration-01.png`、`02.png` 等，再写 `guide.md`。未解决槽位不写入指南，最终仅补充其失败代码。
 
-Generation-prompt identity and action constraints:
+## guide.md
 
-- Before every `image_gen` call, include an explicit mascot view and anatomy budget in the prompt: exactly one 小饭团; view = front / 3/4 / side / back 3/4 as the action requires; two short line arms and two tiny curved line feet, allowing the far-side limb to be naturally hidden by the body or a foreground prop.
-- For each planned image, write a small action map before generating: `action verb = ...`, `body relationship = beside / behind / in front of / between / on top of / partly inside the node`, `view = ...`, `left arm = ...`, `right arm = ...`, `feet = ...`, `contact/occlusion = ...`. Keep visible arms as simple rounded black strokes without detailed hands.
-- Prefer actions with a clear verb and a visible consequence in the scene. Allow reaching, pushing, pulling, bracing, holding a light paper prop, peeking, stepping over, climbing a low card stack, balancing, hopping, sliding, sitting on a paper edge, hugging a node, unrolling tape, threading through a path, and being partly occluded by a foreground object. Imply grip through contact and overlap; never add fingers or human hands.
-- Vary the action family across an image set. Do not solve most scenes with `standing beside`, `observing`, `pointing`, or the same mild lean.
-- Keep connector lines, motion marks, arrows, red underlines, and black doodles visibly detached from 小饭团's body sides and feet so they cannot read as extra arms or legs.
-- Props may overlap the body or meet an arm at a clear contact point when the action needs it. Keep the prop silhouette legible and do not fuse it into the body or turn it into an extra limb.
-- For a complex action, simplify the contact mechanics while preserving the action itself. Do not transfer all movement to nearby props and leave 小饭团 as a spectator.
+只记录已存在的通过图片，每张包含：相对图片链接、插入锚点、用途、场景、动作或情绪与可见结果、点缀色、可选文字、alt text，以及实际最终提示词（含重试修改，如有）。写明使用固定角色图，场景由文字描述。
 
-Locked mascot rules:
-
-- Keep the same compact rounded triangular body language in every image: soft off-white fill, smooth black outline, flat sticker-like rendering, and recognizable proportions. Front, 3/4, side, back 3/4, tilted, airborne, seated-on-an-edge, and partly occluded poses are allowed. Do not redesign the silhouette into a humanoid torso or permanently stretch/squash it.
-- Keep the same simple face: two small dark dot eyes, optional tiny mouth only, tiny blush optional, no eyebrows, no expressive detailed face, no changed eye style.
-- Keep the same lower-front nori patch: dark green/charcoal rounded rectangle centered on the lower third of the body, about one-third of body height, not a bag, clothing, shadow, or movable prop.
-- Keep hands/arms as short rounded dark charcoal line strokes attached to the body sides, like 小黑线手: two total arms, with a far-side arm allowed to be hidden by the body or a foreground prop. The two-arm anatomy budget does not require both arms to be visible. Arms may rotate, lift, reach, wrap partway around a small prop, or extend modestly for a readable action, but remain fingerless single strokes. No third arm, duplicated arm, elbows, human hands, fingers, gloves, sleeves, mittens, circles, or detailed hands.
-- Keep feet as exactly two total tiny dark charcoal curved line strokes, like 小黑线脚. Their angle and spacing may change for stepping, hopping, balancing, climbing, sliding, or sitting-on-an-edge poses; one foot may be hidden by perspective or occlusion. Do not turn them into filled blobs, shoes, toes, stick legs, long human-like legs, or extra feet.
-- Keep detail level consistent across the image set: at most 2-3 subtle flat rice-grain marks, no realistic rice texture, no uneven sketch complexity, no extra accessories, clothes, hair, hats, or props attached to the body.
-- Express action through the mascot's whole relationship with the scene: body angle, facing, balance, contact, overlap, occlusion, arm direction, foot placement, and nearby consequences. Protect the identity; do not neutralize the choreography.
-
-## Workflow
-
-1. Read the full source material before planning images.
-2. Identify the best places for illustrations:
-   - Prefer major section openings, important concept transitions, examples, summaries, or emotional beats.
-   - Do not create an image for every paragraph.
-   - Merge nearby ideas into one illustration when they serve the same reader need.
-3. Create an image plan before generating anything. For each planned image, specify:
-   - placement anchor: heading, paragraph summary, quote, or nearby text
-   - image purpose: what the reader should understand or feel
-   - scene/story: whether this is a small story moment or a single explanatory image
-   - 小饭团 action: one strong action verb and the visible effect it has on the scene
-   - 小饭团 interaction map: body relationship, view, arm/foot use, contact point, foreground/background overlap, and any natural limb occlusion
-   - 小饭团 anatomy budget: exactly one mascot; two short line arms and two tiny line feet in total, allowing natural view/prop occlusion; no invented human anatomy
-   - 小饭团 reference use: state in the prompt that `assets/fantuan-character-model-sheet.png` is the anatomy/IP reference and `assets/fantuan-character-reference.png` is the front-view identity reference; explain how only the action/pose changes
-   - scene prompt use: encode the whiteboard annotated-node/storyboard rules as generation constraints in text; do not use any scene image as a generation reference
-   - scene structure: choose `single-node focus`, `two-node contrast`, or `multi-node journey` based on the article moment
-   - style split: what content nodes/props are soft-3D cutout paper objects, what annotation marks stay flat 2D, and how 小饭团 remains flat 2D
-   - visual weight: the one main idea, 1-5 small nodes as needed, at least 55% calm negative space, muted color, and soft shadow level
-   - key visual elements: object node(s), optional left-to-right story path, optional connector line, paper scraps/tape tabs, colored dots, red underlines, sparse doodle accents
-   - optional handwritten text: short, sparse note-like text only when it improves comprehension
-   - alt text
-   - pre-generation responsibility test: confirm that removing 小饭团 from the written scene would break the core action or metaphor; if the scene still works, transfer the decisive action from arrows/props to 小饭团 before generating
-4. Generate each image with `image_gen`:
-   - load or attach `assets/fantuan-character-model-sheet.png` and `assets/fantuan-character-reference.png` as the identity/anatomy references for 小饭团
-   - preserve the mascot's silhouette, face, nori patch, short black line hands/arms, two tiny black line feet, and flat 2D line-and-fill rendering from the reference
-   - change the scene-specific choreography through body angle, facing direction, balance, depth placement, contact, overlap/occlusion, arm direction, foot placement, nearby props, and sparse detached motion marks
-   - build the scene as a whiteboard annotated-node/storyboard composition, not a platform, diorama, or floating island; content cards, stacks, notes, tape, pins, dots, and props must have light cutout/soft-3D depth cues; use flat 2D connector lines only when the idea needs sequence, movement, comparison, or causality
-   - default aspect ratio: `16:9`
-   - candidate location: a temporary file outside the formal `images/` path
-   - accepted filename pattern: `fantuan-illustration-01.png`, `fantuan-illustration-02.png`, incrementing from `01`
-   - accepted output directory: `images/`
-5. After every candidate, execute `references/mascot-quality-gate.md` exactly:
-   - open the final image at original pixels and use a local enlargement when either arm is too small or unclear
-   - prefer a fresh independent reviewer that receives only the candidate, both mascot references, and the quality gate; otherwise use the evidence-complete `self_fallback`
-   - require the full internal YAML evidence structure with separate screen-left and screen-right arm findings; free-text `PASS/FAIL` is invalid
-   - start from `FAIL`; accept only when every required field is determinate, all local verdicts pass, and `failure_codes` is empty
-   - accept three pixel-grounded occlusion modes: a visible line entering an occluder; a foreground prop fully covering the projected far-side attachment and short-arm travel region; or a clear side view placing that region behind the body
-   - for full prop cover, require the visible foreground overlap boundary, covered region, and coherent view/contact geometry, but do not require a visible arm line to enter the prop
-6. Follow the fixed retry state machine for each image slot:
-   - Attempt 1: original generation to a temporary path
-   - stop immediately on `PASS`, including a pass based on proven full prop cover; never enter Attempt 2 merely to reveal both arms, and discard any later candidate as `ATTEMPT_AFTER_PASS_INVALID`
-   - Attempt 2 after a real failure: edit only mascot limbs in the rejected image while preserving composition, action, text, props, and other pixels; if image editing is unavailable, regenerate from the original prompt with code-specific corrections
-   - Attempt 3 after another failure: regenerate the whole image from the original prompt plus the current failure-code corrections
-   - use a new reviewer for every attempt; never exceed 3 total attempts
-7. Move or copy only a passed candidate into `images/`. After a third failure, leave the slot unresolved, omit it from `guide.md`, and do not deliver any rejected attempt as successful.
-8. Write `guide.md` only after the accepted images are in their formal paths.
-
-## Generation Constraints
-
-Treat visual quality requirements as prompt constraints before calling `image_gen`, not as work after generation. Every image prompt must include:
-
-- 16:9 article-illustration composition with the exact fixed background color `#F4F4F2`.
-- Use `assets/fantuan-character-model-sheet.png` as the primary input image / visible reference for 小饭团's anatomy, view consistency, arm/foot limits, and IP model-sheet identity.
-- Use `assets/fantuan-character-reference.png` as the front-view input image / visible reference for 小饭团's face, nori patch, line weight, fill colors, and flat 2D rendering.
-- State that both reference images control identity/anatomy only and must not be copied as the final composition. The generated article illustration should show exactly one 小饭团, not the model sheet's multiple views.
-- Describe scene composition in prompt text only: exact `#F4F4F2` canvas, small object nodes, optional thin hand-drawn black connector lines, tape/paper scraps, colored dots, red underlines, and sparse handwritten notes.
-- A whiteboard annotated-node/storyboard scene with 1-5 small nodes based on the article moment. Each node should be a compact object cluster or tiny story moment, not a platform or island.
-- One clear article idea, represented as either a single focal annotated node, a two-node contrast, or a short visual journey. Use soft-3D cutout objects, small props, paper cards, and physical note/card stacks rather than a central diorama or flat infographic.
-- Low visual weight: at least 55% calm negative space, muted colors, low contrast, small subject scale, very soft shadows, no dramatic lighting, and no strong foreground object.
-- 小饭团 as the fixed flat 2D illustrated character from the reference PNG and described in `references/fantuan-style.md`; do not render 小饭团 as a 3D object.
-- 小饭团 must use the same locked mascot identity across all images: same rounded triangular body language, dot-eye face, lower-front nori patch, short rounded black line arms, tiny black line feet, and simple detail level. Let view, pose, balance, contact, and occlusion change for different actions without anatomical redesign.
-- A view-aware anatomy budget: exactly one 小饭团; two short side-arm strokes and two tiny foot strokes in total, with far-side limbs allowed to be hidden by perspective or a foreground prop. This is a structural budget, not a visibility quota: do not expose or add an arm solely to show two visible arms. No extra body-attached black strokes, copied limb fragments, human hand shapes, fingers, or fused props.
-- Arms must remain simple rounded black single strokes. They may lift, reach modestly, brace, pull, push, or wrap partway around a light prop; imply contact through overlap instead of drawing hands or fingers.
-- Feet must remain two tiny dark curved line strokes. Their placement may change to support stepping, hopping, balancing, climbing a low node, sliding, or sitting on an edge; never turn them into filled oval blobs, shoes, toes, stick legs, long thin legs, or a third foot.
-- A clear style split: content nodes, paper scraps, tape, props, pins, colored dots, card stacks, lighting, and shadows must be cutout-like/soft 3D; 小饭团 must be flat 2D line-and-fill illustration with minimal or no 3D shading.
-- Physical depth cues for content objects: visible paper thickness, layered card edges, slight perspective, gentle occlusion, soft contact shadows, and low-opacity cast shadows on the `#F4F4F2` surface.
-- Flat 2D elements are limited to 小饭团, handwriting, arrows, connector lines, circles, red underlines, motion marks, and simple drawings inside paper cards.
-- Hand-drawn black connector lines and arrows are optional. Use them only to express sequence, movement, comparison, causality, or a journey; otherwise use circles, colored dots, red underlines, tape tabs, and light annotation marks around a single node.
-- Small plants, sprouts, leaves, and grass marks are allowed as article-relevant symbols inside paper cards, note scraps, or compact nodes. Do not turn them into a ground plane, grass island, natural base, scenic environment, or landscape background.
-- Sparse handwritten note text only when useful; use short note-like labels, not paragraphs.
-- A clear action for 小饭团 with visible contact, spatial relationship, or consequence in the scene; preserve identity and limb language, not a fixed neutral stance.
-- The reason the visual supports its article placement.
-
-Keep the negative block compact so it does not overpower the action. Avoid four categories: identity drift (3D/humanoid/redesigned 小饭团, extra limbs, human hands/fingers, clothing), ambiguous anatomy (stray body-attached marks or unclear prop fusion), heavy editorial composition (dense text, busy scenery, platforms/islands, dramatic poster lighting), and passive staging (小饭团 repeatedly standing beside content while arrows or props perform the decisive action).
-
-## Output Contract
-
-Create this structure in the user's requested output location using accepted images only:
-
-```text
-images/
-  fantuan-illustration-01.png
-  fantuan-illustration-02.png
-guide.md
-```
-
-`guide.md` must include one section per image with:
-
-- image file path
-- suggested insertion location, preferably anchored by heading, paragraph summary, or quote
-- image purpose
-- scene/story description
-- 小饭团 action
-- 小饭团参考图使用说明
-- 场景提示词说明
-- optional handwritten short text, or `无`
-- alt text
-- generation prompt summary
-
-## Guide Template
-
-```markdown
-# 小饭团配图放置说明
-
-## fantuan-illustration-01.png
-
-- 图片路径：images/fantuan-illustration-01.png
-- 建议位置：放在「...」标题下，... 段之前
-- 图片用途：...
-- 场景/故事：...
-- 小饭团动作：...
-- 小饭团动作设计：动作动词、身体与节点的空间关系、接触点、遮挡关系及画面中的动作结果
-- 小饭团肢体生成约束：1 个小饭团、2 条短线手和 2 条短线脚，允许因视角/道具产生自然遮挡，无额外或人形肢体
-- 小饭团参考：使用 assets/fantuan-character-model-sheet.png 作为结构/IP 参考，使用 assets/fantuan-character-reference.png 作为正面身份参考；最终画面只出现 1 个小饭团，仅改变动作/姿态
-- 场景提示：使用文字规则描述 #F4F4F2 白底注释式构图，内容节点/纸片/道具为轻 3D cutout，小饭团和注释线条为 2D，不加载额外场景图片
-- 可选文字：...
-- Alt text：...
-- 提示词摘要：...
-```
-
-## Handoff Rules
-
-After generation and evidence-based mascot acceptance, write `guide.md` and keep the final answer brief: list accepted image files and the guide path. Do not expose the internal evidence table or narrate routine pass results. If an image remains unresolved after the retry limit, identify that slot and its final objective failure codes instead of presenting it as completed.
+不另存内部验收报告，不把生成尝试混进交付目录。简短列出图片和 `guide.md` 路径；需要预览时直接展示通过的图片。
