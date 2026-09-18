@@ -1,66 +1,97 @@
 {
-  "version": 1,
-  "canonical": "front",
+  "version": 2,
+  "calibration_id": "source-recalibration-2026-09-18",
+  "visual_authority": "source",
   "source": "assets/mascot/source.png",
+  "source_sha256": "d9bed0f3986967bf8de5a1cbea4eec574456c6500db63fc5e2a85bb3bc1df78a",
+  "canonical": "front",
   "aliases": {
     "standing": "front",
     "calm": "front"
+  },
+  "retired_baseline_commit": "9db7c3851f066adf6b3ac5da515d06d959f66ebf",
+  "calibration_gate": {
+    "minimal_source_edit_attempt": 1,
+    "source_fidelity": "PASS",
+    "structure": "PASS",
+    "front_extraction_attempt": 1,
+    "reviewer_mode": "independent"
   },
   "assets": [
     {
       "id": "front",
       "label": "正面 / 自然站立 / 平静",
       "category": "canonical",
-      "attempt": 2,
+      "attempt": 1,
       "path": "assets/mascot/front.png",
-      "sha256": "2a3d71663c125d4dd12de073e67816608188a3e00f776da52efd0e7932bb64bd",
+      "sha256": "a704d7b208bbd78113e622cf7073484ad238b0d37064ba9ec62e7be5f3ea9f7c",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "right",
       "label": "右侧面",
       "category": "view",
-      "attempt": 1,
+      "attempt": 3,
       "path": "assets/mascot/right.png",
-      "sha256": "3bddf5a25ea589bd3b0544e7cb228325baa385d2da58f50ba1a021cd324a5190",
+      "sha256": "5c9faad07cca1fb0a0797cd40f24b1ce0670c20792b4c79add5f887e92f4ef5d",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "back",
       "label": "背面",
       "category": "view",
-      "attempt": 1,
+      "attempt": 2,
       "path": "assets/mascot/back.png",
-      "sha256": "326813f725591eff07fa977bcad18e6a866f862c4925755e702eef5a6468648c",
+      "sha256": "05520cd3cf22823526c6b6f35d2cddea0498677595d65e26e92864dabe321fe0",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "front-left",
       "label": "左前 45°",
       "category": "view",
-      "attempt": 1,
+      "attempt": 3,
       "path": "assets/mascot/front-left.png",
-      "sha256": "0bef5a06cb3502557795728ceb7b3dae8922da21533723c38f7135b88f2912f1",
+      "sha256": "fedafe2f181cf88220efc44d2fc97ab7a1bb6e4b723390fd5c5f921a64cdae40",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "front-right",
       "label": "右前 45°",
       "category": "view",
-      "attempt": 1,
+      "attempt": 2,
       "path": "assets/mascot/front-right.png",
-      "sha256": "42fbc8a816173f2475134d38c28ee56024dfb755acfc16e242a7f716c097eb11",
+      "sha256": "8bf8977220f209681ebe8ae1914dea43b83ef8a6b386fd269fdd45e23007e6ad",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "back-right",
@@ -68,10 +99,14 @@
       "category": "view",
       "attempt": 1,
       "path": "assets/mascot/back-right.png",
-      "sha256": "fb5f89d22c0086200f176e0e2a11efbde02a63ddfe323089e776337f12413ebb",
+      "sha256": "141ef56dff511cb236cd0e3b8a1d22437847d94f042cf22d6d46f736138456e2",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "sitting",
@@ -79,10 +114,14 @@
       "category": "pose",
       "attempt": 1,
       "path": "assets/mascot/sitting.png",
-      "sha256": "a12c0a53753d48a056bd7c2ce119e346836016de35a9635381a86bb36ccdd50e",
+      "sha256": "6f02abf0c68c7ab58538e8b88b7231869403318d9d84d7dc3d622eaa2e730160",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "walking",
@@ -90,10 +129,14 @@
       "category": "pose",
       "attempt": 1,
       "path": "assets/mascot/walking.png",
-      "sha256": "6d0671e3764f876758f7a7b9b90b4b6adeea1d9f17970acd0a2666b3d1567a37",
+      "sha256": "0fe5298d97eabec1de46096f288ced58a940d307a3f1c790d9124a18a541d8e7",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "prone",
@@ -101,10 +144,14 @@
       "category": "pose",
       "attempt": 1,
       "path": "assets/mascot/prone.png",
-      "sha256": "f6136670db27c538275cecfd8ea4703c5808d7958b76c54c9d23d4ce17676ee1",
+      "sha256": "3cb21df237ad505c11bfdd16566ea9775ae6efa9ea642d3615af3a360a26cca5",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "happy",
@@ -112,10 +159,14 @@
       "category": "expression",
       "attempt": 1,
       "path": "assets/mascot/happy.png",
-      "sha256": "ffab9ae2634b24270a882156be22f5a9a923133f889b5b8751de271098b033f4",
+      "sha256": "47e903ccfd366a66394d58c944f13ee84529bbad8e616ceeeb6c2a9deb8f7396",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "sad",
@@ -123,10 +174,14 @@
       "category": "expression",
       "attempt": 1,
       "path": "assets/mascot/sad.png",
-      "sha256": "c41ae815897073f4ab4c4c430028566820fda3a71ff876874ce70a5c403b7477",
+      "sha256": "3491936b5a854a8a9dad95d234c134cdf2b25a7d28619beead0134dac7d7de06",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "surprised",
@@ -134,10 +189,14 @@
       "category": "expression",
       "attempt": 1,
       "path": "assets/mascot/surprised.png",
-      "sha256": "9e6dea77b89677f6d983aa6d670cd86e087b4546e7d7fbdec9ca203db0a65e49",
+      "sha256": "c7e0757fcd93fe28c785798891cb2d9643e504a023937aa702d0ab1fbef4510e",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "confused",
@@ -145,10 +204,14 @@
       "category": "expression",
       "attempt": 1,
       "path": "assets/mascot/confused.png",
-      "sha256": "e53d91767186bfdd92eece1c5fc4316bef89623667083480a3ee7e752882af22",
+      "sha256": "b273ba770696975fe1d71f2b7807bc8f087bc709c2098ff83286670b83683453",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     },
     {
       "id": "determined",
@@ -156,10 +219,66 @@
       "category": "expression",
       "attempt": 1,
       "path": "assets/mascot/determined.png",
-      "sha256": "f70e596c6fd9cc4fdae08e4bee5cd0825fd1979456da597b704ba00d88158d1e",
+      "sha256": "8dda9a895f928bd5c7e83ddb450e0a216761f5b03208009d34837d818cf92cab",
       "width": 1254,
       "height": 1254,
-      "review": "PASS"
+      "review": "PASS",
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent"
     }
-  ]
+  ],
+  "overviews": [
+    {
+      "id": "overview-views",
+      "path": "assets/mascot/overview-views.png",
+      "width": 1920,
+      "height": 1080,
+      "members": [
+        "front",
+        "right",
+        "back",
+        "front-left",
+        "front-right",
+        "back-right"
+      ],
+      "generation_input": false,
+      "method": "deterministic_layout_of_passed_singles",
+      "sha256": "d445cdaa9befec3db8ab3490635cb7f3355d44b4740bd18c86b06d9986665c74"
+    },
+    {
+      "id": "overview-poses",
+      "path": "assets/mascot/overview-poses.png",
+      "width": 1920,
+      "height": 1080,
+      "members": [
+        "front",
+        "sitting",
+        "walking",
+        "prone"
+      ],
+      "generation_input": false,
+      "method": "deterministic_layout_of_passed_singles",
+      "sha256": "6d81d05599220fa16a79b05ba24450fa98f15fee89e84bb6738ff62edfa7b504"
+    },
+    {
+      "id": "overview-expressions",
+      "path": "assets/mascot/overview-expressions.png",
+      "width": 1920,
+      "height": 1080,
+      "members": [
+        "front",
+        "happy",
+        "sad",
+        "surprised",
+        "confused",
+        "determined"
+      ],
+      "generation_input": false,
+      "method": "deterministic_layout_of_passed_singles",
+      "sha256": "c9d373731b27af172ff22381559f24aebd22acf0872f13d1fe8a7a2ae9c5b049"
+    }
+  ],
+  "unresolved_reference_slots": []
 }

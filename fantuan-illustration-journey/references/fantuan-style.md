@@ -4,8 +4,8 @@
 
 - 默认 16:9，纯白 `#FFFFFF` 不透明背景。不要灰底、纸纹、背景渐变或环境铺色。
 - 白色是生成目标；验收允许不可感知的栅格近白误差，不宣称生成工具保证每个背景像素精确等于 255。画幅允许输出尺寸取整产生的最多 1 像素边长误差。
-- 黑白为主。黑线清楚、圆润、略有自然起伏，不追求机械矢量精度，也不画杂乱重复草线。
-- 角色和所有道具都用平面线稿：书、电脑、工具、植物、容器和抽象符号一视同仁。简单透视线、轮廓重叠可交代结构，不用材质渲染、立体剪纸、体积光、投影或软 3D。
+- 黑白为主。以用户原图的利落黑墨线为准，保留局部断笔和轻微粗细变化。不能用 rough contour、hand-scribbled 或 crayon 等额外引导把轮廓变成多重毛边；腮红轻淡无排线。
+- 角色和所有道具都用平面线稿：书、电脑、工具、植物、容器和抽象符号一视同仁。简单透视线、轮廓重叠可交代结构，不用材质渲染、立体剪纸、体积光、厚重投影或软 3D。原图式少量贴地水平短线可承托场景，与模板的 No heavy shadows 一致；不把它扩成灰色投影或明暗塑形。
 - 小范围排线或手涂黑用于海苔和必要暗部，避免大面积黑色背景或复杂明暗塑形。
 - 仅在需要时使用极少量柔和粉彩，如淡粉腮红、浅蓝眼泪或一朵小花；不要给全部道具铺色。不固定每幅都出现同一种道具或颜色。
 - 保留大量空白，角色靠近画面中央或偏下，主体完整且尺寸足以读清动作。用留白和有限内容降低视觉重量，不通过降低黑线对比度使画面发灰。
@@ -25,7 +25,7 @@
 固定参考说明：
 
 ```text
-Use the attached fixed mascot references only for the identity, proportions and rounded white limbs of the onigiri. Draw exactly one mascot in the new scene. Follow the scene for action and props; do not copy a reference-sheet layout or add multiple characters.
+The attached user original is the authority for the mascot identity, small facial features, quiet blush, natural asymmetry and decisive ink strokes. Any attached approved single-character asset is secondary guidance for the pose or view. Keep the short rounded white limbs small and naturally integrated into the action. Draw exactly one mascot. Follow the written scene for action and props rather than copying the original drawing materials or a reference-sheet layout.
 ```
 
 ```text
@@ -71,3 +71,7 @@ Mostly black and white line drawing, with only tiny pastel accents when needed (
 ## 角色设定资产例外
 
 单张角色参考使用适合完整展示角色的画布；三视图与姿势/表情总览采用 16:9 排版，可以展示同一角色的多个独立样本。总览标签属于页面排版，不进入单张生图参考。单图纯白底、无场景道具、不要求水平基线，其他线条和配色要求相同。
+
+## 基准维护
+
+先做保留原图坐姿和画画场景的最小编辑，允许调整为 16:9 白底并去除贴地阴影；不得同时改成无道具站姿、重画五官或加粗全身轮廓。通过原图忠实度后才提取单图。首次场景模板保持上文英文主体，不添加 rough contour、hand-scribbled、mitten-like arms、强制矮胖或大腮红等造型重解释。
