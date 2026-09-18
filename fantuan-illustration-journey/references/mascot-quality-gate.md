@@ -6,9 +6,9 @@
 
 ## 检查者与输入边界
 
-优先每次使用全新独立检查者，只给当前候选、`../assets/fantuan-character.png` 和本协议。不要给生成提示词、动作计划、预期结论或上一轮证据。无法独立检查时使用 `reviewer_mode: self_fallback` 并完整重新检查，不降低证据要求。
+优先每次使用全新独立检查者，只给当前候选和本协议中的文字身份特征。不要给生成提示词、动作计划、预期结论或上一轮证据。无法独立检查时使用 `reviewer_mode: self_fallback` 并完整重新检查，不降低证据要求。
 
-仅当用户明确要求重新定稿角色时，使用 `review_context: character_creation`：不给旧角色图，不拿候选自身作一致性依据，按本协议下文的身份锚点检查。定稿图须为无道具、无文字、正面全身单角色的白底方图，两手两脚可辨认。通过后保存为唯一角色资产；普通场景使用 `review_context: scene`，必须与已定稿资产对照。
+所有场景使用 `review_context: text_only_scene`：依据下文文字身份特征验收，不与旧定稿图或历史成图对照，不要求精确比例复刻。不先生成或保存角色资产。文字身份规范可以作为检查标准；候选实际结构只能由当前像素证明。
 
 ## 原始像素检查
 
@@ -43,7 +43,7 @@
 image: /absolute/path/current-candidate.png
 attempt: 1
 reviewer_mode: independent
-review_context: scene
+review_context: text_only_scene
 screen_left_arm:
   state: visible
   attachment: 身体附着位置
@@ -79,7 +79,7 @@ feet:
   failure_codes: []
   verdict: PASS
 identity_anchors:
-  evidence: 身体比例、脸、海苔及平面手绘身份；场景需对照定稿图
+  evidence: 身体比例、脸、海苔及平面手绘身份；按本协议文字特征检查，不对照旧定稿图
   failure_codes: []
   verdict: PASS
 failure_codes: []
@@ -88,7 +88,7 @@ final_verdict: PASS
 
 允许值与组合：
 
-- `attempt`: `1 | 2 | 3`；`reviewer_mode`: `independent | self_fallback`；`review_context`: `scene | character_creation`。
+- `attempt`: `1 | 2 | 3`；`reviewer_mode`: `independent | self_fallback`；`review_context`: `text_only_scene`。
 - `state`: `visible | partially_visible | occluded | not_visible_unproven`。
 - `geometry`: `short_rounded_outline | invalid_shape | not_visible_due_to_proven_occlusion | not_visible_unproven | unclear`。
 - `color`: `white_fill_black_outline | other | not_visible_due_to_proven_occlusion | not_visible_unproven | unclear`。
@@ -100,14 +100,14 @@ final_verdict: PASS
 
 ## 角色失败代码
 
-- `ARM_SHAPE_INVALID`：尖手、长臂、手指、人形关节、分离手球或不符合定稿的手臂。
+- `ARM_SHAPE_INVALID`：尖手、长臂、手指、人形关节、分离手球或不符合文字结构特征的手臂。
 - `ARM_EXTRA_OR_DUPLICATED`：额外或重复肢体，或无法建立两条手臂的一对一映射。
 - `ARM_PROP_BODY_FUSION`：道具与肢体/身体融合，无法辨识边界。
 - `ARM_OCCLUSION_UNPROVEN`：声称遮挡却只有邻近、缺乏实际覆盖。
 - `ARM_MISSING_OR_UNEXPLAINED`：肢体不可见，且无成立的遮挡关系。
 - `ARM_EVIDENCE_UNCLEAR`：放大后仍不能判断附着、末端或几何。
 - `FOOT_STRUCTURE_INVALID`：脚数量或结构错误，或无证据的缺失。
-- `MASCOT_IDENTITY_DRIFT`：角色数量、身体、脸、海苔、比例或平面手绘身份不符合定稿。
+- `MASCOT_IDENTITY_DRIFT`：角色数量、身体、脸、海苔、比例或平面手绘身份不符合本协议文字特征。
 
 ## 独立的风格检查
 
@@ -115,19 +115,19 @@ final_verdict: PASS
 
 - `STYLE_BACKGROUND_INVALID`：背景有可见底色、渐变、纸纹或透明背景。检查 alpha；不可感知的栅格近白误差不等于灰底，不承诺逐像素精确白值。
 - `STYLE_RENDERING_INVALID`：角色或道具使用材质、3D 体积、投影，而非统一平面黑线。
-- `STYLE_COMPOSITION_INVALID`：场景不是 16:9（容许尺寸取整的最多 1 像素误差；角色定稿例外），留白明显不足，或出现未经明确要求的流程链路/卡片故事板。
-- `STYLE_COLOR_OR_TEXT_EXCESS`：大面积彩色、过量装饰或未经要求的标题/密集文字。
+- `STYLE_COMPOSITION_INVALID`：场景不是 16:9（容许尺寸取整的最多 1 像素误差），留白明显不足，或出现未经明确要求的流程链路/卡片故事板。
+- `STYLE_COLOR_OR_TEXT_EXCESS`：大面积彩色、过量装饰或任何文字、标志或水印。
 
-角色检查者只做角色检查；生成执行者按用户要求另做风格检查，因此不向独立角色检查者泄露提示词。角色定稿额外检查方图、全身、无道具文字。
+角色检查者只做角色检查；生成执行者按用户要求另做风格检查，因此不向独立角色检查者泄露提示词。场景应有简单水平基线，角色靠近中央或偏下。
 
 ## 最多三次尝试
 
-每个角色定稿或插图槽位最多三次生成，候选始终留在临时目录或工具生成目录。角色与风格均通过后立即接受，不得为了显露合理遮挡的肢体再生成；之后的候选为 `ATTEMPT_AFTER_PASS_INVALID`，直接丢弃。
+每个插图槽位最多三次生成，候选始终留在临时目录或工具生成目录。角色与风格均通过后立即接受，不得为了显露合理遮挡的肢体再生成；之后的候选为 `ATTEMPT_AFTER_PASS_INVALID`，直接丢弃。
 
 1. Attempt 1：原始生成，执行全部检查。
 2. Attempt 2：只有实际失败才编辑。肢体失败只修对应肢体，保留构图、动作、文字和道具；风格/身份失败只修对应区域或表现，不重画已合格结构。不得显露已证明合理遮挡的肢体。若编辑不可用，则从原始提示词整图重生并追加具体纠错。
 3. Attempt 3：再失败时，从原始提示词整图重生，加当前失败代码对应的纠错；新检查者重新检查。
-4. 第三次仍失败：槽位未解决，不进入正式 `images/` 或 `guide.md`；定稿失败则不替换角色资产，也不启动依赖它的场景生成。
+4. 第三次仍失败：槽位未解决，不进入正式 `images/` 或 `guide.md`。
 
 只有唯一失败是远侧遮挡不明，且原图的重叠几何确实满足完整覆盖时，可由新检查者对同一图复核，不生成新候选、不增加 attempt。不能用复核消除可见错误。
 

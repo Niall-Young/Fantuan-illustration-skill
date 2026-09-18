@@ -1,4 +1,4 @@
 interface:
   display_name: "小饭团的奇妙之旅"
-  short_description: "用新版小饭团生成白底黑线、少量彩色的简约文章配图"
-  default_prompt: "Use $fantuan-illustration-journey to illustrate my article as compact 16:9 white-background hand-drawn scenes with black lines and small color accents. Use only the fixed new mascot image, describe scenes in text, avoid workflow chains unless explicitly requested, verify mascot pixels and scene style, and deliver accepted images plus guide.md."
+  short_description: "纯文字生成小饭团文章插图，采用白底黑线、微量粉彩的宽幅涂鸦"
+  default_prompt: "Use $fantuan-illustration-journey to illustrate my article as sparse 16:9 white-background hand-drawn scenes with black lines and small color accents. Use text only with no reference images, a horizontal baseline, no text or logos, avoid workflow chains unless explicitly requested, verify mascot pixels and scene style, and deliver accepted images plus guide.md."
