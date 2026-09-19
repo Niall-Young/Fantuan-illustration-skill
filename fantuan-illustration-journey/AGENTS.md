@@ -1,3 +1,3 @@
 # Skill package
 
-`SKILL.md` is the sole active workflow and image prompt for this installable Skill. Keep this package limited to files needed at runtime.
+`SKILL.md` specifies the active workflow, prompt, and required mascot reference image. Keep the image asset in this installable package.
