@@ -9,9 +9,9 @@
 
 ### 角色与画风
 
-- 固定角色来自[文字规范](fantuan-illustration-journey/references/character-spec.md)：白色圆润三角身体、小黑眼与简笔嘴、淡桃粉腮红、前下方海苔、两只短圆白手和两只小圆脚。姿势、视角、情绪与合理遮挡可以变化。
+- 固定角色来自[文字规范](fantuan-illustration-journey/references/character-spec.md)：白色圆润三角身体、小黑椭圆眼与 w 形嘴、淡桃粉腮红、前下方海苔、两只短圆白手和两只小圆脚。姿势、视角、情绪与合理遮挡可以变化。
 - 16:9 不透明白底，黑色手绘线，大量留白，一条水平基线；少量粉彩，无文字、标志或水印。
-- 追求干净克制的手绘涂鸦；不要求重笔、干笔、轮廓加重、特定笔压或线宽数值。检查轮廓是否厚重破碎、角色占比与留白，不能仅凭干笔或笔压判通过。
+- 黑色蜡笔／油性彩铅质感：细颗粒、笔画内细碎露白、自然粗糙边缘；角色轮廓较饱满，道具与基线更细。画面干净来自白底、留白和稀疏细节，不把笔触磨成光滑墨线。
 - 每张只表达一个意图，由小饭团亲自完成动作或承担情绪，不做流程图、节点链或比较卡片。
 
 ### 纯提示词输入
@@ -20,7 +20,7 @@
 
 历史八张 IP 图和画风图原样保留在 `assets/`，manifest 标记为归档，默认不打开、不传入，也不是运行依赖。历史示例不证明当前纯提示词方案的稳定性。
 
-[当前文字模板](fantuan-illustration-journey/references/fantuan-style.md#单张生图模板)保留用户原提示词，仅将画布设为 16:9。首轮逐字使用，只替换场景文字，不附加角色、笔触或解剖补丁；角色规范仅用于验收。重试只修正确证问题。
+[固定风格与角色提示词](fantuan-illustration-journey/references/fantuan-style.md#固定风格与角色提示词)从用户提供的画画场景反推，固定蜡笔质感和小饭团身份；画布、构图与具体场景单独添加，输出仍为 16:9。此版本仅完成文字推导，尚未生图测试；不继承之前的风格通过结论。重试仅针对确证问题。
 
 用户提供的风格对照仅由隔离验收者查看，不进入生成者上下文。基准三次失败则停止文章配图并交付失败证据；少量样本不证明稳定性。
 
@@ -90,9 +90,9 @@ Create Fantuan article illustrations from text-only prompts using articles, Mark
 
 ### Character and visual language
 
-- The [text specification](fantuan-illustration-journey/references/character-spec.md) defines a white rounded triangular body, small black eyes and a tiny simple mouth, peach cheeks, a lower-front nori patch, two short rounded white hands and two small round feet. Pose, view, emotion and natural occlusion may vary.
+- The [text specification](fantuan-illustration-journey/references/character-spec.md) defines a white rounded triangular body, tiny black oval eyes and a small w-shaped mouth, peach cheeks, a lower-front nori patch, two short rounded white hands and two small round feet. Pose, view, emotion and natural occlusion may vary.
 - Use 16:9 opaque white banners, black hand-drawn lines, generous whitespace, a horizontal baseline and tiny pastel accents, without text, logos or watermarks.
-- Aim for clean, restrained doodles. Do not require heavy strokes, dry brush, stronger contours, pressure variation or numeric line widths. Review contour weight and fragmentation, mascot scale and whitespace; dry brush or pressure alone cannot establish a pass.
+- Use black wax-crayon or soft wax-based colored-pencil texture: fine grain, tiny white flecks within marks and naturally rough edges, with fuller mascot contours and finer prop lines. White space and sparse detail keep the composition clean without smoothing away the stroke texture.
 - One idea per scene, with Fantuan performing the action or carrying the emotion; no flowcharts, node chains or comparison cards.
 
 ### Text-only inputs
@@ -101,7 +101,7 @@ Each built-in Image Gen call contains only `prompt`, omitting both `referenced_i
 
 The eight historical IP images and style image remain unchanged in `assets/`, marked as archives in their manifests. Do not open or pass them by default; they are not runtime dependencies. Historical examples do not validate the current text-only approach.
 
-The [current template](fantuan-illustration-journey/references/fantuan-style.md#单张生图模板) preserves the user's original prompt with a 16:9 canvas. Use it verbatim on first attempts, replacing only scene text, without extra character, stroke or anatomy instructions. Character specifications are acceptance criteria only. Retries address proven failures only.
+The [fixed style and identity prompt](fantuan-illustration-journey/references/fantuan-style.md#固定风格与角色提示词) is inferred from the user's drawing-scene reference. It fixes the crayon texture and mascot identity; canvas, composition and scene are added separately, retaining 16:9 output. This text revision has not been generation-tested and does not inherit earlier style passes. Retries address proven failures only.
 
 User-supplied style references are visible only to isolated reviewers, never to generators. Stop article generation if the baseline fails three attempts and deliver failure evidence. A few samples do not prove stability.
 

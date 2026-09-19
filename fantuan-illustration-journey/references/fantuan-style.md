@@ -2,55 +2,62 @@
 
 ## 风格目标
 
-干净、克制的极简手绘涂鸦。简单黑色线条、圆润形状、稀疏细节和温暖手作感；不要求重笔、干笔、轮廓加重、特定笔压或线宽数值。
+依据用户提供的画画场景反推：黑色蜡笔／油性彩铅质感的极简手绘涂鸦。这是可见效果的描述，不是对实际绘画工具的鉴定。当前固定文字版本尚未进行生图测试。
 
-- 16:9 不透明白底，允许最多 1 像素取整误差；无渐变、3D、真实材质、厚重阴影、文字、标志或水印。
-- 黑白为主，仅极少粉彩；角色靠中央或偏下，简单水平基线，大量留白，像随手画在笔记本里的小场景。
-- 不固定角色占比数值，不要求角色轮廓比道具粗；检查整体视觉重量是否轻巧，轮廓是否厚重、破碎或密集复描。
-- 手绘感来自简洁自然的形状与线条，不以干笔缺口或笔压变化作为通过条件。较均匀的简洁线条不自动失败。
-- 每张表达一个意图，由小饭团完成动作或承担情绪；不做流程图、节点链或比较卡片。
+- 黑色笔画有细颗粒、细碎露白和自然粗糙边缘；轮廓整体连贯，允许局部擦断，不画成刻意分节的虚线。
+- 角色外轮廓较饱满，道具与水平基线更细、更随意。海苔是保留细小斜向缝隙的手涂黑块。不要用数值线宽约束这种相对层次。
+- 粗糙感存在于笔画内部和边缘；白底、留白与稀疏细节保持画面干净，不将整个背景铺上纸纹或噪点。
+- 小黑椭圆眼、很小的 w 形嘴、淡桃粉圆腮红；白色圆角三角身体、前下方黑海苔、两只短圆白手和两只贴底白色圆脚。
+- 场景、动作、道具与画布参数独立于固定身份。新图沿用 16:9 不透明白底（允许最多 1 像素取整误差）、中央偏下构图、大量留白和简单水平基线。
 
-## 单张生图模板
+## 固定风格与角色提示词
 
-以下是用户原提示词，画布已改为 16:9。首轮逐字使用，只替换花括号内的场景文字；保留其余文字、段落与花括号。不附加角色段、笔触段、解剖补丁、文章分析或验收表。文字角色规范只用于验收。
+以下固定段采用本次讨论的文字草案。之后测试时保留该段，另外添加画布、场景和构图要求；不要追加光滑墨线、light and unbroken、强制连续无缺口等相互冲突的约束。不得将“干净”解释为消除蜡笔颗粒。当前只完成提示词推导与提交，未验证生成效果。
 
 ```text
-Wide 16:9 banner canvas, pure white background.
+A minimalist hand-drawn doodle illustration with the tactile quality
+of black wax crayon or a soft wax-based colored pencil.
 
-A cute minimalist hand-drawn doodle illustration of a small onigiri mascot.
-The character is drawn with simple black ink outlines, clean sketchy strokes, rounded shapes, and a warm handmade feeling.
+The black marks have fine grain, tiny irregular white flecks within
+the strokes, and naturally rough edges. Lines vary gently in weight.
+Contours remain readable and connected overall, with occasional
+natural skips where the drawing material catches the surface.
 
-The onigiri has a simple kawaii face, tiny eyes, small mouth, soft blush cheeks, and a black nori patch.
-The character should feel slightly clumsy, innocent, and lovable.
+The mascot's outer silhouette is fuller than the delicate, loosely
+drawn prop details and horizontal ground line. Solid black areas
+look hand-scribbled, retaining small gaps between overlapping marks.
+Keep the white background clean and spacious.
 
-Add simple surrounding objects related to the scene:
-{坐在地上画画，周围都是画稿铺在地上}
+Fantuan is a small white onigiri mascot with a plump, softly rounded
+triangular body, a blunt rounded peak, gently widening sides,
+and a broad curved base.
 
-Composition:
+Its face has two tiny black oval eyes, a very small w-shaped mouth
+between and slightly below the eyes, and two pale peach-pink
+circular blush cheeks.
 
-- Keep the character near the center or lower area of the canvas.
-- Maintain a lot of empty white space.
-- Use a simple horizontal baseline.
-- Elements should feel loosely arranged like a casual notebook doodle.
+A single roughly rectangular black nori patch sits at the lower
+center of the front body. It is filled with scribbled black marks
+and a few fine diagonal white gaps.
 
-Style:
+The mascot has two short rounded white hands outlined in black.
+A hand may be expressed as a simple open curved line when holding
+an object. Two small rounded white feet with black outlines sit
+close to the bottom of the body. No fingers, long jointed limbs,
+shoes, or additional limbs.
 
-- Minimal black line art
-- Hand-drawn sketch style
-- Simple doodle illustration
-- Clean white background
-- Sparse details
-- No gradients
-- No 3D rendering
-- No realistic texture
-- No heavy shadows
-- No text
-- No logo
-- No watermark
+The character feels innocent, earnest, slightly clumsy, and lovable.
+Keep these identity features consistent while allowing its pose,
+expression, and interaction with objects to change.
 
-Color:
-Mostly black and white line drawing, with only tiny pastel accents when needed (such as blush, tears, or flower).
+Mostly black and white, with tiny muted pastel accents.
+Sparse details, generous whitespace, and a warm handmade feeling.
+No gradients, 3D rendering, heavy shadows, text, logos, or watermarks.
 ```
+
+## 场景层
+
+画布单独写 `Wide 16:9 banner canvas, pure white background.`。场景层只描述当前动作或情绪、必要道具、接触及结果，并指定中央或偏下、大量留白、简单水平基线。画画场景不是角色身份的一部分；不把流程图、节点链或比较卡片作为场景表达。
 
 ## 调用与重试
 
@@ -58,4 +65,4 @@ Mostly black and white line drawing, with only tiny pastel accents when needed (
 
 每槽最多三次。只有确证失败后才针对该问题修改文字重新生成；保存每次完整提示词与真实调用记录，不堆叠补丁，不将失败图传回工具。基准三次失败时停止依赖该基准的文章配图并交付失败证据。
 
-用户明确提供风格对照图时，只允许隔离的视觉验收者查看；它不得执行生成或把图传给生成者。对照只用于审核线条克制程度、轮廓重量、角色占比与留白，不把参考图比例当成输出比例。生成者只接收确证问题的文字反馈。内部通过不等于用户审美认可，少量样本不证明稳定性。
+用户明确提供风格对照图时，只允许隔离的视觉验收者查看；它不得执行生成或把图传给生成者。对照用于审核蜡笔颗粒、细碎露白、自然粗糙边缘、角色与道具的线条层次、角色占比与留白，不把参考图比例当成输出比例。生成者只接收确证问题的文字反馈。内部通过不等于用户审美认可，少量样本不证明稳定性。
