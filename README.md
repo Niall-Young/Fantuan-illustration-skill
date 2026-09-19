@@ -9,7 +9,7 @@
 
 ### 当前生图方式
 
-`SKILL.md` 包含唯一生图提示词。每张图只将画面描述替换到 `「内容」`，其余模板文字保持原样。提示词要求 16:9 白底横幅、简洁黑色手绘线条、大量留白和少量粉彩点缀。运行流程不使用旧角色参考图，也没有旧的身份、肢体或风格验收协议。
+`SKILL.md` 包含唯一生图提示词。每张图只将画面描述替换到 `「内容」`，其余模板文字保持原样；场景内容单独换行并置于花括号中。Codex 版模板要求饭团的圆角三角外轮廓由连贯的黑墨手绘线构成，保持 16:9 白底、大量留白和少量粉彩点缀。运行流程不使用旧角色参考图，也没有旧的身份、肢体或风格验收协议。
 
 每份插入指南逐张记录图片路径、准确的正文插入锚点、画面描述和 alt text。文章来源由用户决定，不限定平台。
 
@@ -40,7 +40,7 @@ This repository maintains the independently installable [Fantuan article illustr
 
 ### Current image generation
 
-`SKILL.md` contains the sole image prompt. For each image, replace only `「内容」` with the scene description and keep all other template text unchanged. The prompt specifies a 16:9 white banner, minimal black hand-drawn lines, generous whitespace, and tiny pastel accents. The active workflow does not use the old character reference images or the former identity, limb, and style review protocol.
+`SKILL.md` contains the sole image prompt. For each image, replace only `「内容」` with the scene description and keep all other template text unchanged; the scene occupies its own line inside braces. The Codex template calls for a continuous black ink contour around the mascot's rounded triangular body, with a 16:9 white banner, generous whitespace, and tiny pastel accents. The active workflow does not use the old character reference images or the former identity, limb, and style review protocol.
 
 Each insertion guide lists the image path, exact article insertion anchor, scene description, and alt text. The user chooses the article source; the Skill is not tied to a platform.
 

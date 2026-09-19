@@ -24,12 +24,13 @@ description: "为用户提供的文章链接、文件或正文制作小饭团插
 Wide 16:9 banner canvas, pure white background.
 
 A cute minimalist hand-drawn doodle illustration of a small onigiri mascot.
-The character is drawn with simple black ink outlines, clean sketchy strokes, rounded shapes, and a warm handmade feeling.
+The character is drawn with simple, solid black ink outlines, rounded shapes, and a warm handmade feeling. Draw the onigiri's rounded triangular outer contour in one continuous, confident freehand stroke of medium weight. Let its ink line vary gently in pressure while staying solid throughout; any slight imperfection belongs only at the stroke's start and end. Keep the surrounding objects in finer, lighter ink lines.
 
 The onigiri has a simple kawaii face, tiny eyes, small mouth, soft blush cheeks, and a black nori patch.
 The character should feel slightly clumsy, innocent, and lovable.
 
-Add simple surrounding objects related to the scene: 「内容」
+Add simple surrounding objects related to the scene:
+{「内容」}
 
 Composition:
 
