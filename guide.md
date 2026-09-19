@@ -1,6 +1,6 @@
 # 历史小饭团插画示例
 
-> 这些是此前带角色参考图流程的历史产物，不代表当前八张用户确认 IP 参考的 16:9 流程的验证结果。当前模板见 [视觉规范](fantuan-illustration-journey/references/fantuan-style.md)。
+> 这些是此前带角色参考图流程的历史产物，不代表当前 Skill 的生图方式。当前唯一提示词与流程见 [SKILL.md](fantuan-illustration-journey/SKILL.md)。
 
 以下是验证新版 Skill 的自拟短文片段，不是用户提供的文章。图片使用内置 Image Gen 生成；角色图之外没有场景参考输入，场景全部由文字描述。示例位于安装包之外，只供预览和复现，不用于后续生图参考。
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "小饭团的奇妙之旅"
-  short_description: "固定蜡笔质感与小饭团形象，纯提示词生成白底手绘插图"
-  default_prompt: "Use $fantuan-illustration-journey to create reviewed Fantuan article illustrations from text-only prompts, without reference images, and deliver images plus guide.md."
+  short_description: "读取文章、确定配图位置，按固定模板生成小饭团插图"
+  default_prompt: "Use $fantuan-illustration-journey to read my article, choose illustration insertion points, generate images with its fixed prompt, and deliver images plus guide.md."

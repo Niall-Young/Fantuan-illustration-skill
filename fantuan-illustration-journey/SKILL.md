@@ -1,35 +1,58 @@
 ---
 name: fantuan-illustration-journey
-description: "Create 小饭团 article illustrations from text-only prompts: read articles, Markdown, PRDs or pasted text, express ideas through the recurring mascot's physical action or emotion, and deliver reviewed images plus guide.md. Use for 给文章配图, 给这篇文章做插图, 按文章结构生成一组图 or create article illustrations."
+description: "为用户提供的文章链接、文件或正文制作小饭团插图：读取文章、确定正文配图位置、生成图片并交付插入指南。适用于给文章配图、制作小饭团插画等请求。"
 ---
 
 # 小饭团的奇妙之旅
 
-用纯提示词把文章的判断、情绪和矛盾变成小饭团亲身参与的小场景。每张复用固定的蜡笔质感与小饭团身份提示词；画布、场景和构图单独添加。
+为文章选定需要插图的位置，再按下方模板逐张生图。文章可由用户以链接、文件或正文提供；按其实际来源读取完整正文，不绑定特定平台。
 
-## 读取顺序
+## 工作流程
 
-1. 读完整正文；用户不要已有配图时，不下载或查看它们。
-2. 规划时读 [场景表达方法](references/interaction-patterns.md)。
-3. 生图前读 [固定风格与角色提示词](references/fantuan-style.md)；检查时读 [文字角色规范](references/character-spec.md)和[验收协议](references/mascot-quality-gate.md)。
+1. **找到文章**：从用户提供的链接、文件或正文定位文章；如果给的是链接，读取链接指向的实际正文。
+2. **查看文章**：通读正文，理解段落顺序和主要内容。
+3. **确定配图位置**：选出有助于表达正文内容的位置，为每张图记下准确的插入锚点（标题或原文句子）和一句具体画面描述。配图数量按文章需要决定。
+4. **开始生图**：每张图只把画面描述替换到下方模板的 `「内容」` 处，调用图像生成工具。不要改动模板其他文字，也不要在模板前后添加角色设定、画风说明或修正语句。生成后确认工具返回了可用图片文件。
 
-## 纯提示词边界
+将生成的图片放入本次文章的 `images/` 目录，写一份 `guide.md`，逐张列出图片路径、准确的正文插入锚点、画面描述和 alt text。向用户交付图片和指南；不自行修改或发布原文章。
 
-- 默认只向内置 Image Gen 传 `prompt`；同时省略 `referenced_image_paths` 和 `num_last_images_to_include`。不传空数组占位，不附角色图、风格图、旧成图或当前失败图。
-- 不打开图像资产来补充当前生图上下文。历史参考原文件保留归档，缺失不阻塞纯提示词生成；生成采用已整理的固定角色段，文字角色规范用于核对身份，不另叠加解剖补丁。
-- 重试也是从固定段与当前场景重新生成，仅针对已证实的失败改写相关句子，不累加修补口号，不把失败候选送回模型。只有用户明确要求编辑指定图片时才切换为编辑，并如实记录，不能声称纯提示词。
-- 用户要求“重新测试、不要上一轮记忆”时，用不继承会话的独立执行者，只提供当前 skill 与正文；不传旧图、旧提示词、旧结论。每轮每槽最多三次，未经用户明确要求不能以新轮次规避重试上限。
+## 唯一生图提示词
 
-## 工作流
+以下文本原样使用，仅替换 `「内容」`：
 
-1. **理解与选点**：围绕观点或情绪合并需求，不按小标题机械分图。
-2. **规划场景**：记录插入锚点、文章重点、意象、动作或情绪、必要道具、接触与可见结果、视角、遮挡、点缀色和 alt text。删去小饭团后，核心动作或情绪应不再成立。
-3. **单张生成**：复用固定风格与角色提示词，单独添加画布与当前场景；不加入矛盾的光滑墨线约束或额外解剖补丁。每次调用参数必须只有 prompt。每次一张 16:9 白底横图，候选保留在临时目录。
-4. **分开检查**：查看当前候选原始像素和必要放大，分别记录身份、逐侧手脚、互动和笔触证据。检查蜡笔颗粒、笔画内露白、粗糙边缘、角色与道具线条层次、角色占比与留白；不把光滑连续墨线判为风格恢复，也不把任意粗糙或断线判为通过。每次优先使用全新独立身份检查者，只给候选和文字规范。用户明确提供风格对照图时，仅隔离风格验收者可查看，生成者不得查看或接收该图。
-5. **交付**：仅把全部通过的图复制到 `images/fantuan-illustration-01.png` 等，保留槽位编号并写 `guide.md`。三次仍失败的槽位不进入指南，列出未解决代码。基准三次失败则停止文章配图，交付失败证据。内部通过不等于用户审美认可，少量样本不证明稳定性。
+```text
+Wide 16:9 banner canvas, pure white background.
 
-## guide.md
+A cute minimalist hand-drawn doodle illustration of a small onigiri mascot.
+The character is drawn with simple black ink outlines, clean sketchy strokes, rounded shapes, and a warm handmade feeling.
 
-每张记录相对图片链接、插入锚点、用途、场景、动作或情绪、可见结果、配色、alt text、完整最终提示词及尝试次数。明确记录 `generation_mode: prompt_only` 与实际输入“只有文字、无图片输入”。若用户另行要求图片编辑，记录编辑目标和真实输入模式。
+The onigiri has a simple kawaii face, tiny eyes, small mouth, soft blush cheeks, and a black nori patch.
+The character should feel slightly clumsy, innocent, and lovable.
 
-用户要求测试时保存提示词、调用的参数名、实际生成路径与像素审核证据，区分结构检查、真实生成和用户反馈。图片与指南的交付不包含文档插入或发布授权。
+Add simple surrounding objects related to the scene: 「内容」
+
+Composition:
+
+- Keep the character near the center or lower area of the canvas.
+- Maintain a lot of empty white space.
+- Use a simple horizontal baseline.
+- Elements should feel loosely arranged like a casual notebook doodle.
+
+Style:
+
+- Minimal black line art
+- Hand-drawn sketch style
+- Simple doodle illustration
+- Clean white background
+- Sparse details
+- No gradients
+- No 3D rendering
+- No realistic texture
+- No heavy shadows
+- No text
+- No logo
+- No watermark
+
+Color:
+Mostly black and white line drawing, with only tiny pastel accents when needed (such as blush, tears, or flower).
+```
