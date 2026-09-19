@@ -4,8 +4,8 @@
 
 - 默认 16:9，纯白 `#FFFFFF` 不透明背景。不要灰底、纸纹、背景渐变或环境铺色。
 - 白色是生成目标；验收允许不可感知的栅格近白误差，不宣称生成工具保证每个背景像素精确等于 255。画幅允许输出尺寸取整产生的最多 1 像素边长误差。
-- 黑白为主。以用户原图的利落黑墨线为准，保留局部断笔和轻微粗细变化。不能用 rough contour、hand-scribbled 或 crayon 等额外引导把轮廓变成多重毛边；腮红轻淡无排线。
-- 角色和所有道具都用平面线稿：书、电脑、工具、植物、容器和抽象符号一视同仁。简单透视线、轮廓重叠可交代结构，不用材质渲染、立体剪纸、体积光、厚重投影或软 3D。原图式少量贴地水平短线可承托场景，与模板的 No heavy shadows 一致；不把它扩成灰色投影或明暗塑形。
+- 黑白为主。以当前用户确认 IP 的黑色颗粒手绘线为准，保留局部干笔、重笔、断线及淡桃粉颗粒腮红；不磨成光滑向量线，也不额外放大成密集杂乱毛边。
+- 角色和所有道具都用平面线稿：书、电脑、工具、植物、容器和抽象符号一视同仁。简单透视线、轮廓重叠可交代结构，不用材质渲染、立体剪纸、体积光、厚重投影或软 3D。少量贴地水平短线可承托场景，与模板的 No heavy shadows 一致；不把它扩成灰色投影或明暗塑形。
 - 小范围手涂黑与稀疏白笔痕用于海苔。木车、工具、容器等道具不用木纹、密集排线或灰面塑形；必要结构用少量黑线表达，笔触密度不能明显重于角色。
 - 仅在需要时使用极少量柔和粉彩，如淡粉腮红、浅蓝眼泪或一朵小花；不要给全部道具铺色。不固定每幅都出现同一种道具或颜色。
 - 保留大量空白，角色靠近画面中央或偏下，主体完整且尺寸足以读清动作。用留白和有限内容降低视觉重量，不通过降低黑线对比度使画面发灰。
@@ -25,7 +25,7 @@
 固定参考说明：
 
 ```text
-Use the attached approved, prop-free single-character image for mascot identity, tiny facial features, quiet blush, natural asymmetry and decisive ink strokes. Keep two short rounded white arms and two small feet, with visible hands distinct from the body and feet whenever unoccluded. Draw exactly one mascot. Use the written scene to determine pose, action and props. Keep all props as sparse flat black outlines, without material texture or dense shading.
+Use the attached user-approved mascot reference(s) to preserve this exact IP: its rounded white triangular body, small black eyes and simple mouth, peach-pink cheeks, textured black hand-drawn strokes, nori placement for the chosen view, and short rounded white limbs. Preserve the reference's open curved hand shapes; pose and expression may change naturally for the scene. Draw exactly one mascot. Use the written scene for action, props and composition; reference props and gesture marks are not mandatory. Render the new scene on an opaque white background even when the reference PNG is transparent. Keep props in the same sparse flat hand-drawn style.
 ```
 
 ```text
@@ -68,10 +68,8 @@ Mostly black and white line drawing, with only tiny pastel accents when needed (
 
 场景示例：`坐在地上画画，周围都是画稿铺在地上`。示例不是所有文章的固定场景。实际失败后的局部修复只针对失败特征，不回写或扩充这份首次生成模板。16:9 是成品目标，须检查实际尺寸；工具未直接输出该比例时，仅允许保全所有画面元素的白边扩展或纯空白裁切，不拉伸角色。
 
-## 角色设定资产例外
+## 用户参考与成品边界
 
-单张角色参考使用适合完整展示角色的画布；三视图与姿势/表情总览采用 16:9 排版，可以展示同一角色的多个独立样本。总览标签属于页面排版，不进入单张生图参考。单图纯白底、无场景道具、不要求水平基线，其他线条和配色要求相同。
+用户参考是 8 张透明 PNG，原样保留；它们不受文章场景白底、16:9 或水平基线限制。透明区域在深色查看器中可能显示黑色，不把它当作黑色背景加入新图。参考中的角色白色部分仍须保持白色。
 
-## 基准维护
-
-先做保留原图坐姿和画画场景的最小编辑，允许调整为 16:9 白底并去除贴地阴影；不得同时改成无道具站姿、重画五官或加粗全身轮廓。通过原图忠实度后才提取单图。首次场景模板保持上文英文主体，不添加 rough contour、hand-scribbled、mitten-like arms、强制矮胖或大腮红等造型重解释。
+画画图中的纸笔与花只为相应动作服务；挥手和思考图的提示线按新场景需要选择。参考决定 IP，不限定场景内容。旧原图校准、重绘角色、补齐 14 张参考或创建总览均不是常规步骤。
