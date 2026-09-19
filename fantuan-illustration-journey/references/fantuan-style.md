@@ -1,80 +1,60 @@
-# 小饭团视觉规范
+# 小饭团视觉语言与纯提示词模板
 
-## 统一的平面手绘语言
+## 风格目标
 
-- 默认 16:9，纯白 `#FFFFFF` 不透明背景。不要灰底、纸纹、背景渐变或环境铺色。
-- 白色是生成目标；验收允许不可感知的栅格近白误差，不宣称生成工具保证每个背景像素精确等于 255。画幅允许输出尺寸取整产生的最多 1 像素边长误差。
-- 黑白为主。IP 图规定造型和手绘特征，不规定场景中的线宽；场景线宽与视觉重量以固定风格图为准。保留少量干笔断线及淡桃粉颗粒腮红，不复制大尺寸 IP 图的粗重描边，也不磨成光滑向量线。
-- 角色和所有道具都用平面线稿：书、电脑、工具、植物、容器和抽象符号一视同仁。简单透视线、轮廓重叠可交代结构，不用材质渲染、立体剪纸、体积光、厚重投影或软 3D。少量贴地水平短线可承托场景，与模板的 No heavy shadows 一致；不把它扩成灰色投影或明暗塑形。
-- 小范围手涂黑与稀疏白笔痕用于海苔。木车、工具、容器等道具不用木纹、密集排线或灰面塑形；必要结构用少量黑线表达，笔触密度不能明显重于角色。
-- 仅在需要时使用极少量柔和粉彩，如淡粉腮红、浅蓝眼泪或一朵小花；不要给全部道具铺色。不固定每幅都出现同一种道具或颜色。
-- 保留大量空白，角色靠近画面中央或偏下，主体完整且尺寸足以读清动作。用留白和有限内容降低视觉重量，不通过降低黑线对比度使画面发灰。
-- 默认一个紧凑场景，通常 1–2 类主要道具。用一条简单水平基线承托场景，线条可以短而略断续，不做台座、浮岛或风景底座。
-- 动作线、情绪符号和小涂鸦应克制，且与身体轮廓分离。无文字、字母、数字、标志或水印；笔记本和电脑上也不画可读字符。
+像用有笔压的黑色画笔在白纸上画出的简洁小场景：线条明确、有自然起落，局部饱满、局部露白，略不均匀但不凌乱。身体、手脚和道具共享这种笔性；手绘感不应只存在于海苔黑块里。
 
-## 场景与角色的规范来源
+- 16:9 横图，不透明白底；无纸纹、背景噪点、渐变、体积明暗或厚重投影。允许不可感知的近白栅格误差，比例允许最多 1 像素取整误差。
+- 黑白为主，淡桃粉腮红和极少量必要粉彩。海苔用手涂黑与少量斜向白笔痕，白色内部保持清爽。
+- 角色轮廓比道具细节和水平基线更有分量，手脚保留收笔和笔压变化。不要规定像素或比例线宽，不要统一削细、矢量描图或靠降低不透明度变灰。
+- 局部重笔、轻微抖动和干笔断口有效；持续复描成宽黑带、密集毛刺或整圈重描不合格。反过来，统一等宽的光滑细线同样不合格。
+- 单个紧凑场景位于中央或偏下，角色通常约占画幅高度三分之一；用大面积留白降低视觉重量，而非一味减细笔画。主体完整、动作可读，以简单水平基线承托。
+- 无文字、字母、数字、标志或水印；不做流程图、节点链、比较卡片或拼贴分镜。每张只表达一个文章意图，由小饭团亲自完成动作或承担情绪。
 
-动作、情绪、对比与流程的选择见 [场景表达方法](interaction-patterns.md)。本 Skill 以意象场景为主，不生成流程图、节点链路或左右对比卡片。
+## 单张生图模板
 
-角色身份依据 [固定角色规范](character-spec.md) 和 [文字身份定义](mascot-quality-gate.md#新版结构与身份锚点)。验收规则用于检查生成结果，不用于扩写首次生图提示词。输入图片的边界见 [入口](../SKILL.md#固定-ip-参考)。
-
-## 身份与画风分别给图
-
-默认输入顺序：一张匹配视角的 IP 图、`assets/style/user-drawing-style.png`；仅需要时追加动作 IP 图。实际打开所有输入，在提示词中按相同顺序说明职责。风格图为用户此次质量反馈附件，原样保存，哈希见 `assets/style/manifest.json`。它只规定笔触、视觉重量与留白，不覆盖 8 张 IP 的身份，也不允许复制纸笔花或原图比例。历史生成图继续不参与参考。
-
-- **轮廓层级**：身体是轻薄的单笔黑轮廓，略有粗细起伏和少量干笔缺口；物件、内线和基线更细。仅做到“道具比身体细”不够：身体本身也不能形成粗黑边带。线要细而黑，不靠降低不透明度变灰。
-- **尺度校准**：先把风格图里的角色与候选按相同身体高度对照，再看轮廓重量。普通身体轮廓可从身体宽度的约 1–1.5% 起稿，手脚内线略细；这是提示词起点而非已验证的硬阈值，最终以风格图和实际像素为准。不要把固定像素线宽用于所有分辨率，也不通过缩小角色掩盖粗描边。
-- **不接受的重笔**：沿肩部或侧腹连续出现宽黑带、两三条并行复描线，或手脚像套了粗橡胶圈，均不属于“少量局部干笔”。普通轮廓的持续增厚不能用身份图存在局部重笔来解释。转角、接触处短暂交叠和海苔黑块需与普通轮廓分开判断。
-- **纹理位置**：干笔主要在轮廓边缘和海苔黑块内，身体、物件内部和背景保持清爽。不要把“手绘”解释为满画面颗粒、复描、排线或锯齿。
-- **画面尺度**：角色属于留白中的小场景。起稿可用身体宽约画幅 15–22%、角色总高约画幅 30–40% 作为横幅构图起点，再按动作可读性调整；这是设计建议，不是身份判废阈值。不要把方形角色资产的占画幅比例照搬进横幅。
-- **造型尺度**：把相近视角的角色按相同身体高度对照顶弧、宽高、眼距、眼嘴大小、海苔宽度与脚大小；整幅再比较角色占比。不要因为角色缩小就误判笔触变细，不以改变表情为由任意放大五官。
-
-## 生图提示词模板
-
-此次质量修订用以下参考驱动模板替代泛化的 cute / kawaii / sketch 模板。每张只改引用说明、视角和场景；同组其余画风措辞保持一致。不继续叠加 rough、bold、grainy、scribbly 等词来“加强手绘”，不拼入验收表。若用户另行要求逐字使用其提示词，遵从该要求。
+角色段与风格段在同一组里保持一致，只替换文章意图、场景、视角、情绪与必要配色。首次提示词不带历史失败、修图指令、图片描述或验收表。
 
 ```text
-Create one new 16:9 editorial banner on an opaque white background.
+Create one standalone 16:9 horizontal editorial illustration.
 
-Reference roles:
-Image 1 defines the exact Fantuan mascot shape and features, viewed from {view},
-not the stroke thickness of this banner.
-Image 2 defines stroke treatment and scene scale only. Match its light visual weight,
-line hierarchy and whitespace; do not copy its drawing activity, papers, pencils,
-flower, layout or aspect ratio. Any additional reference has this role: {pose role or none}.
+Visual language:
+Opaque white background with generous empty space. Black hand-drawn ink lines
+with natural pressure changes, slightly uneven edges, fuller turns and occasional
+dry-brush breaks. Keep this expressive pen quality on the character, hands, feet
+and objects. The main character outline has more weight than prop details and the
+simple horizontal ground line. Clean white interiors; a little peach blush and
+only tiny pastel accents. No paper texture, all-over grain, gradients, 3D shading,
+heavy shadows, uniformly smooth vector outlines or built-up black contour bands.
 
-Preserve Image 1's rounded triangular silhouette, relative facial scale and spacing,
-view-appropriate nori placement, and short rounded white hands and feet.
-Change pose and expression as needed. Keep two arms and two feet in total,
-allowing natural occlusion and the reference's open curved hand contours.
-Do not redesign the character or enlarge its eyes, mouth or feet for extra cuteness.
-In back views, do not invent a face or a rear nori patch.
+Recurring character — Fantuan:
+Exactly one small white rice-ball character with a plump rounded triangular body,
+a softly domed top and broad curved base, slightly wider than tall. Two small black
+dot eyes and a tiny w-shaped mouth around the middle of the front face, with faint
+peach cheeks. A single black rounded-rectangular nori patch sits on the lower front,
+about one third to two fifths of body width, with a few diagonal dry-brush white marks.
+Two short rounded white hands outlined in black, optionally drawn as open C/U curves
+on the body's front surface; two small flattened round white feet close to the base.
+No long jointed arms, fingers, long legs or shoes. Allow natural limb occlusion.
+In side views the nori follows the front surface; the back is plain white.
+Keep the recognizable body and small facial features while changing pose and emotion.
 
-Follow Image 2's light ink weight at the SAME mascot body height: use one thin black
-contour, not a thick marker band. As a starting guide, ordinary body strokes are
-about 1–1.5% of mascot body width; keep hands and feet lightly outlined too.
-Use modest pressure variation and occasional tiny dry-ink gaps. Prop outlines,
-interior lines and the horizontal baseline are finer still. Do not transfer the
-large identity image's heavy outlines into the banner. Thin the strokes, not their
-opacity; do not shrink the mascot to hide heavy strokes.
-Keep black strokes dark and white interiors clean. Keep sparse broken white marks
-inside the nori and light texture in the peach blush. Avoid repeated scratchy outlines,
-parallel contour tracks, long black edge bands, thick rings around limbs, fuzzy
-charcoal edges, uniform heavy marker borders, vector-smooth curves and all-over grain.
+Article idea:
+{one core idea or emotion from the article}
 
-Scene: {one concrete action or emotion, necessary props, contact and visible result}.
+Scene:
+{view and pose; what Fantuan does or feels; one or two necessary prop types;
+where contact occurs and what visible result or emotional cue makes the idea clear}
 
-Exactly one mascot in a small scene near the lower center, with generous whitespace.
-Start with its body about 15–22% of canvas width and full height about 30–40% of
-canvas height; adjust for a readable action. Use a simple horizontal baseline and
-sparse flat prop details. Mostly black and white with tiny pastel accents.
-No text, logos, watermarks, gradients, paper texture, 3D, material rendering or heavy shadows.
+Composition and accents:
+One compact scene near the lower center, character roughly one third of canvas
+height, complete and readable with ample whitespace and a simple horizontal baseline.
+{tiny optional pastel accent, or none beyond peach blush}
+No text, letters, labels, logos, watermarks, diagrams, arrows or comparison panels.
 ```
 
-场景示例：`坐在地上画画，周围都是画稿铺在地上`。示例不是所有文章的固定场景。实际失败后的局部修复只针对失败特征，不回写或扩充这份首次生成模板。16:9 是成品目标，须检查实际尺寸；工具未直接输出该比例时，仅允许保全所有画面元素的白边扩展或纯空白裁切，不拉伸角色。
+## 调用与重试
 
-## 用户参考与成品边界
+默认调用只包含 `prompt`，不提供任何图像参数，不打开历史图片校准当前上下文。一次一张；纯提示词失败时重新生成，保留角色与风格文字段，只改对应失败的场景或约束句。避免用重复的 rough、thin、bold 等形容词堆叠代替清楚描述。
 
-用户参考是 8 张透明 PNG，原样保留；它们不受文章场景白底、16:9 或水平基线限制。透明区域在深色查看器中可能显示黑色，不把它当作黑色背景加入新图。参考中的角色白色部分仍须保持白色。
-
-画画图中的纸笔与花只为相应动作服务；挥手和思考图的提示线按新场景需要选择。参考决定 IP，不限定场景内容。旧原图校准、重绘角色、补齐 14 张参考或创建总览均不是常规步骤。
+用户明确要求编辑指定图片时才使用编辑输入；该结果标记为图像编辑，不属于纯提示词测试。只有固定角色名而没有角色文字段，不算完整提示词。

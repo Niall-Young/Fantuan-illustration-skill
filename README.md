@@ -5,36 +5,32 @@
 <a id="中文"></a>
 ## 中文
 
-把文章、Markdown、PRD、活动物料或粘贴文本转成小饭团正文插图：阅读原文、规划插入位置、设计场景、生成并验收图片，输出 `images/` 和 `guide.md`。
+用纯提示词把文章、Markdown、PRD 或粘贴文本变成小饭团正文插图，交付 `images/` 与 `guide.md`。
 
-### 固定 IP 与视觉语言
+### 角色与画风
 
-- 用户于 2026-09-19 提供的 **8 张 IP 参考**已原样纳入 [参考资产目录](fantuan-illustration-journey/assets/mascot/user-approved/)，保留透明通道；[manifest](fantuan-illustration-journey/assets/mascot/manifest.json) 记录路径、用途、尺寸与 SHA-256。
-- 包含正面、背面、左前斜视、朝左侧视、右前斜视、挥手、画画、思考。默认选一张匹配视角，必要时加一张动作参考；[选图表](fantuan-illustration-journey/references/character-spec.md#选图表) 说明用途。画画图只在画画场景使用。
-- 这套图是角色造型和手绘特征依据，场景线宽由固定风格图决定：保留开放弯手、短圆白色手脚、颗粒黑线和淡桃粉腮红；背面无海苔。动作、表情、道具和合理遮挡可随场景变化。
-- 另将此次用户提供的 [画画横图](fantuan-illustration-journey/assets/style/user-drawing-style.png) 用作整幅笔触与留白参照。默认同时输入一张身份图和这张风格图：角色轮廓稍重，道具与基线更细，干笔局限于少量局部。风格图不覆盖身份，不复制其纸笔花、场景或比例。
-- 新生成文章插图为 **16:9、不透明白底、平面黑色手绘、少量粉彩、大量留白、水平基线**，无文字、标志或水印。角色与道具风格一致，不做 3D、渐变或厚重阴影。
-- 用意象、情绪和角色互动表达文章，不生成流程图、节点链、步骤箭头或对比卡片；不把参考的纸笔、花或动作符号搬进无关场景。
+- 固定角色来自[文字规范](fantuan-illustration-journey/references/character-spec.md)：白色圆润三角身体、小黑眼与 w 嘴、淡桃粉腮红、前下方海苔、两只短圆白手和两只小圆脚。姿势、视角、情绪与合理遮挡可以变化。
+- 16:9 不透明白底，黑色手绘线，大量留白，一条水平基线；少量粉彩，无文字、标志或水印。
+- 保留自然笔压起落、局部饱满重笔、干笔露白与略不均匀的收笔。失控复描成黑带与统一削细成平滑等宽线都不合格。
+- 每张只表达一个意图，由小饭团亲自完成动作或承担情绪，不做流程图、节点链或比较卡片。
 
-旧 `source.png`、`front-v3.png`、派生参考和总览保留为历史文件，均不用于生成或审查。当前无需补齐旧 14 张计划，也不重新校准或重画用户 IP。本次重新核验了 8 张仓库参考的哈希、尺寸与透明通道，并进行了文章配图测试；发现角色轮廓过粗与风格漏检后，修订了线宽约束和证据要求。单张修复效果不代表跨场景稳定性。
+### 纯提示词输入
 
-### 提示词与历史示例
+默认每次内置 Image Gen 调用只有 `prompt`，不提供 `referenced_image_paths` 或 `num_last_images_to_include`。重试也从文字重新生成，不把失败图传回去。只有用户明确要求编辑指定图片时才切换为图像编辑，并如实记录输入模式。
 
-[当前提示词模板](fantuan-illustration-journey/references/fantuan-style.md#生图提示词模板) · [历史图片及完整提示词](guide.md)
+历史八张 IP 图和画风图原样保留在 `assets/`，manifest 标记为归档，默认不打开、不传入，也不是运行依赖。历史示例不证明当前纯提示词方案的稳定性。
 
-首次生图使用明确区分身份图与风格图的英文模板，比例为 16:9，替换视角、参考用途和场景描述；不追加整套四肢验收规则。验收时按相同身体高度比较身份造型，再对照固定风格图逐处记录肩部、侧腹、手脚的线宽和复描证据。身体持续过粗时，不能仅因道具更细或角色身份通过就接受。用户反馈证实漏检时撤销错误通过，剩余修复仍计入每槽三次上限。当前修订包含一次减细线条编辑验证；新首次生成模板的跨场景稳定性尚未验证。
+[当前文字模板](fantuan-illustration-journey/references/fantuan-style.md#单张生图模板)按“视觉语言、固定角色、当前文章场景”组织，固定角色和风格段，避免不断堆叠修补指令。组织方式参考了 [Ian 小黑 Skill](https://github.com/helloianneo/ian-xiaohei-illustrations)，不移植其角色、文字批注或构图；该项目的示例不是小饭团稳定性的证据。
 
-历史示例位于安装包之外，不证明当前固定角色版本的生成效果，也不作为新角色的身份来源。当前角色规范见 [固定角色规范](fantuan-illustration-journey/references/character-spec.md)，可用单图与路径由安装包内的 `assets/mascot/manifest.json` 声明。
+### 使用与验证边界
 
-### 使用
+调用 `$fantuan-illustration-journey` 并提供正文。入口 [SKILL.md](fantuan-illustration-journey/SKILL.md) 路由到[场景方法](fantuan-illustration-journey/references/interaction-patterns.md)、[角色规范](fantuan-illustration-journey/references/character-spec.md)、[视觉模板](fantuan-illustration-journey/references/fantuan-style.md)和[验收协议](fantuan-illustration-journey/references/mascot-quality-gate.md)。
 
-在具备 Image Gen 能力的 Codex 中调用 `$fantuan-illustration-journey`，提供完整原文，例如“给这篇文章配图”或“create article illustrations”。没有生图能力时，只做文字规划并说明阻碍，不假称完成图片。
+候选保留在临时目录。打开当前像素及必要放大，独立检查身份与逐侧手脚，另行检查场景接触、结果和笔触。自然遮挡不要求补画；每槽最多三次，只有全部通过才进入正式图片目录。规则通过不等于用户审美认可，也不保证跨场景一致性。
 
-入口 [SKILL.md](fantuan-illustration-journey/SKILL.md) 负责读取顺序、文章规划、输入边界和交付。[场景方法](fantuan-illustration-journey/references/interaction-patterns.md) 负责表达与角色责任；[视觉规范](fantuan-illustration-journey/references/fantuan-style.md) 负责画面和提示词模板；[验收协议](fantuan-illustration-journey/references/mascot-quality-gate.md) 统一定义角色身份、像素证据、风格判定与重试。显示元数据位于 [openai.yaml](fantuan-illustration-journey/agents/openai.yaml)。
+用户要求不带历史重新测试时，用无会话历史的独立执行者，只提供当前文字 skill 与正文；不提供旧图、旧提示词或旧结论。只有用户明确要求才能开始新一轮，不能以此绕过三次上限。
 
-候选先留在临时位置，查看原始像素及必要放大，对照所选用户 IP 图检查身份和笔触，分别记录两手两脚、场景联动和风格证据。当前参考里的开放 C/U 弯手、贴脸手、圆钝凸起、背面无海苔与透明通道是有效设定；不套用旧基准规则反向修改参考。自然遮挡不要求补画，额外肢体、长臂、写实多指手和道具融合仍需修复。每槽最多三次生成，全部通过即停止，只交付通过图片。
-
-`guide.md` 包含每张通过图片的相对路径、插入锚点、用途、场景、动作或情绪、可见结果、配色、alt text 和实际最终提示词；记录实际角色参考，若有局部编辑则记录失败候选作为编辑输入。内部逐字段证据默认不另存；明确要求测试时提供简短结果。
+`guide.md` 记录图片、插入锚点、用途、动作或情绪、可见结果、配色、alt text、完整最终提示词、尝试次数与实际生成模式。测试另保存调用参数名和像素证据。未获授权不插入或发布原文。
 
 ### 安装与验证
 
@@ -86,36 +82,32 @@ python3 "$HOME/.codex/skills/.system/skill-creator/scripts/quick_validate.py" "$
 <a id="english"></a>
 ## English
 
-Turn articles, Markdown, PRDs, campaign materials, or pasted text into inline Fantuan illustrations: read the source, select placement anchors, design scenes, generate and review images, then deliver `images/` and `guide.md`.
+Create Fantuan article illustrations from text-only prompts using articles, Markdown, PRDs or pasted text, and deliver `images/` plus `guide.md`.
 
-### Fixed IP and visual language
+### Character and visual language
 
-- The **eight IP references supplied by the user on 2026-09-19** are copied unchanged into the [reference asset directory](fantuan-illustration-journey/assets/mascot/user-approved/), including alpha channels. The [manifest](fantuan-illustration-journey/assets/mascot/manifest.json) records paths, uses, dimensions and SHA-256 hashes.
-- They cover front, back, left three-quarter, left-facing profile, right three-quarter, waving, drawing and thinking. Select one matching view by default, optionally adding one pose reference; see the [selection table](fantuan-illustration-journey/references/character-spec.md#选图表). Use the drawing reference only for drawing scenes.
-- These images define identity and hand-drawn features; the fixed style image defines scene stroke weight: preserve open curved hands, short rounded white limbs, textured black lines and peach-pink cheeks. The back has no nori. Actions, expressions, props and natural occlusion may change with the scene.
-- The user's newly supplied [drawing banner](fantuan-illustration-journey/assets/style/user-drawing-style.png) separately defines scene-level strokes and whitespace. By default, pass one identity image and this style image: a slightly heavier mascot contour, finer prop and baseline strokes, and localized dry-ink variation. It does not override identity or supply props, scene content or aspect ratio.
-- Generated article illustrations use **16:9, opaque white backgrounds, flat black hand-drawn lines, tiny pastel accents, generous whitespace and a horizontal baseline**, without text, logos or watermarks. Mascot and props share the style, without 3D, gradients or heavy shadows.
-- Express article ideas through emotion and physical interaction, not flowcharts, node chains, step arrows or comparison cards. Do not transfer reference pencils, flowers or gesture marks into unrelated scenes.
+- The [text specification](fantuan-illustration-journey/references/character-spec.md) defines a white rounded triangular body, small black eyes and w mouth, peach cheeks, a lower-front nori patch, two short rounded white hands and two small round feet. Pose, view, emotion and natural occlusion may vary.
+- Use 16:9 opaque white banners, black hand-drawn lines, generous whitespace, a horizontal baseline and tiny pastel accents, without text, logos or watermarks.
+- Preserve pressure variation, locally fuller strokes, dry-brush breaks and slightly uneven endings. Reject both built-up black contour bands and uniform smooth thinning.
+- One idea per scene, with Fantuan performing the action or carrying the emotion; no flowcharts, node chains or comparison cards.
 
-Old `source.png`, `front-v3.png`, derivatives and overviews remain historical files, excluded from generation and review. There is no requirement to complete the old 14-image plan or recalibrate/redraw the approved IP. This update rechecked hashes, dimensions and alpha channels of all eight repository references and exercised article illustration generation. Excessive contour weight and a missed style failure led to revised stroke guidance and evidence requirements. A successful individual correction does not establish consistency across scenes.
+### Text-only inputs
 
-### Prompts and historical examples
+Each built-in Image Gen call contains only `prompt`, omitting both `referenced_image_paths` and `num_last_images_to_include`. Retries also regenerate from text without feeding failed candidates back in. Switch to image editing only when the user explicitly requests an edit to a supplied image, and record the actual input mode.
 
-[Current prompt template](fantuan-illustration-journey/references/fantuan-style.md#生图提示词模板) · [Historical images and complete prompts](guide.md)
+The eight historical IP images and style image remain unchanged in `assets/`, marked as archives in their manifests. Do not open or pass them by default; they are not runtime dependencies. Historical examples do not validate the current text-only approach.
 
-Initial generation uses an English template with distinct identity and style reference roles at 16:9, replacing the view, reference roles and scene. Do not append the full limb-review protocol. Compare identity at equal body height, then compare shoulders, flanks and limbs against the fixed style image and record stroke-width and retracing evidence. Finer props or an identity pass cannot excuse persistently heavy body outlines. When user feedback confirms a missed failure, revoke the incorrect pass; repairs still count toward the original three-attempt limit. This revision includes one stroke-thinning edit check; consistency of the revised initial-generation template across scenes remains unverified.
+The [current template](fantuan-illustration-journey/references/fantuan-style.md#单张生图模板) separates visual language, recurring character and the current article scene. Keep the character and style paragraphs consistent rather than accumulating repair commands. The organization draws on the [Ian Xiaohei Skill](https://github.com/helloianneo/ian-xiaohei-illustrations), without importing its character, labels or compositions. Its examples do not establish Fantuan consistency.
 
-Historical examples remain outside the installable package; they do not validate the current fixed character or define its identity. See the [character specification](fantuan-illustration-journey/references/character-spec.md); `assets/mascot/manifest.json` lists available individual references and their paths inside the package.
+### Usage and validation limits
 
-### Usage
+Invoke `$fantuan-illustration-journey` with article text. The [entrypoint](fantuan-illustration-journey/SKILL.md) routes to [scene planning](fantuan-illustration-journey/references/interaction-patterns.md), [character specification](fantuan-illustration-journey/references/character-spec.md), [visual template](fantuan-illustration-journey/references/fantuan-style.md) and [review protocol](fantuan-illustration-journey/references/mascot-quality-gate.md).
 
-Invoke `$fantuan-illustration-journey` in Codex with Image Gen available and provide the full source, for example “给这篇文章配图” or “create article illustrations”. Without generation capability, deliver text planning and explain the blocker; never claim images were generated.
+Keep candidates temporary. Inspect current pixels and necessary enlargements, independently review identity and each limb, then separately check contact, visible results and strokes. Natural occlusion does not require revealing hidden limbs. Allow at most three attempts per slot and deliver only candidates passing every check. A rule pass does not imply user approval or guarantee cross-scene consistency.
 
-The [entrypoint](fantuan-illustration-journey/SKILL.md) owns reading order, article planning, input boundaries, and delivery. [Scene planning](fantuan-illustration-journey/references/interaction-patterns.md) owns expression and mascot responsibility; [visual rules](fantuan-illustration-journey/references/fantuan-style.md) own art direction and the prompt template; the [review protocol](fantuan-illustration-journey/references/mascot-quality-gate.md) is the authority for mascot identity, pixel evidence, style verdicts, and retries. UI metadata lives in [openai.yaml](fantuan-illustration-journey/agents/openai.yaml).
+When the user requests a fresh test without history, use an independent executor with no conversation history, supplied only with the current text skill and article. Exclude prior images, prompts and conclusions. Only an explicit user request authorizes a new round; do not use rounds to evade retry limits.
 
-Keep candidates temporary. Inspect original pixels and necessary enlargements, compare identity and strokes with selected user IP references, and document both arms, both feet, interaction and style. Open C/U-shaped hands, cheek-touching hands, rounded protrusions, a plain back and transparent reference backgrounds are valid design choices; do not use old baseline rules to redraw the references. Natural occlusion does not require revealing hidden limbs. Extra limbs, long arms, realistic multi-finger hands and prop fusion still require repair. Each slot allows three attempts at most; stop once all checks pass and deliver accepted images only.
-
-For every accepted image, `guide.md` records its relative path, placement anchor, purpose, scene, action or emotion, visible result, accents, alt text, and actual final prompt. Record the actual identity references and, if locally edited, the failed candidate used as the edit input. Detailed internal evidence is not normally saved; an explicit test request receives a concise test result.
+The guide records images, placement, purpose, action or emotion, visible results, accents, alt text, complete final prompts, attempt counts and actual generation mode. Tests also retain invocation argument names and pixel evidence. Do not insert into or publish the article without authorization.
 
 ### Installation and validation
 

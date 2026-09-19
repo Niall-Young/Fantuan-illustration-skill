@@ -1,3 +1,3 @@
 # Skill package
 
-This independently installable Skill contains its entrypoint, relative references, fixed mascot assets and UI metadata. Follow [the review protocol](references/mascot-quality-gate.md). Fixed identity assets belong inside this package; article examples and guides remain outside and never become identity references. Select individual reference images, not overview sheets.
+This independently installable Skill generates scenes from text-only prompts. Follow the textual character specification and [review protocol](references/mascot-quality-gate.md). Archived image assets remain intact but are excluded from default generation and review. Article examples and guides never become identity inputs.

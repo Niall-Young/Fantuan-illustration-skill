@@ -2,16 +2,15 @@
   "version": 4,
   "reference_set_id": "user-approved-ip-2026-09-19",
   "status": "USER_APPROVED_REFERENCE_SET",
-  "visual_authority": "user_approved_reference_set",
+  "visual_authority": "references/character-spec.md",
   "canonical": "front",
   "path_base": "skill_root",
   "selection": {
-    "default": "front",
-    "primary_count": 1,
-    "optional_supplement_count": 1,
-    "supplement_reason_required": true,
-    "drawing_reference_requires_drawing_scene": true,
-    "preserve_original_files": true
+    "default": "none",
+    "primary_count": 0,
+    "optional_supplement_count": 0,
+    "preserve_original_files": true,
+    "note": "Archived assets; excluded from text-only generation and review."
   },
   "assets": [
     {
@@ -30,11 +29,12 @@
       ],
       "sha256": "d6fbc81433a76c16640abced546318cb14c25cfdc5a39eb4c4c25c24ba6de609",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "default_identity",
       "contains_props": false,
       "contains_gesture_marks": false,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     },
     {
       "id": "back",
@@ -52,11 +52,12 @@
       ],
       "sha256": "4be992c8027eae1b0147fc1ba69efcd3c6d5e4fb82831db1e5e273c630fca8d1",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "matching_view",
       "contains_props": false,
       "contains_gesture_marks": false,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     },
     {
       "id": "three-quarter-left",
@@ -74,11 +75,12 @@
       ],
       "sha256": "7d3dc8521555233846f389c341c997219fec8bb307490b412133356a69f975a2",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "matching_view",
       "contains_props": false,
       "contains_gesture_marks": false,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     },
     {
       "id": "profile-left",
@@ -96,11 +98,12 @@
       ],
       "sha256": "eeb6bdb138102f6e17c82700bffc03a665e7fe61397208116960082ace6392e3",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "matching_view",
       "contains_props": false,
       "contains_gesture_marks": false,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     },
     {
       "id": "three-quarter-right",
@@ -118,11 +121,12 @@
       ],
       "sha256": "367d5b33210d47b4612d707c04c1b8ade5bd22c86a0352f347ab7f9814521be4",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "matching_view",
       "contains_props": false,
       "contains_gesture_marks": false,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     },
     {
       "id": "waving",
@@ -140,11 +144,12 @@
       ],
       "sha256": "adac07f5dd8b31af4f519c33112c2a43b8f0e26c2262efd0d8e834e76dd36919",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "waving_only",
       "contains_props": false,
       "contains_gesture_marks": true,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     },
     {
       "id": "drawing",
@@ -162,11 +167,12 @@
       ],
       "sha256": "685ae9c1977482d629885417076e5eebf30024f2b4a5574df8a5876cf5d7f522",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "drawing_scene_only",
       "contains_props": true,
       "contains_gesture_marks": false,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     },
     {
       "id": "thinking",
@@ -184,16 +190,21 @@
       ],
       "sha256": "81cfd2adf5617270ff6126c690df1db95c7971d70006228e7848da61660825ad",
       "approval": "USER_APPROVED_IP_REFERENCE",
-      "generation_input": true,
+      "generation_input": false,
       "use_when": "thinking_only",
       "contains_props": false,
       "contains_gesture_marks": true,
-      "preserved_byte_for_byte": true
+      "preserved_byte_for_byte": true,
+      "review_input": false
     }
   ],
   "legacy": {
     "generation_input": false,
     "review_input": false,
     "note": "All mascot files outside assets/mascot/user-approved are historical, including source.png, front-v3.png and overviews. They are not identity authorities."
-  }
+  },
+  "generation_mode": "prompt_only",
+  "archive_only": true,
+  "generation_input": false,
+  "review_input": false
 }

@@ -1,4 +1,4 @@
 interface:
   display_name: "小饭团的奇妙之旅"
-  short_description: "使用用户确认的八张固定 IP 参考，按文章意象生成白底手绘场景插图"
-  default_prompt: "Use $fantuan-illustration-journey with the user's approved eight-image IP reference set; select the matching view and optional pose, preserve mascot identity, and generate reviewed article scenes plus guide.md."
+  short_description: "纯提示词生成小饭团白底手绘文章插图，保留自然笔触与角色互动"
+  default_prompt: "Use $fantuan-illustration-journey to create reviewed Fantuan article illustrations from text-only prompts, without reference images, and deliver images plus guide.md."
