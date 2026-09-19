@@ -13,11 +13,11 @@
 - 小饭团与所有道具统一使用平面线稿；没有立体物件、纸片渲染、渐变和厚重投影。允许原图式少量贴地水平短线。
 - 主打意象、情绪和角色与物件的联动，可以略带笨拙幽默；不生成流程图、节点链路、箭头步骤或对比卡片。
 - 新版角色采用圆润三角白色身体、黑色海苔、短圆白色小手脚和简笔表情。以固定参考锁定造型，动作、朝向、情绪与合理遮挡可以变化。海苔从正面包底，在背面延伸较短的一段。
-- 全新生图使用用户原图锁定笔触、五官尺度和自然轮廓，辅以至多一张通过原图忠实度的派生单图。文字决定新场景，不照搬原图道具；总览与历史成图不作为身份参考。
+- 审查始终对照用户原图；常规生图只输入一张有效的无道具单角色参考，完整原始场景不再传给生成器。动作与道具由文章决定，总览与历史成图不作为身份参考。
 
-参考包目标为 14 张独立 PNG，覆盖 6 个视角、4 个姿势和 6 个表情；站立与平静可复用正面。实际通过资产以 `assets/mascot/manifest.json` 为准，未解决项不能用旧版填补。三张 16:9 总览只排列已通过单图。原图随包安装，永久高于派生图；先通过保留坐姿场景的最小编辑，再扩展参考包。
+参考包目标为 14 张独立 PNG，覆盖 6 个视角、4 个姿势和 6 个表情；站立与平静可复用正面。实际通过资产以 `assets/mascot/manifest.json` 为准，未解决项不能用旧版填补。三张 16:9 总览只排列已通过单图。原图随包安装，永久高于派生图。维护基准时可用原图；常规生成只用 manifest 明确允许的干净单图。
 
-2026-09-18 原图校准版已实际验证 14 张单图与三张总览，文章场景通过 3/4；擦画框第三次仍失败，未交付。详见 [校准记录](fantuan-illustration-journey/references/calibration-record.md)。预览：[视角](fantuan-illustration-journey/assets/mascot/overview-views.png) · [姿势](fantuan-illustration-journey/assets/mascot/overview-poses.png) · [表情](fantuan-illustration-journey/assets/mascot/overview-expressions.png)。
+2026-09-19：用户否定旧正面手部后，撤销旧基准及整套依赖参考的可用状态，保留历史文件；当前仅 [手部修正版](fantuan-illustration-journey/assets/mascot/front-v3.png) 通过重新审核，其余 13 张单图与三张总览仍停用，未重测文章场景；以 manifest 为准。新增手与身体分界、手脚分离和附着对象检查，并限制道具的纹理与排线。详见 [校准记录](fantuan-illustration-journey/references/calibration-record.md)。
 
 ### 提示词与历史示例
 
@@ -95,11 +95,11 @@ Turn articles, Markdown, PRDs, campaign materials, or pasted text into inline Fa
 - The mascot and every prop share flat line art, without rendered 3D objects, paper-cut depth, gradients, or heavy shadows. Sparse horizontal grounding strokes from the original style are allowed.
 - Express ideas through physical interaction or emotion, with gentle clumsy humor. Do not generate flowcharts, node chains, step arrows or comparison cards.
 - The source-calibrated mascot has a rounded triangular white body, black nori, short round white limbs, and simple expressive features. Fixed references anchor its identity while pose, facing, emotion and natural occlusion may vary. The nori wraps under the body and extends a shorter distance up the back.
-- New scenes use the user original to anchor strokes, facial scale and natural contours, plus at most one approved derivative. Written scenes define new actions and props; do not copy source props. Overview boards and historical scenes never define identity.
+- Review always compares with the user original. Routine generation receives only one eligible prop-free character reference, without the full original scene. Article meaning determines actions and props. Overview boards and historical scenes never define identity.
 
-The reference package targets 14 individual PNGs covering 6 views, 4 poses and 6 expressions; standing and calm may reuse the front. `assets/mascot/manifest.json` is authoritative for accepted assets and unresolved slots; rejected legacy images cannot fill gaps. Three 16:9 overviews arrange only approved singles. The bundled user original permanently outranks derivatives. Validate a minimal edit preserving its seated scene before expanding the package.
+The reference package targets 14 individual PNGs covering 6 views, 4 poses and 6 expressions; standing and calm may reuse the front. `assets/mascot/manifest.json` is authoritative for accepted assets and unresolved slots; rejected legacy images cannot fill gaps. Three 16:9 overviews arrange only approved singles. The bundled user original permanently outranks derivatives and may be supplied for baseline maintenance. Routine generation uses only clean singles explicitly enabled in the manifest.
 
-The 2026-09-18 source-calibrated version has 14 verified singles and three overviews. Three of four article scenes passed; frame wiping still failed on attempt 3 and was not delivered. See the [calibration record](fantuan-illustration-journey/references/calibration-record.md). Preview: [views](fantuan-illustration-journey/assets/mascot/overview-views.png) · [poses](fantuan-illustration-journey/assets/mascot/overview-poses.png) · [expressions](fantuan-illustration-journey/assets/mascot/overview-expressions.png).
+2026-09-19: user feedback invalidated the old front-arm review. The old baseline and dependent references are no longer eligible; historical files remain preserved. Only the [corrected front](fantuan-illustration-journey/assets/mascot/front-v3.png) has passed re-review; the other 13 singles and three overviews remain disabled. Article scenes have not been retested. Consult the manifest for current assets. Review now checks body/arm boundaries, hand/foot separation and actual attachment, with stricter limits on prop texture and hatching. See the [calibration record](fantuan-illustration-journey/references/calibration-record.md).
 
 ### Prompts and historical examples
 

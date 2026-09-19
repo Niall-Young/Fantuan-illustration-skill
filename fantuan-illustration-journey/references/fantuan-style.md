@@ -6,7 +6,7 @@
 - 白色是生成目标；验收允许不可感知的栅格近白误差，不宣称生成工具保证每个背景像素精确等于 255。画幅允许输出尺寸取整产生的最多 1 像素边长误差。
 - 黑白为主。以用户原图的利落黑墨线为准，保留局部断笔和轻微粗细变化。不能用 rough contour、hand-scribbled 或 crayon 等额外引导把轮廓变成多重毛边；腮红轻淡无排线。
 - 角色和所有道具都用平面线稿：书、电脑、工具、植物、容器和抽象符号一视同仁。简单透视线、轮廓重叠可交代结构，不用材质渲染、立体剪纸、体积光、厚重投影或软 3D。原图式少量贴地水平短线可承托场景，与模板的 No heavy shadows 一致；不把它扩成灰色投影或明暗塑形。
-- 小范围排线或手涂黑用于海苔和必要暗部，避免大面积黑色背景或复杂明暗塑形。
+- 小范围手涂黑与稀疏白笔痕用于海苔。木车、工具、容器等道具不用木纹、密集排线或灰面塑形；必要结构用少量黑线表达，笔触密度不能明显重于角色。
 - 仅在需要时使用极少量柔和粉彩，如淡粉腮红、浅蓝眼泪或一朵小花；不要给全部道具铺色。不固定每幅都出现同一种道具或颜色。
 - 保留大量空白，角色靠近画面中央或偏下，主体完整且尺寸足以读清动作。用留白和有限内容降低视觉重量，不通过降低黑线对比度使画面发灰。
 - 默认一个紧凑场景，通常 1–2 类主要道具。用一条简单水平基线承托场景，线条可以短而略断续，不做台座、浮岛或风景底座。
@@ -25,7 +25,7 @@
 固定参考说明：
 
 ```text
-The attached user original is the authority for the mascot identity, small facial features, quiet blush, natural asymmetry and decisive ink strokes. Any attached approved single-character asset is secondary guidance for the pose or view. Keep the short rounded white limbs small and naturally integrated into the action. Draw exactly one mascot. Follow the written scene for action and props rather than copying the original drawing materials or a reference-sheet layout.
+Use the attached approved, prop-free single-character image for mascot identity, tiny facial features, quiet blush, natural asymmetry and decisive ink strokes. Keep two short rounded white arms and two small feet, with visible hands distinct from the body and feet whenever unoccluded. Draw exactly one mascot. Use the written scene to determine pose, action and props. Keep all props as sparse flat black outlines, without material texture or dense shading.
 ```
 
 ```text

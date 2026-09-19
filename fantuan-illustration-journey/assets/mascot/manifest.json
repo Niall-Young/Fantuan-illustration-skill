@@ -1,23 +1,48 @@
 {
-  "version": 2,
-  "calibration_id": "source-recalibration-2026-09-18",
+  "version": 3,
+  "calibration_id": "hand-correction-2026-09-19",
   "visual_authority": "source",
   "source": "assets/mascot/source.png",
   "source_sha256": "d9bed0f3986967bf8de5a1cbea4eec574456c6500db63fc5e2a85bb3bc1df78a",
   "canonical": "front",
   "aliases": {
-    "standing": "front",
     "calm": "front"
   },
   "retired_baseline_commit": "9db7c3851f066adf6b3ac5da515d06d959f66ebf",
-  "calibration_gate": {
+  "unresolved_reference_slots": [
+    "right",
+    "back",
+    "front-left",
+    "front-right",
+    "back-right",
+    "sitting",
+    "walking",
+    "prone",
+    "happy",
+    "sad",
+    "surprised",
+    "confused",
+    "determined"
+  ],
+  "status": "PARTIAL_REFERENCE_PACK",
+  "source_generation_input": "baseline_maintenance_only",
+  "source_review_input": true,
+  "revocation": {
+    "date": "2026-09-19",
+    "reason": "User rejected canonical hand structure; derived assets require revalidation. Historical PASS is not current acceptance.",
+    "failure_codes": [
+      "ARM_BODY_BOUNDARY_UNCLEAR"
+    ],
+    "baseline_commit": "1ed05993a38922cf5724163f4929bd9d91b40f25"
+  },
+  "historical_calibration_gate": {
     "minimal_source_edit_attempt": 1,
     "source_fidelity": "PASS",
     "structure": "PASS",
     "front_extraction_attempt": 1,
     "reviewer_mode": "independent"
   },
-  "assets": [
+  "retired_assets": [
     {
       "id": "front",
       "label": "正面 / 自然站立 / 平静",
@@ -27,11 +52,13 @@
       "sha256": "a704d7b208bbd78113e622cf7073484ad238b0d37064ba9ec62e7be5f3ea9f7c",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "REVOKED_USER_FEEDBACK",
+      "generation_input": false
     },
     {
       "id": "right",
@@ -42,11 +69,13 @@
       "sha256": "5c9faad07cca1fb0a0797cd40f24b1ce0670c20792b4c79add5f887e92f4ef5d",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "back",
@@ -57,11 +86,13 @@
       "sha256": "05520cd3cf22823526c6b6f35d2cddea0498677595d65e26e92864dabe321fe0",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "front-left",
@@ -72,11 +103,13 @@
       "sha256": "fedafe2f181cf88220efc44d2fc97ab7a1bb6e4b723390fd5c5f921a64cdae40",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "front-right",
@@ -87,11 +120,13 @@
       "sha256": "8bf8977220f209681ebe8ae1914dea43b83ef8a6b386fd269fdd45e23007e6ad",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "back-right",
@@ -102,11 +137,13 @@
       "sha256": "141ef56dff511cb236cd0e3b8a1d22437847d94f042cf22d6d46f736138456e2",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "sitting",
@@ -117,11 +154,13 @@
       "sha256": "6f02abf0c68c7ab58538e8b88b7231869403318d9d84d7dc3d622eaa2e730160",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "walking",
@@ -132,11 +171,13 @@
       "sha256": "0fe5298d97eabec1de46096f288ced58a940d307a3f1c790d9124a18a541d8e7",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "prone",
@@ -147,11 +188,13 @@
       "sha256": "3cb21df237ad505c11bfdd16566ea9775ae6efa9ea642d3615af3a360a26cca5",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "happy",
@@ -162,11 +205,13 @@
       "sha256": "47e903ccfd366a66394d58c944f13ee84529bbad8e616ceeeb6c2a9deb8f7396",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "sad",
@@ -177,11 +222,13 @@
       "sha256": "3491936b5a854a8a9dad95d234c134cdf2b25a7d28619beead0134dac7d7de06",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "surprised",
@@ -192,11 +239,13 @@
       "sha256": "c7e0757fcd93fe28c785798891cb2d9643e504a023937aa702d0ab1fbef4510e",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "confused",
@@ -207,11 +256,13 @@
       "sha256": "b273ba770696975fe1d71f2b7807bc8f087bc709c2098ff83286670b83683453",
       "width": 1254,
       "height": 1254,
-      "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
     },
     {
       "id": "determined",
@@ -222,14 +273,36 @@
       "sha256": "8dda9a895f928bd5c7e83ddb450e0a216761f5b03208009d34837d818cf92cab",
       "width": 1254,
       "height": 1254,
+      "source_fidelity": "PASS",
+      "structure": "PASS",
+      "style": "PASS",
+      "reviewer_mode": "independent",
+      "historical_review": "PASS",
+      "review": "BLOCKED_REVOKED_BASELINE",
+      "generation_input": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "front",
+      "label": "正面 / 平静 / 手部修正",
+      "category": "canonical",
+      "attempt": 2,
+      "path": "assets/mascot/front-v3.png",
+      "sha256": "5dad096052c510ea12fa2e5e0595a9182d560c0b9ff4a164b2638b80b183901d",
+      "width": 1254,
+      "height": 1254,
       "review": "PASS",
       "source_fidelity": "PASS",
       "structure": "PASS",
       "style": "PASS",
-      "reviewer_mode": "independent"
+      "reviewer_mode": "independent",
+      "generation_input": true,
+      "user_review": "not_recorded",
+      "supersedes": "assets/mascot/front.png"
     }
   ],
-  "overviews": [
+  "retired_overviews": [
     {
       "id": "overview-views",
       "path": "assets/mascot/overview-views.png",
@@ -245,7 +318,8 @@
       ],
       "generation_input": false,
       "method": "deterministic_layout_of_passed_singles",
-      "sha256": "d445cdaa9befec3db8ab3490635cb7f3355d44b4740bd18c86b06d9986665c74"
+      "sha256": "d445cdaa9befec3db8ab3490635cb7f3355d44b4740bd18c86b06d9986665c74",
+      "status": "BLOCKED_REVOKED_BASELINE"
     },
     {
       "id": "overview-poses",
@@ -260,7 +334,8 @@
       ],
       "generation_input": false,
       "method": "deterministic_layout_of_passed_singles",
-      "sha256": "6d81d05599220fa16a79b05ba24450fa98f15fee89e84bb6738ff62edfa7b504"
+      "sha256": "6d81d05599220fa16a79b05ba24450fa98f15fee89e84bb6738ff62edfa7b504",
+      "status": "BLOCKED_REVOKED_BASELINE"
     },
     {
       "id": "overview-expressions",
@@ -277,8 +352,20 @@
       ],
       "generation_input": false,
       "method": "deterministic_layout_of_passed_singles",
-      "sha256": "c9d373731b27af172ff22381559f24aebd22acf0872f13d1fe8a7a2ae9c5b049"
+      "sha256": "c9d373731b27af172ff22381559f24aebd22acf0872f13d1fe8a7a2ae9c5b049",
+      "status": "BLOCKED_REVOKED_BASELINE"
     }
   ],
-  "unresolved_reference_slots": []
+  "overviews": [],
+  "calibration_gate": {
+    "scope": "local_hand_correction_after_user_rejection",
+    "attempts": 2,
+    "attempt_1_failure_codes": [
+      "ARM_ATTACHMENT_INVALID"
+    ],
+    "attempt_2_failure_codes": [],
+    "attempt_2_verdict": "PASS",
+    "reference_pack_expanded": false,
+    "scene_input_ab_test": "NOT_RUN"
+  }
 }
