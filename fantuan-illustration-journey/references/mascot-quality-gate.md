@@ -155,12 +155,35 @@ final_verdict: PASS
 
 ## 独立的风格检查
 
-生成执行者依据 [视觉规范](fantuan-style.md) 及用户要求，在角色证据表之外记录 `style_check: {evidence: ..., failure_codes: [...], verdict: PASS|FAIL}`，不修改角色判定。风格要求由视觉规范维护，本节负责检查证据及失败代码映射，不打审美分：
+生成执行者依据 [视觉规范](fantuan-style.md) 及用户要求单独检查；角色 PASS 不构成风格证据。身份图决定造型，固定风格图决定场景笔触重量。风格要求由视觉规范维护，本节负责检查证据及失败代码映射，不打审美分。
 
-同时打开 `assets/style/user-drawing-style.png`，单独记录 `style_reference`、`line_hierarchy`（角色外轮廓/道具外轮廓/内线与基线）、`dry_ink_distribution`（局部缺口还是重复毛边）、`scene_scale_and_whitespace`。每项写出候选中的具体区域与参考区别，不能以“手绘、黑白、很像”代替。身份按 8 张 IP 图比较；风格图不参与身份裁决，也不向独立角色检查者暗示期望结论。
+必须打开固定风格图，按相同身体高度对照候选角色，检查至少三处普通轮廓：肩部、侧腹、一个可见手或脚。每处记录位置、候选与风格参考的近似线宽/身体宽度、是否存在并行复描或连续黑带；不要取海苔、转角、接触重叠处代表普通轮廓。数值用于支持视觉判断，不把单点测量或提示词建议比例当自动通过阈值。若候选普通轮廓持续明显重于等身高风格参考，即使道具更细也判风格失败。
 
-- `STYLE_STROKE_HIERARCHY_DRIFT`：道具、基线与身体同样粗重，或线条层级明显偏离整幅风格参考。用线条粗细的相对关系判断，不以两张图原始像素宽度直接比较。
-- `STYLE_OVERWORKED_STROKES`：轮廓遍布反复描线、密集毛刺或黑色厚边，干笔由少量局部纹理扩展成整体粗糙。保留参考正常的笔压起伏与细断线。
+在角色证据之外记录以下字段；不能只填“黑线手绘、层级正常”或引用角色审核 PASS：
+
+```yaml
+style_check:
+  style_reference: 固定风格图的实际路径
+  matched_body_height: 候选和风格图如何等身体高度比较
+  stroke_samples:
+    - region: shoulder
+      evidence: 位置、双方近似线宽/体宽、连续黑带或复描情况
+    - region: flank
+      evidence: 同上
+    - region: visible_hand_or_foot
+      evidence: 同上
+  line_hierarchy: 身体、手脚、道具与基线的相对重量
+  dry_ink_distribution: 局部缺口还是长段重复描线
+  scene_scale_and_whitespace: 整幅角色占比与留白
+  evidence: 背景、比例、留白、配色、文字与渲染检查
+  failure_codes: []
+  verdict: PASS或FAIL
+```
+
+身份按 8 张 IP 图比较；风格图不参与造型身份裁决，也不向独立角色检查者暗示期望结论。
+
+- `STYLE_STROKE_HIERARCHY_DRIFT`：道具、基线与身体同样粗重，或身体/手脚本身持续明显重于等身高风格参考。仅有“道具更细”不能通过；不以两张图未缩放的原始像素宽度直接比较。
+- `STYLE_OVERWORKED_STROKES`：肩部、侧腹出现连续粗黑带、长段并行复描，或手脚形成粗重黑圈；不必等到全身遍布才判错。保留参考正常的短暂笔压起伏与细断线，排除海苔黑块和真实接触处的局部重叠。
 
 - `STYLE_BACKGROUND_INVALID`：新生成文章场景背景有可见底色、渐变、纸纹或透明背景。用户参考的透明通道不适用此失败代码。检查 alpha；不可感知的栅格近白误差不等于灰底，不承诺逐像素精确白值。
 - `STYLE_RENDERING_INVALID`：角色或道具使用材质、3D 体积、厚重投影或明暗塑形，而非统一平面黑线。少量贴地水平短线可用，用户参考中的线条颗粒、海苔笔痕与腮红颗粒不等于材质渲染。
@@ -189,6 +212,8 @@ final_verdict: PASS
 3. Attempt 3：再失败时，从固定参考和原始提示词整图重生，加当前失败代码对应的纠错；新检查者重新检查。
 4. 第三次仍失败：槽位未解决，不进入正式 `images/` 或 `guide.md`。
 
+用户反馈或新像素证据证明先前漏检时，先撤销对应检查的错误 PASS，记录真实失败代码，并将该图移出正式图片与指南；这不是通过后的无故重试。剩余尝试继续计入原槽位的三次上限，不重置次数，不以旧 PASS 压过当前证据。
+
 只有唯一失败是远侧遮挡不明，且原图的重叠几何确实满足完整覆盖时，可由新检查者对同一图复核，不生成新候选、不增加 attempt。不能用复核消除可见错误。
 
 ## 回归判例
@@ -200,6 +225,7 @@ final_verdict: PASS
 - 道具只在旁边、远侧手无踪迹 → `ARM_OCCLUSION_UNPROVEN` 或 `ARM_MISSING_OR_UNEXPLAINED`。
 - 圆手与道具边缘融合，无法辨认接触边界 → `ARM_PROP_BODY_FUSION`。
 - 角色合格但物件有立体渲染 → 角色 PASS，风格 `STYLE_RENDERING_INVALID`，不交付。
+- 角色和四肢合格、道具线较细，但左肩到侧腹是反复描过的粗黑带，手脚描边也重于等身高风格图 → `STYLE_OVERWORKED_STROKES` 与 `STYLE_STROKE_HIERARCHY_DRIFT`，不交付。修复只减细轮廓并去掉复描，不改动作或揭露隐藏肢体。
 
 - 角色在道具旁挥手，主要动作完全由流程箭头承担 → `INTERACTION_MASCOT_DECORATIVE` 且 `STYLE_COMPOSITION_INVALID`。
 - 短圆白手结构正确，却悬空没有压到要折的纸 → `INTERACTION_CONTACT_INVALID`。
@@ -215,7 +241,7 @@ final_verdict: PASS
 ```yaml
 reference_fidelity_check:
   reference_ids: [本次所选的用户参考 ID]
-  contour_strokes: 轮廓及参考中干笔颗粒、粗细变化的对照证据
+  contour_strokes: 手绘特征与局部干笔的证据；场景线宽依据固定风格图，不因减细到风格图重量就判身份漂移
   face_and_blush: 五官比例、位置及淡桃粉颗粒腮红的对照证据
   silhouette: 当前视角与对应参考的身体比例
   limb_integration: 短圆手脚、开放手部或动作变化的证据
