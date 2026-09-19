@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "assets": [{
+    "id": "user-drawing-style",
+    "path": "assets/style/user-drawing-style.png",
+    "source": "User attachment in skill quality feedback, 2026-09-19",
+    "role": "stroke_and_scene_scale_only",
+    "sha256": "d9bed0f3986967bf8de5a1cbea4eec574456c6500db63fc5e2a85bb3bc1df78a",
+    "identity_authority": false,
+    "copy_scene_props": false,
+    "copy_aspect_ratio": false
+  }]
+}

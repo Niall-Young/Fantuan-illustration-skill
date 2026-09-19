@@ -12,6 +12,7 @@
 - 用户于 2026-09-19 提供的 **8 张 IP 参考**已原样纳入 [参考资产目录](fantuan-illustration-journey/assets/mascot/user-approved/)，保留透明通道；[manifest](fantuan-illustration-journey/assets/mascot/manifest.json) 记录路径、用途、尺寸与 SHA-256。
 - 包含正面、背面、左前斜视、朝左侧视、右前斜视、挥手、画画、思考。默认选一张匹配视角，必要时加一张动作参考；[选图表](fantuan-illustration-journey/references/character-spec.md#选图表) 说明用途。画画图只在画画场景使用。
 - 这套图是角色造型和笔触依据：保留开放弯手、短圆白色手脚、颗粒黑线和淡桃粉腮红；背面无海苔。动作、表情、道具和合理遮挡可随场景变化。
+- 另将此次用户提供的 [画画横图](fantuan-illustration-journey/assets/style/user-drawing-style.png) 用作整幅笔触与留白参照。默认同时输入一张身份图和这张风格图：角色轮廓稍重，道具与基线更细，干笔局限于少量局部。风格图不覆盖身份，不复制其纸笔花、场景或比例。
 - 新生成文章插图为 **16:9、不透明白底、平面黑色手绘、少量粉彩、大量留白、水平基线**，无文字、标志或水印。角色与道具风格一致，不做 3D、渐变或厚重阴影。
 - 用意象、情绪和角色互动表达文章，不生成流程图、节点链、步骤箭头或对比卡片；不把参考的纸笔、花或动作符号搬进无关场景。
 
@@ -21,7 +22,7 @@
 
 [当前提示词模板](fantuan-illustration-journey/references/fantuan-style.md#生图提示词模板) · [历史图片及完整提示词](guide.md)
 
-首次生图使用用户指定的固定英文模板，比例为 16:9，替换场景描述并加简短角色参考说明；不追加整套四肢验收规则。
+首次生图使用明确区分身份图与风格图的英文模板，比例为 16:9，替换视角、参考用途和场景描述；不追加整套四肢验收规则。验收时按相同身体高度比较造型与笔触，并独立检查线条层级和过度复描。此次为规则与参考输入修订，尚未以新生成样本证明效果恢复或跨场景稳定性。
 
 历史示例位于安装包之外，不证明当前固定角色版本的生成效果，也不作为新角色的身份来源。当前角色规范见 [固定角色规范](fantuan-illustration-journey/references/character-spec.md)，可用单图与路径由安装包内的 `assets/mascot/manifest.json` 声明。
 
@@ -92,6 +93,7 @@ Turn articles, Markdown, PRDs, campaign materials, or pasted text into inline Fa
 - The **eight IP references supplied by the user on 2026-09-19** are copied unchanged into the [reference asset directory](fantuan-illustration-journey/assets/mascot/user-approved/), including alpha channels. The [manifest](fantuan-illustration-journey/assets/mascot/manifest.json) records paths, uses, dimensions and SHA-256 hashes.
 - They cover front, back, left three-quarter, left-facing profile, right three-quarter, waving, drawing and thinking. Select one matching view by default, optionally adding one pose reference; see the [selection table](fantuan-illustration-journey/references/character-spec.md#选图表). Use the drawing reference only for drawing scenes.
 - These images define identity and strokes: preserve open curved hands, short rounded white limbs, textured black lines and peach-pink cheeks. The back has no nori. Actions, expressions, props and natural occlusion may change with the scene.
+- The user's newly supplied [drawing banner](fantuan-illustration-journey/assets/style/user-drawing-style.png) separately defines scene-level strokes and whitespace. By default, pass one identity image and this style image: a slightly heavier mascot contour, finer prop and baseline strokes, and localized dry-ink variation. It does not override identity or supply props, scene content or aspect ratio.
 - Generated article illustrations use **16:9, opaque white backgrounds, flat black hand-drawn lines, tiny pastel accents, generous whitespace and a horizontal baseline**, without text, logos or watermarks. Mascot and props share the style, without 3D, gradients or heavy shadows.
 - Express article ideas through emotion and physical interaction, not flowcharts, node chains, step arrows or comparison cards. Do not transfer reference pencils, flowers or gesture marks into unrelated scenes.
 
@@ -101,7 +103,7 @@ Old `source.png`, `front-v3.png`, derivatives and overviews remain historical fi
 
 [Current prompt template](fantuan-illustration-journey/references/fantuan-style.md#生图提示词模板) · [Historical images and complete prompts](guide.md)
 
-Initial generation uses the user's fixed English template at 16:9, replacing the scene description and adding a short identity-reference instruction. Do not append the full limb-review protocol.
+Initial generation uses an English template with distinct identity and style reference roles at 16:9, replacing the view, reference roles and scene. Do not append the full limb-review protocol. Compare shape and strokes at equal mascot body height, and separately check line hierarchy and excessive retracing. This revision changes instructions and reference inputs; new generated samples have not yet demonstrated restored quality or consistency across scenes.
 
 Historical examples remain outside the installable package; they do not validate the current fixed character or define its identity. See the [character specification](fantuan-illustration-journey/references/character-spec.md); `assets/mascot/manifest.json` lists available individual references and their paths inside the package.
 
