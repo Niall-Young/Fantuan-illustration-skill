@@ -1,0 +1,146 @@
+{
+  "image": "/Users/niallyoung/.codex/worktrees/0288/Fantuan-illustration-skill/output/clean-doodle-2026-09-19/attempts/baseline-3.png",
+  "attempt": 3,
+  "reviewer_mode": "independent",
+  "review_context": "prompt_only_scene",
+  "reference_assets": [],
+  "inspection": {
+    "original_pixels": true,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "has_alpha": false,
+    "local_enlargement": "/tmp/baseline-3-review-detail.png",
+    "enlargement_source_rect": [
+      620,
+      365,
+      990,
+      770
+    ],
+    "enlargement_scale": 3,
+    "inspection_order": [
+      "candidate original",
+      "candidate enlargement",
+      "identity assessment",
+      "authorized style reference"
+    ]
+  },
+  "screen_left_arm": {
+    "state": "visible",
+    "attachment": "Front left lower body x692-747 y597-650",
+    "endpoint": "White rounded hand end x694-741 y604-647",
+    "geometry": "short_rounded_outline",
+    "color": "white_fill_black_outline",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "geometric_reason": "White rounded hand with clear black contour covers pencil shaft, which emerges above and below. No fingers or long elbow.",
+    "evidence": "White rounded hand with clear black contour covers pencil shaft, which emerges above and below. No fingers or long elbow.",
+    "failure_codes": [],
+    "verdict": "PASS",
+    "body_arm_boundary": "Hand lies on front body. Small upper-right arc continues the grip and is not a third hand.",
+    "hand_foot_separation": "Separate left foot contour lies below-left at x653-709 y632-683."
+  },
+  "screen_right_arm": {
+    "state": "visible",
+    "attachment": "Front right lower body x856-920 y623-676",
+    "endpoint": "White rounded endpoint x864-914 y634-669",
+    "geometry": "short_rounded_outline",
+    "color": "white_fill_black_outline",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "geometric_reason": "Short rounded open C contour on front body. Lower hand boundary touches upper-right paper edge.",
+    "evidence": "Short rounded open C contour on front body. Lower hand boundary touches upper-right paper edge.",
+    "failure_codes": [],
+    "verdict": "PASS",
+    "body_arm_boundary": "Upper open arc and lower rounded boundary define white hand, attached on body front; opening is valid.",
+    "hand_foot_separation": "Hand is white and above/in front of the lower black protrusion near right body base, distinct from left foot."
+  },
+  "screen_left_foot": {
+    "state": "visible",
+    "attachment": "Left body bottom x660-700 y632-642",
+    "endpoint": "x652-710 y637-684",
+    "geometry": "small_flat_rounded_outline",
+    "color": "white_fill_black_outline",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "geometric_reason": "Small white rounded foot with black outline extends from left bottom. Independent curved base, no leg or toes.",
+    "evidence": "Small white rounded foot with black outline extends from left bottom. Independent curved base, no leg or toes.",
+    "failure_codes": [],
+    "verdict": "PASS"
+  },
+  "screen_right_foot": {
+    "state": "visible",
+    "attachment": "Right body bottom x916-942 y642-662",
+    "endpoint": "Visible black protrusion x922-939 y658-677",
+    "geometry": "small_flat_rounded_outline",
+    "color": "other",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "geometric_reason": "Protruding region below right hand and outside right paper boundary is visibly black-filled. Paper covers only its lower-left portion, not its exposed black area. No second valid white foot is visible. This is not evidence of full foot occlusion.",
+    "evidence": "Protruding region below right hand and outside right paper boundary is visibly black-filled. Paper covers only its lower-left portion, not its exposed black area. No second valid white foot is visible. This is not evidence of full foot occlusion.",
+    "failure_codes": [
+      "FOOT_STRUCTURE_INVALID"
+    ],
+    "verdict": "FAIL"
+  },
+  "identity_anchors": {
+    "evidence": "Single white rounded triangular body at approximately x648-972 y389-659, slightly wider than high; small two black eyes and mouth centrally placed, peach cheeks, one low central rounded black nori patch x758-863 y576-655, about one third body width. Two short white hands map cleanly. Left foot passes, right exposed foot region is black-filled and fails. No other identity drift found.",
+    "failure_codes": [
+      "FOOT_STRUCTURE_INVALID"
+    ],
+    "verdict": "FAIL"
+  },
+  "interaction_check": {
+    "article_intent": "Sitting on ground drawing, scattered drawings around mascot.",
+    "action_or_emotion": "Seated mascot grips pencil to draw sun on foreground paper.",
+    "contact_evidence": "Left hand overlaps pencil shaft. Pencil tip near x759 y679 meets small pink mark on paper. Right hand lower edge touches paper upper-right edge.",
+    "visible_result": "Sun, cloud and grass marks on active paper, with rabbit, flower, mountains, tree, house and stacked drawings around.",
+    "failure_codes": [],
+    "verdict": "PASS"
+  },
+  "style_check": {
+    "style_basis": "Current requested clean restrained black doodle, white 16:9 banner, baseline, tiny pastel accents, no text. Generation template not read.",
+    "reference_image": "/var/folders/n5/q0bmv3hd3rv1q8_rkkmbp59w0000gn/T/codex-clipboard-dc2da37a-8a86-4140-b2a2-12db064b2136.png",
+    "reference_seen_by_generator": false,
+    "stroke_samples": [
+      {
+        "region": "shoulder",
+        "evidence": "x700-905 y389-477: segmented rounded arcs with several openings, clean edges; no dense raggedness or repeated black bands."
+      },
+      {
+        "region": "flank",
+        "evidence": "x648-676 y538-628 and x947-972 y531-628: clear slightly irregular contours, no heavy broken overdrawing."
+      },
+      {
+        "region": "visible_hand_or_foot",
+        "evidence": "Left hand x692-745 y598-650 and left foot x652-710 y632-684: rounded outlines with sufficient clean white interiors, heavier than paper but not overworked black rings."
+      },
+      {
+        "region": "prop_or_not_applicable",
+        "evidence": "Foreground paper x664-958 y651-752, pencil and right paper stack use simple flat black lines."
+      }
+    ],
+    "contour_weight": "Mascot contours are somewhat heavier than props, as in supplied reference. Candidate top is more segmented, but remains clean rather than densely fragmented or repeatedly overdrawn. No dry-brush or pressure variation requirement applied.",
+    "scene_scale_and_whitespace": "Candidate body occupies about 19% width and 29% height, placed low with generous upper whitespace. Reference body about 16% width and 33% height, also surrounded by drawings and ample upper whitespace. Both maintain restrained overall scale.",
+    "evidence": "1672x941 differs from ideal 16:9 height by 0.5 pixel, within tolerance. No alpha. Visually white background, horizontal baseline, limited peach/green/blue accents; no text, logos, watermark, 3D material or heavy shadow.",
+    "failure_codes": [],
+    "verdict": "PASS"
+  },
+  "failure_codes": [
+    "FOOT_STRUCTURE_INVALID"
+  ],
+  "final_verdict": "FAIL"
+}

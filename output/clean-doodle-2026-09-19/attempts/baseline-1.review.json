@@ -1,0 +1,146 @@
+{
+  "image": "/Users/niallyoung/.codex/worktrees/0288/Fantuan-illustration-skill/output/clean-doodle-2026-09-19/attempts/baseline-1.png",
+  "attempt": 1,
+  "reviewer_mode": "independent",
+  "review_context": "prompt_only_scene",
+  "reference_assets": [],
+  "inspection": {
+    "original_pixels": true,
+    "dimensions": [
+      1672,
+      941
+    ],
+    "mode": "RGB",
+    "alpha": "opaque; no alpha channel",
+    "enlargement": "/tmp/baseline-1-identity-crop.png",
+    "sequence": "Original and 3x mascot crop inspected. Identity findings completed before opening authorized style reference. No generation prompts, old images or prior reports read."
+  },
+  "screen_left_arm": {
+    "state": "visible",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "attachment": "Open short C arc on left lower front body, x685-736 y604-650.",
+    "endpoint": "Rounded end at x736 y626 grasping pencil.",
+    "geometry": "short_rounded_outline",
+    "body_arm_boundary": "Upper and lower arcs delimit a short white hand continuous with body interior; open root is valid.",
+    "hand_foot_separation": "White hand beside pencil at y611-650; separate black foot below-left at x645-704 y633-674.",
+    "color": "white_fill_black_outline",
+    "geometric_reason": "Frontal seated pose; left hand bends inward onto pencil.",
+    "evidence": "3x crop resolves white fill, rounded endpoint and distinct pencil contact boundary. Tiny rounded lobes are not elongated fingers.",
+    "failure_codes": [],
+    "verdict": "PASS"
+  },
+  "screen_right_arm": {
+    "state": "visible",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "attachment": "Open U arc at right lower front, x881-917 y620.",
+    "endpoint": "Rounded bottom at x887 y651.",
+    "geometry": "short_rounded_outline",
+    "body_arm_boundary": "One arc begins within right body surface and returns beside nori; white interior continuous with body.",
+    "hand_foot_separation": "White U hand x872-916 y620-654 is distinct from black foot farther right x913-973 y622-670.",
+    "color": "white_fill_black_outline",
+    "geometric_reason": "Short right hand rests at upper edge of paper in front of frontal body.",
+    "evidence": "Enlargement resolves a round white hand; tiny bottom bumps do not constitute long digits or an extra arm.",
+    "failure_codes": [],
+    "verdict": "PASS"
+  },
+  "screen_left_foot": {
+    "state": "visible",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "attachment": "Lower left body at x668-704 y646, black horizontal extension toward endpoint.",
+    "endpoint": "Black oval at x646-688 y633-674.",
+    "geometry": "invalid_shape",
+    "color": "other",
+    "geometric_reason": "Black horizontal connector and raised black oval form a shoe-like outward foot on floor.",
+    "evidence": "Original and 3x view show overwhelmingly solid black fill with isolated white flecks, not a white black-outlined flat round foot.",
+    "failure_codes": [
+      "FOOT_STRUCTURE_INVALID"
+    ],
+    "verdict": "FAIL"
+  },
+  "screen_right_foot": {
+    "state": "visible",
+    "occlusion_mode": "none",
+    "occluder": "none",
+    "occlusion_boundary": "none",
+    "covered_region": "none",
+    "occlusion_entry": "none",
+    "attachment": "Lower right body x913-946 y648, black connector to outside oval.",
+    "endpoint": "Black oval x938-972 y623-667.",
+    "geometry": "invalid_shape",
+    "color": "other",
+    "geometric_reason": "Matching outward connector and black shoe-like oval resting on floor.",
+    "evidence": "Foot interior is solid black with tiny flecks, lacking required white fill; outward connector and bulbous end are shoe-like.",
+    "failure_codes": [
+      "FOOT_STRUCTURE_INVALID"
+    ],
+    "verdict": "FAIL"
+  },
+  "identity_anchors": {
+    "evidence": "One white rounded triangular rice body x638-973 y381-654, about335 wide by273 high. Rounded top and broad base; small central black eyes and mouth, peach cheeks. Lower central nori x756-875 y560-647 is about36 percent of body width. Two short white arms map one-to-one. Both feet are visible but black shoe-like structures, violating fixed white rounded limb identity.",
+    "failure_codes": [
+      "MASCOT_IDENTITY_DRIFT"
+    ],
+    "verdict": "FAIL"
+  },
+  "structure_verdict": "FAIL",
+  "interaction_check": {
+    "article_intent": "Sitting on the floor drawing, with scattered drawings.",
+    "action_or_emotion": "Seated mascot holds diagonal pencil and places other hand on foreground sheet; focused cheerful expression.",
+    "contact_evidence": "Left white hand overlaps pencil with distinguishable boundaries; pencil tip at x757 y675 lies within central sheet; right hand bottom meets upper paper edge.",
+    "visible_result": "Rabbit face on central sheet; surrounding animal, mountain, tree and sunset sketches visibly establish drawing results.",
+    "failure_codes": [],
+    "verdict": "PASS"
+  },
+  "style_check": {
+    "style_basis": "Parent-provided style criteria and independent style section of mascot-quality-gate; generation template not read.",
+    "reference_image": "/var/folders/n5/q0bmv3hd3rv1q8_rkkmbp59w0000gn/T/codex-clipboard-dc2da37a-8a86-4140-b2a2-12db064b2136.png",
+    "reference_seen_by_generator": false,
+    "stroke_samples": [
+      {
+        "region": "shoulder",
+        "evidence": "Left shoulder x655-777 y398-536 has a sequence of swollen black segments, repeated scalloped junctions and white gaps. Right shoulder x871-947 y411-508 repeats the visibly fragmented contour."
+      },
+      {
+        "region": "flank",
+        "evidence": "Left flank x638-660 y559-629 has heavy junction bulges; right flank x952-973 y526-619 is more continuous but visually much heavier than prop outlines."
+      },
+      {
+        "region": "visible_hand_or_foot",
+        "evidence": "White hands are readable but small dense lobes accumulate at endpoints; solid black feet increase lower silhouette weight."
+      },
+      {
+        "region": "prop_or_not_applicable",
+        "evidence": "Paper stack x181-490 y545-647 has numerous parallel strokes and dense black intersections; overall props retain hand-drawn quality."
+      }
+    ],
+    "contour_weight": "Candidate shoulder contour visibly breaks into swollen scalloped segments rather than the reference predominant simple continuous arc. Failure concerns current fragmentation and heavy junctions, not absence of dry brush or pressure variation.",
+    "scene_scale_and_whitespace": "Candidate body occupies about20 percent of width and29 percent of height; reference body about16 percent of width and34 percent of height. Upper and side whitespace ample; scattered sheets denser but not overcrowded. Reference5:2 is not required.",
+    "evidence": "1672x941 differs from exact16:9 by0.5px height, within permitted1px rounding. RGB opaque, visually white background; no perceptible paper texture or tint. Horizontal baseline present, pastel pink and muted green sparse. No text, logo or watermark. No3D or heavy cast shadow; faint local gray bottom accent alone does not fail rendering.",
+    "failure_codes": [
+      "STYLE_OVERWORKED_STROKES"
+    ],
+    "verdict": "FAIL"
+  },
+  "failure_codes": [
+    "FOOT_STRUCTURE_INVALID",
+    "MASCOT_IDENTITY_DRIFT",
+    "STYLE_OVERWORKED_STROKES"
+  ],
+  "final_verdict": "FAIL",
+  "targeted_corrections": [
+    "Restore two white black-outlined small flat rounded feet close to lower body; remove solid black shoe shapes and outward connectors.",
+    "Simplify shoulder-to-flank into restrained hand-drawn arcs; remove swollen segmented junctions and dense contour breaks. Preserve drawing contact, scattered sheets, whitespace and tiny pastel accents."
+  ]
+}

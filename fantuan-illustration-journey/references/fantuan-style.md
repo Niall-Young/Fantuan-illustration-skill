@@ -2,59 +2,60 @@
 
 ## 风格目标
 
-像用有笔压的黑色画笔在白纸上画出的简洁小场景：线条明确、有自然起落，局部饱满、局部露白，略不均匀但不凌乱。身体、手脚和道具共享这种笔性；手绘感不应只存在于海苔黑块里。
+干净、克制的极简手绘涂鸦。简单黑色线条、圆润形状、稀疏细节和温暖手作感；不要求重笔、干笔、轮廓加重、特定笔压或线宽数值。
 
-- 16:9 横图，不透明白底；无纸纹、背景噪点、渐变、体积明暗或厚重投影。允许不可感知的近白栅格误差，比例允许最多 1 像素取整误差。
-- 黑白为主，淡桃粉腮红和极少量必要粉彩。海苔用手涂黑与少量斜向白笔痕，白色内部保持清爽。
-- 角色轮廓比道具细节和水平基线更有分量，手脚保留收笔和笔压变化。不要规定像素或比例线宽，不要统一削细、矢量描图或靠降低不透明度变灰。
-- 局部重笔、轻微抖动和干笔断口有效；持续复描成宽黑带、密集毛刺或整圈重描不合格。反过来，统一等宽的光滑细线同样不合格。
-- 单个紧凑场景位于中央或偏下，角色通常约占画幅高度三分之一；用大面积留白降低视觉重量，而非一味减细笔画。主体完整、动作可读，以简单水平基线承托。
-- 无文字、字母、数字、标志或水印；不做流程图、节点链、比较卡片或拼贴分镜。每张只表达一个文章意图，由小饭团亲自完成动作或承担情绪。
+- 16:9 不透明白底，允许最多 1 像素取整误差；无渐变、3D、真实材质、厚重阴影、文字、标志或水印。
+- 黑白为主，仅极少粉彩；角色靠中央或偏下，简单水平基线，大量留白，像随手画在笔记本里的小场景。
+- 不固定角色占比数值，不要求角色轮廓比道具粗；检查整体视觉重量是否轻巧，轮廓是否厚重、破碎或密集复描。
+- 手绘感来自简洁自然的形状与线条，不以干笔缺口或笔压变化作为通过条件。较均匀的简洁线条不自动失败。
+- 每张表达一个意图，由小饭团完成动作或承担情绪；不做流程图、节点链或比较卡片。
 
 ## 单张生图模板
 
-角色段与风格段在同一组里保持一致，只替换文章意图、场景、视角、情绪与必要配色。首次提示词不带历史失败、修图指令、图片描述或验收表。
+以下是用户原提示词，画布已改为 16:9。首轮逐字使用，只替换花括号内的场景文字；保留其余文字、段落与花括号。不附加角色段、笔触段、解剖补丁、文章分析或验收表。文字角色规范只用于验收。
 
 ```text
-Create one standalone 16:9 horizontal editorial illustration.
+Wide 16:9 banner canvas, pure white background.
 
-Visual language:
-Opaque white background with generous empty space. Black hand-drawn ink lines
-with natural pressure changes, slightly uneven edges, fuller turns and occasional
-dry-brush breaks. Keep this expressive pen quality on the character, hands, feet
-and objects. The main character outline has more weight than prop details and the
-simple horizontal ground line. Clean white interiors; a little peach blush and
-only tiny pastel accents. No paper texture, all-over grain, gradients, 3D shading,
-heavy shadows, uniformly smooth vector outlines or built-up black contour bands.
+A cute minimalist hand-drawn doodle illustration of a small onigiri mascot.
+The character is drawn with simple black ink outlines, clean sketchy strokes, rounded shapes, and a warm handmade feeling.
 
-Recurring character — Fantuan:
-Exactly one small white rice-ball character with a plump rounded triangular body,
-a softly domed top and broad curved base, slightly wider than tall. Two small black
-dot eyes and a tiny w-shaped mouth around the middle of the front face, with faint
-peach cheeks. A single black rounded-rectangular nori patch sits on the lower front,
-about one third to two fifths of body width, with a few diagonal dry-brush white marks.
-Two short rounded white hands outlined in black, optionally drawn as open C/U curves
-on the body's front surface; two small flattened round white feet close to the base.
-No long jointed arms, fingers, long legs or shoes. Allow natural limb occlusion.
-In side views the nori follows the front surface; the back is plain white.
-Keep the recognizable body and small facial features while changing pose and emotion.
+The onigiri has a simple kawaii face, tiny eyes, small mouth, soft blush cheeks, and a black nori patch.
+The character should feel slightly clumsy, innocent, and lovable.
 
-Article idea:
-{one core idea or emotion from the article}
+Add simple surrounding objects related to the scene:
+{坐在地上画画，周围都是画稿铺在地上}
 
-Scene:
-{view and pose; what Fantuan does or feels; one or two necessary prop types;
-where contact occurs and what visible result or emotional cue makes the idea clear}
+Composition:
 
-Composition and accents:
-One compact scene near the lower center, character roughly one third of canvas
-height, complete and readable with ample whitespace and a simple horizontal baseline.
-{tiny optional pastel accent, or none beyond peach blush}
-No text, letters, labels, logos, watermarks, diagrams, arrows or comparison panels.
+- Keep the character near the center or lower area of the canvas.
+- Maintain a lot of empty white space.
+- Use a simple horizontal baseline.
+- Elements should feel loosely arranged like a casual notebook doodle.
+
+Style:
+
+- Minimal black line art
+- Hand-drawn sketch style
+- Simple doodle illustration
+- Clean white background
+- Sparse details
+- No gradients
+- No 3D rendering
+- No realistic texture
+- No heavy shadows
+- No text
+- No logo
+- No watermark
+
+Color:
+Mostly black and white line drawing, with only tiny pastel accents when needed (such as blush, tears, or flower).
 ```
 
 ## 调用与重试
 
-默认调用只包含 `prompt`，不提供任何图像参数，不打开历史图片校准当前上下文。一次一张；纯提示词失败时重新生成，保留角色与风格文字段，只改对应失败的场景或约束句。避免用重复的 rough、thin、bold 等形容词堆叠代替清楚描述。
+每次内置 Image Gen 调用参数必须只有 `prompt`，同时省略 `referenced_image_paths` 与 `num_last_images_to_include`，不传空数组。生成者不查看历史图片或风格参考。
 
-用户明确要求编辑指定图片时才使用编辑输入；该结果标记为图像编辑，不属于纯提示词测试。只有固定角色名而没有角色文字段，不算完整提示词。
+每槽最多三次。只有确证失败后才针对该问题修改文字重新生成；保存每次完整提示词与真实调用记录，不堆叠补丁，不将失败图传回工具。基准三次失败时停止依赖该基准的文章配图并交付失败证据。
+
+用户明确提供风格对照图时，只允许隔离的视觉验收者查看；它不得执行生成或把图传给生成者。对照只用于审核线条克制程度、轮廓重量、角色占比与留白，不把参考图比例当成输出比例。生成者只接收确证问题的文字反馈。内部通过不等于用户审美认可，少量样本不证明稳定性。
