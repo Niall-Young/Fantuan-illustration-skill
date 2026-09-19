@@ -21,14 +21,16 @@ description: "为用户提供的文章链接、文件或正文制作小饭团插
 每次使用本 Skill 自带的三视图作为唯一角色参考图；它展示的是同一个角色的不同视角。向内置 Image Gen 传 `prompt` 和 `referenced_image_paths: [三视图的绝对路径]`，不传 `num_last_images_to_include`。以下文本原样使用，仅替换 `「内容」`：
 
 ```text
-Wide 16:9 banner canvas, pure white background.
+Wide 16:9 banner canvas. The entire canvas is solid opaque white; black appears only in the drawn ink marks, never as a background or large filled area except the mascot's nori patch.
 
 Use the attached Front/Side/Back sheet as the authoritative visual reference for this one onigiri mascot. Preserve the mascot's shape, proportions, face, nori patch, short rounded arms and feet, soft blush, and characteristic black hand-drawn ink lines. This is one character shown from three angles; create exactly one mascot in a natural pose for the new scene. Do not reproduce the three-view layout or the words Front, Side, Back.
 
 Scene:
 {「内容」}
 
-Keep the mascot near the center or lower area, with generous empty white space and a simple horizontal baseline. Add only scene objects needed to show the action, drawn in the same visual language as the reference.
+This is a small inline illustration for an article, not a large hero image. Keep the mascot and all scene objects together as a small vignette near the lower center. The mascot is about one quarter to one third of the canvas height; even scattered objects stay close to it. Leave broad uninterrupted white space above and on both sides. Use a short horizontal baseline and only the objects needed to show the action.
 
-Mostly black and white with tiny pastel accents when needed. No gradients, 3D rendering, realistic texture, heavy shadows, text, logos, or watermark.
+Draw every surrounding object and the baseline in black ink on white, with the same slightly dry hand-drawn stroke character as the mascot reference: natural pressure variation, subtly rough edges, and occasional imperfect joins, while each stroke remains mostly continuous. Avoid smooth vector-like prop outlines and crayon-like holes or grain.
+
+Keep the mascot's soft blush. The only colored pixels allowed are the mascot's pink cheeks unless the scene description explicitly names a colored focal element. If it does, color only that one small element with a clear, bright accent (for example, vivid red for an explicitly requested red flower). Never invent a colored accent. All props, including drawings on paper, remain uncolored black ink on white. No gradients, 3D rendering, realistic texture, heavy shadows, text, logos, or watermark.
 ```

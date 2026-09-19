@@ -9,7 +9,7 @@
 
 ### 当前生图方式
 
-每张图都将[用户提供的三视图](fantuan-illustration-journey/assets/mascot-three-views.png)作为图像参考输入，以它确定小饭团形象和笔触。`SKILL.md` 包含配套的简短提示词；只将画面描述替换到 `「内容」`，其余文字保持原样。画面为 16:9 白底横幅，留白充足，点缀色很少。运行流程没有旧的身份、肢体或风格验收协议。
+每张图都将[用户提供的三视图](fantuan-illustration-journey/assets/mascot-three-views.png)作为图像参考输入，以它确定小饭团形象和笔触。`SKILL.md` 包含配套的简短提示词；只将画面描述替换到 `「内容」`，其余文字保持原样。画面为 16:9 白底横幅，主体缩小并集中在下方，道具使用与饭团相近的干涩黑墨线条。除饭团腮红外，道具默认黑白；仅在场景明确需要时，为一个小的强调元素使用鲜亮颜色。运行流程没有旧的身份、肢体或风格验收协议。
 
 每份插入指南逐张记录图片路径、准确的正文插入锚点、画面描述和 alt text。文章来源由用户决定，不限定平台。
 
@@ -41,7 +41,7 @@ This repository maintains the independently installable [Fantuan article illustr
 
 ### Current image generation
 
-Each image uses the [user-provided three-view sheet](fantuan-illustration-journey/assets/mascot-three-views.png) as an image reference for the mascot's identity and ink style. `SKILL.md` contains the accompanying short prompt; replace only `「内容」` with the scene description and keep all other text unchanged. The output is a 16:9 white banner with generous whitespace and tiny pastel accents. The former identity, limb, and style review protocol is not part of the active workflow.
+Each image uses the [user-provided three-view sheet](fantuan-illustration-journey/assets/mascot-three-views.png) as an image reference for the mascot's identity and ink style. `SKILL.md` contains the accompanying short prompt; replace only `「内容」` with the scene description and keep all other text unchanged. The output is a 16:9 white banner with a smaller scene near the bottom and dry black ink lines on the props. Props stay black and white apart from one bright, small accent when the scene explicitly calls for it; the mascot keeps its soft blush. The former identity, limb, and style review protocol is not part of the active workflow.
 
 Each insertion guide lists the image path, exact article insertion anchor, scene description, and alt text. The user chooses the article source; the Skill is not tied to a platform.
 
