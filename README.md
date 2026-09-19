@@ -24,7 +24,7 @@
 - `fantuan-illustration-journey/`：当前可安装的 Skill。
 - `fantuan-illustration-journey/assets/mascot-three-views.png`：当前生图必需的角色参考图。
 - `archive/legacy-skill-assets/`：以前使用的角色和画风参考资产，仅供历史查看。
-- `output/`、根目录的 `images/` 和 `guide.md`：历史示例与测试产物，不是当前生图输入。
+- `output/`：本地生成结果，已被 Git 忽略；既有输出仍保留在本机，历史版本可从 Git 历史查看。根目录的 `images/` 和 `guide.md` 是历史示例与测试产物，不是当前生图输入。
 
 在仓库根目录验证 Skill 结构：
 
@@ -58,7 +58,7 @@ In an environment where this Skill is installed, invoke `$fantuan-illustration-j
 - `fantuan-illustration-journey/`: the current installable Skill.
 - `fantuan-illustration-journey/assets/mascot-three-views.png`: the required mascot reference for current generation.
 - `archive/legacy-skill-assets/`: earlier character and style reference assets, kept for historical inspection only.
-- `output/`, root `images/`, and root `guide.md`: historical examples and test artifacts, not inputs to the current prompt.
+- `output/`: local generated results ignored by Git; existing files remain on disk, and past versions remain available in Git history. Root `images/` and `guide.md` are historical examples and test artifacts, not inputs to the current prompt.
 
 Validate the Skill structure from the repository root:
 
